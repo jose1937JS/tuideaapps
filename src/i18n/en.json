@@ -177,18 +177,26 @@
     "error": "Subscription failed. Please try again."
   },
   "contact": {
-    "heading": "Get in touch",
-    "name": "Name",
-    "email": "Email",
-    "subject": "Subject",
-    "message": "Message",
-    "send": "Send message",
+    "heading": "Tell us your idea",
+    "name": "Full Name",
+    "email": "Email Address",
+    "phone": "Phone Number (optional)",
+    "subject": "Idea Name / Title",
+    "appType": "Type of Project",
+    "appTypePlaceholder": "Mobile App, Web System, Both…",
+    "targetAudience": "Target Audience",
+    "targetAudiencePlaceholder": "Who is this idea for?",
+    "monetization": "Monetization Model",
+    "monetizationPlaceholder": "Subscriptions, marketplace, ads, freemium…",
+    "message": "Describe your idea",
+    "messagePlaceholder": "Tell us about your idea in detail: what problem it solves, how it works, what makes it unique…",
+    "send": "Submit my idea",
     "sending": "Sending…",
-    "success": "Message sent successfully!",
+    "success": "Your idea was received! We'll review it and get back to you soon.",
     "genericError": "Something went wrong",
     "notConfigured": "Not configured yet — set RESEND_API_KEY to switch this on. Only you can see this line.",
     "unavailable": "This form is not available right now.",
-    "error": "Failed to send message. Please try again."
+    "error": "Failed to send your idea. Please try again."
   },
   "theme": {
     "selectColourTheme": "Select colour theme",
@@ -509,16 +517,16 @@
     },
     "contact": {
       "meta": {
-        "title": "Contact",
-        "description": "Starting something new? I design and build new websites from scratch — tell me about your project and I'll get back to you within 1 business day."
+        "title": "Submit Your Idea",
+        "description": "Do you have an idea for an app or web system? Tell us about it. We'll develop it, launch it, and share the revenue with you."
       },
       "hero": {
-        "badge": "Start a project",
-        "titleLead": "Tell me about your",
-        "titleHighlight": "new project",
-        "description": "I'd love to hear from you. Send a message with the form below, or reach out on one of the other channels below."
+        "badge": "Submit your idea",
+        "titleLead": "Tell us your",
+        "titleHighlight": "big idea",
+        "description": "Fill out the form below with your idea details. Our team will review it and contact you within 1–2 business days."
       },
-      "formTitle": "Project details",
+      "formTitle": "Idea submission form",
       "channelsTitle": "Other channels",
       "channelsSubtitle": "Prefer a direct channel? Pick whichever works best.",
       "emailLabel": "Email",
@@ -528,82 +536,90 @@
     },
     "home": {
       "meta": {
-        "title": "Free open-source Astro 7 theme",
-        "description": "A free, fast Astro 7 starter theme to build anything on: 44 designed components, 12 colour themes, dark mode, and built-in i18n."
+        "title": "We Build Your App Idea — Submit Your Concept",
+        "description": "Do you have an idea for an app or web system? We develop it professionally, launch it to market, and share the revenue with you. Submit your idea today."
       },
       "hero": {
-        "badge": "Available for new projects",
-        "titleLine1": "Astro Rocket —",
-        "titleLine2": "Web Designer",
-        "titleLine3": "& Developer",
-        "description": "A free, lightning-fast Astro 7 starter theme to build anything on: 44 designed components, 12 colour themes, and dark mode.",
-        "descriptionMobile": "A free, lightning-fast Astro 7 starter theme to build anything on: 44 designed components and 12 colour themes.",
-        "github": "Get it on GitHub",
-        "getStarted": "Get started"
+        "badge": "We're looking for great ideas",
+        "titleLine1": "Do you have a great idea?",
+        "titleLine2": "We build it together.",
+        "description": "We're looking for people with ideas for apps and web systems. Share your concept — our expert team will develop, design, and launch it to market.",
+        "descriptionMobile": "Share your app or web idea — our team will develop and launch it. Revenue shared with you.",
+        "sendIdea": "Submit your idea",
+        "getStarted": "Learn how it works"
       },
       "services": {
-        "badge": "What I do",
-        "heading": "Design, build, optimise",
-        "lead": "Every project gets all three services.",
+        "badge": "How it works",
+        "heading": "Four steps to launch",
+        "lead": "From your idea to a live product without upfront investment.",
         "learnMore": "Learn more",
         "cards": [
-          { "icon": "layout", "title": "Web Design", "description": "Interfaces that feel obvious. Layouts shaped around your content, your brand, and how people actually read on a screen." },
-          { "icon": "code", "title": "Web Development", "description": "Sites built to last. Astro, Tailwind, and a clean architecture: fast on day one, easy to maintain on day 500." },
-          { "icon": "trending-up", "title": "Web Optimisation", "description": "SEO, Core Web Vitals, and accessibility, built in from day one so your site ranks, loads well, and works for every visitor." }
+          { "icon": "lightbulb", "title": "1. Submit your idea", "description": "Share your innovative concept for a mobile app or web system. Tell us the problem it solves and who it's for." },
+          { "icon": "lightbulb", "title": "2. Review & feedback", "description": "Our team reviews the idea, evaluates its feasibility, and provides constructive feedback on its market potential." },
+          { "icon": "cpu", "title": "3. Professional development", "description": "Our expert technical team designs, builds, and tests the product — from architecture to final launch." },
+          { "icon": "trending-up", "title": "4. Launch & earn", "description": "We release the product to market to generate passive income. Revenue is shared with everyone involved." }
         ]
       },
       "workWithMe": {
-        "badge": "Work with me",
-        "heading": "Let's build your website",
-        "lead": "What you get when we work together.",
+        "badge": "Shared revenue",
+        "heading": "Benefits are shared by all",
+        "lead": "Your idea. Our execution. Everyone wins.",
         "cards": [
-          { "icon": "palette", "title": "Custom design", "description": "Designed around your business, your content, and your customers." },
-          { "icon": "zap", "title": "A lightning-fast website", "description": "Pages that open instantly, on every phone and every connection." },
-          { "icon": "search", "title": "Found by Google and AI", "description": "Every page built so search engines and AI assistants read it cleanly and customers can find you." },
-          { "icon": "shield-check", "title": "Zero maintenance", "description": "Kept up to date and secure with the care plan, so you can focus on your business." }
+          { "icon": "shield-check", "title": "Zero upfront investment", "description": "You contribute the idea, we handle development, infrastructure and launch costs. No capital needed from you." },
+          { "icon": "users", "title": "Expert technical team", "description": "Experienced developers, designers, and product managers work on your idea as if it were their own." },
+          { "icon": "rocket", "title": "Market launch", "description": "We manage the full go-to-market: app stores, web platforms, marketing, and scaling." },
+          { "icon": "bar-chart-2", "title": "Revenue sharing", "description": "Once the product generates income, you receive a share of the profits as the original idea author." }
         ],
-        "cta": "Read my services page"
+        "cta": "Submit your idea now"
       },
       "portfolio": {
-        "badge": "Selected work",
-        "heading": "Projects I've built",
-        "lead": "A selection of recent work.",
-        "viewAll": "View all projects"
+        "badge": "Projects",
+        "heading": "Ideas already in development",
+        "lead": "A selection of concepts we are currently building.",
+        "viewAll": "See all projects"
       },
       "testimonials": {
-        "badge": "Testimonials",
-        "heading": "What clients say",
-        "lead": "Real words from finished projects.",
+        "badge": "Success stories",
+        "heading": "Idea authors speak",
+        "lead": "Real experiences from people who shared their idea with us.",
         "items": [
-          { "quote": "The new site launched on time and hit every goal we set. Performance improved dramatically — load times dropped and the feedback from our customers has been overwhelmingly positive.", "name": "Alex Morgan", "role": "Founder, Bright Studio" },
-          { "quote": "Straightforward from first conversation to final handover. The right questions were asked, we were kept in the loop throughout, and the end result exceeded what we imagined. Would recommend without hesitation.", "name": "Sarah Chen", "role": "CEO, Luma Agency" }
+          { "quote": "I had the idea for years but didn't know how to build it. I submitted it and within weeks we had a working prototype. Now the app is live and generating revenue every month.", "name": "Carlos Rodríguez", "role": "Idea Author, FitTrack App" },
+          { "quote": "The process was transparent from day one. They kept me informed at every step and the final product exceeded everything I had imagined. Highly recommend submitting your idea.", "name": "María González", "role": "Idea Author, EduConnect Platform" }
         ]
       },
       "aboutTeaser": {
-        "badge": "About me",
-        "headingLine1": "Designer, developer,",
-        "headingLine2": "and blogger.",
-        "para1WithLocation": "Sixteen years of hands-on experience, based in {location} and available for clients worldwide. I build with Astro because it aligns with how I think about the web: lean, purposeful, and built to last.",
-        "para1NoLocation": "Sixteen years of hands-on experience and available for clients worldwide. I build with Astro because it aligns with how I think about the web: lean, purposeful, and built to last.",
-        "para2": "On the blog, I share the ideas and decisions that shape my work.",
-        "moreAboutMe": "More about me",
-        "statsIntro": "A few things about me.",
-        "stat1": "16 Years Experience",
-        "stat2": "Building with Astro",
-        "stat3": "Working worldwide",
+        "badge": "About us",
+        "headingLine1": "Expert team,",
+        "headingLine2": "shared vision.",
+        "para1WithLocation": "We are a digital venture studio based in {location} specialized in turning ideas into successful products. We take your concept, apply our technical expertise, and turn it into a market-ready app or web system.",
+        "para1NoLocation": "We are a digital venture studio specialized in turning ideas into successful products. We take your concept, apply our technical expertise, and turn it into a market-ready app or web system.",
+        "para2": "On our blog, we share insights on digital entrepreneurship, product development, and how to make ideas a reality.",
+        "moreAboutMe": "Learn more about us",
+        "statsIntro": "A few numbers.",
+        "stat1": "Ideas launched",
+        "stat2": "Revenue sharing model",
+        "stat3": "Global reach",
         "basedIn": "Based in"
       },
       "blog": {
         "badge": "From the blog",
-        "heading": "Featured",
+        "heading": "Digital entrepreneurship",
         "viewAll": "View all posts"
       },
+      "hireUs": {
+        "eyebrow": "Skip the steps",
+        "heading": "Want to skip all the steps and have us build your idea right now?",
+        "lead": "You can also hire us directly — and the finished project is entirely yours.",
+        "point1": "No royalty payments, no revenue splits.",
+        "point2": "All the control of the project and benefits are yours to keep.",
+        "cta": "Let's talk"
+      },
       "cta": {
-        "badge": "Let's talk",
-        "heading": "Let's talk about what you need",
-        "description": "The first talk is free and informative, with no obligations. And from the first conversation to the final delivery, it's me.",
-        "primary": "Send a message",
-        "secondary": "More about me"
+        "badge": "Join us",
+        "heading": "Submit your idea today",
+        "description": "Don't let your idea sit idle. Share it with us — it doesn't cost you anything and could become the next big digital product.",
+        "primary": "Submit my idea",
+        "secondary": "Learn more"
       }
     }
   }

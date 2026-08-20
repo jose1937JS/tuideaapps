@@ -33,7 +33,7 @@ interface Props {
 
 const { locale = defaultLocale } = Astro.props;
 
-const projects = await getVisibleProjects(locale);
+const projects = await getVisibleProjects('en');
 const topTags = collectTopProjectTags(projects, PROJECT_TAG_CLOUD_LIMIT);
 
 // Page 1 lives here at /projects; /projects/page/2..N handle the rest.
@@ -51,11 +51,6 @@ const aboutUrl = localizedPath('/about', locale);
   footerBackground="secondary"
 >
   <Hero layout="centered" size="sm" class="isolate" showHeroHalo>
-    <Badge slot="badge" variant="brand" pill>
-      <Icon name="layers" size="sm" />
-      {t('projects.heroBadge', locale)}
-    </Badge>
-
     <h1 slot="title">{t('projects.title', locale)}</h1>
 
     <p slot="description">
@@ -93,10 +88,6 @@ const aboutUrl = localizedPath('/about', locale);
   <section class="relative z-10 py-[var(--space-section-md)] bg-background">
     <!-- Mobile: flat section, no card -->
     <div class="glitch:hidden mx-auto max-w-2xl px-6 text-center" data-reveal>
-      <Badge variant="brand" pill class="mb-6">
-        <Icon name="message-circle" size="sm" />
-        {t('projects.ctaBadge', locale)}
-      </Badge>
       <h2 class="font-display text-4xl font-bold text-foreground mb-4 text-balance">
         {t('projects.ctaHeading', locale)}
       </h2>
@@ -116,7 +107,7 @@ const aboutUrl = localizedPath('/about', locale);
     </div>
 
     <!-- Desktop: contained LetterGlitch band with glass card -->
-    <LetterGlitchBand>
+    <LetterGlitchBand maxWidth="7xl" video="/video-ia-compressed.mp4">
       <h2 class="font-display text-4xl font-bold text-foreground mb-4 text-balance">
         {t('projects.ctaHeading', locale)}
       </h2>

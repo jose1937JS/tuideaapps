@@ -1,6 +1,5 @@
 ---
 import Input from '@/components/ui/form/Input/Input.astro';
-import Textarea from '@/components/ui/form/Textarea/Textarea.astro';
 import Button from '@/components/ui/form/Button/Button.astro';
 import Icon from '@/components/ui/primitives/Icon/Icon.astro';
 import { cn } from '@/lib/cn';
@@ -15,13 +14,6 @@ interface Props {
 
 const locale = getLocaleFromPath(Astro.url.pathname);
 
-/**
- * The endpoint returns "Email service is not configured" with a 500 — but only
- * after a visitor has typed a name, an address and a message. Reading the same
- * state at render time lets the form say so before anyone starts writing, and
- * the notice itself is for whoever is building the site, so it shows in dev
- * only. Visitors get a disabled submit and one plain line instead.
- */
 const unconfigured = !contactConfigured;
 const showDevNotice = unconfigured && import.meta.env.DEV;
 
@@ -42,7 +34,8 @@ const {
   data-generic-error={t('contact.genericError', locale)}
   data-error-message={t('contact.error', locale)}
 >
-  <!-- Name + Email side by side on sm+ -->
+
+  <!-- Row 1: Name + Email -->
   <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
     <Input
       label={t('contact.name', locale)}
@@ -60,18 +53,62 @@ const {
     />
   </div>
 
+  <!-- Row 2: Phone + Idea title -->
+  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+    <Input
+      label={t('contact.phone', locale)}
+      name="phone"
+      type="tel"
+      autocomplete="tel"
+    />
+    <Input
+      label={t('contact.subject', locale)}
+      name="subject"
+      type="text"
+      required
+    />
+  </div>
+
+  <!-- Row 3: App type + Target audience -->
+  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+    <Input
+      label={t('contact.appType', locale)}
+      name="appType"
+      type="text"
+      placeholder={t('contact.appTypePlaceholder', locale)}
+    />
+    <Input
+      label={t('contact.targetAudience', locale)}
+      name="targetAudience"
+      type="text"
+      placeholder={t('contact.targetAudiencePlaceholder', locale)}
+    />
+  </div>
+
+  <!-- Row 4: Monetization (full width) -->
   <Input
-    label={t('contact.subject', locale)}
-    name="subject"
+    label={t('contact.monetization', locale)}
+    name="monetization"
     type="text"
+    placeholder={t('contact.monetizationPlaceholder', locale)}
   />
 
-  <Textarea
-    label={t('contact.message', locale)}
-    name="message"
-    required
-    rows={5}
-  />
+  <!-- WYSIWYG Editor — replaces plain Textarea for the "message" field -->
+  <div class="space-y-2">
+    <label class="block text-sm font-medium text-foreground" for="editorjs-wrapper">
+      {t('contact.message', locale)} <span class="text-destructive" aria-hidden="true">*</span>
+    </label>
+
+    <!-- Editor.js mounts here -->
+    <div
+      id="editorjs-wrapper"
+      class="editorjs-host min-h-[220px] rounded-lg border border-border bg-background px-4 py-3 text-sm text-foreground transition-colors focus-within:border-brand-500 focus-within:ring-2 focus-within:ring-brand-500/20"
+      aria-label={t('contact.message', locale)}
+    ></div>
+
+    <!-- Serialized JSON injected here before submit — read by the API endpoint -->
+    <input type="hidden" name="message" id="message-hidden" />
+  </div>
 
   <!-- Honeypot field for spam protection -->
   <div class="hidden" aria-hidden="true">
@@ -97,63 +134,253 @@ const {
       type="submit"
       id="submit-button"
       disabled={unconfigured && !import.meta.env.DEV}
-      class="gap-2 cta-btn-brand"
+      class="gap-2"
     >
       {t('contact.send', locale)}
-      <Icon name="arrow-right" size="sm" />
+      <Icon name="send" size="sm" />
     </Button>
   </div>
 </form>
 
+<!--
+  Editor.js — bundled by Vite (no is:inline, no CDN).
+  Astro processes this <script> tag and bundles the npm imports automatically.
+-->
 <script>
-  function initContactForm() {
-    const form = document.getElementById('contact-form') as HTMLFormElement;
-    const button = document.getElementById('submit-button') as HTMLButtonElement;
-    const message = document.getElementById('form-message') as HTMLDivElement;
+  import EditorJS from '@editorjs/editorjs';
+  import Header from '@editorjs/header';
+  import ImageTool from '@editorjs/image';
+  import List from '@editorjs/list';
+  import LinkTool from '@editorjs/link';
+  import AttachesTool from '@editorjs/attaches';
 
-    if (!form || !button || !message) return;
+  let editor: InstanceType<typeof EditorJS> | null = null;
 
-    const successMessage = form.dataset.successMessage || 'Message sent successfully!';
-    const originalButtonHTML = button.innerHTML;
+  async function initEditor(): Promise<void> {
+    const wrapper     = document.getElementById('editorjs-wrapper') as HTMLElement | null;
+    const hiddenInput = document.getElementById('message-hidden') as HTMLInputElement | null;
+    const form        = document.getElementById('contact-form') as HTMLFormElement | null;
+    const button      = document.getElementById('submit-button') as HTMLButtonElement | null;
+    const messageEl   = document.getElementById('form-message') as HTMLElement | null;
 
-    form.addEventListener('submit', async (e) => {
+    if (!wrapper || !hiddenInput || !form || !button || !messageEl) return;
+
+    // Destroy existing instance before re-init (View Transitions / hot reload)
+    if (editor) {
+      try { await editor.destroy(); } catch { /* ignore */ }
+      editor = null;
+      wrapper.innerHTML = '';
+    }
+
+    editor = new EditorJS({
+      holder: wrapper,
+      placeholder: 'Cuéntanos tu idea en detalle: qué problema resuelve, cómo funciona, qué la hace única…',
+      tools: {
+        header: {
+          class: Header,
+          inlineToolbar: true,
+          config: { levels: [2, 3], defaultLevel: 2 },
+        },
+        list: {
+          class: List,
+          inlineToolbar: true,
+          config: { defaultStyle: 'unordered' },
+        },
+        image: {
+          class: ImageTool,
+          config: {
+            // Upload endpoint — mirrors the /api/contact pattern; use a
+            // dedicated upload route if you need server-side image handling.
+            // For now we use base64 so no extra endpoint is required.
+            uploader: {
+              uploadByFile(file: File) {
+                return new Promise((resolve) => {
+                  const reader = new FileReader();
+                  reader.onload = () =>
+                    resolve({ success: 1, file: { url: reader.result as string } });
+                  reader.readAsDataURL(file);
+                });
+              },
+              uploadByUrl(url: string) {
+                return Promise.resolve({ success: 1, file: { url } });
+              },
+            },
+          },
+        },
+        linkTool: {
+          class: LinkTool,
+          config: {
+            // Proxy endpoint for link metadata; leave blank to disable previews.
+            endpoint: '',
+          },
+        },
+        attaches: {
+          class: AttachesTool,
+          config: {
+            uploader: {
+              uploadByFile(file: File) {
+                return new Promise((resolve) => {
+                  const reader = new FileReader();
+                  reader.onload = () =>
+                    resolve({
+                      success: 1,
+                      file: {
+                        url: reader.result as string,
+                        name: file.name,
+                        size: file.size,
+                      },
+                    });
+                  reader.readAsDataURL(file);
+                });
+              },
+            },
+          },
+        },
+      },
+      minHeight: 180,
+    });
+
+    // Wait for the editor to be fully ready before attaching submit handler
+    await editor.isReady;
+
+    const submitHandler = async (e: SubmitEvent) => {
       e.preventDefault();
 
-      button.disabled = true;
-      button.textContent = form.dataset.sending || 'Sending…';
-      message.classList.add('hidden');
+      // Validate editor content
+      let outputData;
+      try {
+        outputData = await editor!.save();
+      } catch {
+        showMessage(messageEl, 'Could not read editor content. Please try again.', 'error');
+        return;
+      }
+
+      const plainText = outputData.blocks
+        .map((b) => {
+          const d = b.data as Record<string, unknown>;
+          if (typeof d.text === 'string') return d.text;
+          if (Array.isArray(d.items)) return (d.items as { content?: string; text?: string }[]).map(i => i.content ?? i.text ?? '').join('\n');
+          if (typeof d.caption === 'string') return d.caption;
+          return '';
+        })
+        .join('\n')
+        .replace(/<[^>]+>/g, '') // strip any inline HTML tags from editor output
+        .trim();
+
+      if (plainText.length < 10) {
+        showMessage(messageEl, 'Por favor describe tu idea con más detalle (al menos un par de oraciones).', 'error');
+        return;
+      }
+
+      hiddenInput.value = JSON.stringify(outputData);
+
+      // Submit via fetch
+      const successMsg = form.dataset.successMessage ?? 'Idea enviada!';
+      const origHTML   = button.innerHTML;
+      button.disabled  = true;
+      button.textContent = form.dataset.sending ?? 'Enviando…';
+      messageEl.classList.add('hidden');
 
       try {
-        const formData = new FormData(form);
-        const response = await fetch(form.action, {
-          method: 'POST',
-          body: formData,
-        });
-
-        const data = await response.json();
+        const res  = await fetch(form.action, { method: 'POST', body: new FormData(form) });
+        const data = await res.json() as { success: boolean; errors?: Record<string, string[]> };
 
         if (data.success) {
-          message.textContent = successMessage;
-          message.className = 'text-sm text-success-strong';
+          showMessage(messageEl, successMsg, 'success');
           form.reset();
+          await editor!.clear();
         } else {
-          const errors = data.errors
+          const errText = data.errors
             ? Object.values(data.errors).flat().join(', ')
-            : (form.dataset.genericError || 'Something went wrong');
-          message.textContent = errors as string;
-          message.className = 'text-sm text-destructive';
+            : (form.dataset.genericError ?? 'Algo salió mal');
+          showMessage(messageEl, errText, 'error');
         }
       } catch {
-        message.textContent = form.dataset.errorMessage || 'Failed to send message. Please try again.';
-        message.className = 'text-sm text-destructive';
+        showMessage(messageEl, form.dataset.errorMessage ?? 'Error al enviar. Intenta de nuevo.', 'error');
       } finally {
-        button.disabled = false;
-        button.innerHTML = originalButtonHTML;
-        message.classList.remove('hidden');
+        button.disabled   = false;
+        button.innerHTML  = origHTML;
       }
-    });
+    };
+
+    form.addEventListener('submit', submitHandler);
   }
 
-  initContactForm();
-  document.addEventListener('astro:after-swap', initContactForm);
+  function showMessage(el: HTMLElement, text: string, type: 'success' | 'error') {
+    el.textContent  = text;
+    el.className    = type === 'success'
+      ? 'text-sm text-success-strong'
+      : 'text-sm text-destructive';
+    el.classList.remove('hidden');
+  }
+
+  // Init on first load and after View Transitions
+  initEditor();
+  document.addEventListener('astro:after-swap', initEditor);
 </script>
+
+<style is:global>
+  /* ── Editor.js host ──────────────────────────────────────────────────────── */
+  .editorjs-host .ce-block__content,
+  .editorjs-host .ce-toolbar__content {
+    max-width: 100%;
+  }
+
+  .editorjs-host .codex-editor__redactor {
+    padding-bottom: 0.5rem !important;
+  }
+
+  .editorjs-host .ce-paragraph,
+  .editorjs-host .ce-paragraph[data-placeholder]:empty::before {
+    color: var(--color-foreground);
+    line-height: 1.65;
+  }
+
+  .editorjs-host h2.ce-header,
+  .editorjs-host h3.ce-header {
+    color: var(--color-foreground);
+  }
+
+  /* Toolbar buttons */
+  .editorjs-host .ce-toolbar__plus,
+  .editorjs-host .ce-toolbar__settings-btn {
+    color: var(--color-foreground-muted);
+  }
+  .editorjs-host .ce-toolbar__plus:hover,
+  .editorjs-host .ce-toolbar__settings-btn:hover {
+    color: var(--color-brand-500);
+    background: color-mix(in oklch, var(--color-brand-500) 10%, transparent);
+  }
+
+  /* Inline toolbar */
+  .editorjs-host .ce-inline-tool--active {
+    color: var(--color-brand-500) !important;
+  }
+
+  /* Popover (block picker, settings panel) */
+  .editorjs-host .ce-popover {
+    --color-background: var(--color-background-secondary);
+    --color-border: var(--color-border);
+    --color-text-primary: var(--color-foreground);
+    --color-text-secondary: var(--color-foreground-muted);
+  }
+
+  /* Quote block */
+  .editorjs-host .cdx-quote-caption,
+  .editorjs-host .cdx-quote__text {
+    color: var(--color-foreground);
+    border-color: var(--color-border);
+  }
+
+  /* Image block */
+  .editorjs-host .image-tool__caption {
+    color: var(--color-foreground-muted);
+  }
+
+  /* Attaches block */
+  .editorjs-host .cdx-attaches {
+    border-color: var(--color-border);
+    background: var(--color-background-secondary);
+    color: var(--color-foreground);
+  }
+</style>

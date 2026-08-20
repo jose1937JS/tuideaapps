@@ -1,0 +1,744 @@
+{
+  "nav": {
+    "skipToContent": "Ir al contenido",
+    "openMenu": "Abrir menú",
+    "closeMenu": "Cerrar menú",
+    "selectLanguage": "Seleccionar idioma",
+    "currentLanguage": "Idioma actual",
+    "mainNav": "Navegación principal",
+    "mobileNav": "Navegación móvil",
+    "toggleMenu": "Cambiar menú",
+    "sectionNavigate": "Navegación",
+    "searchSite": "Buscar en este sitio",
+    "sectionTheme": "Tema",
+    "sectionLanguage": "Idioma",
+    "sectionConnect": "Seguir",
+    "items": {
+      "home": "Inicio",
+      "services": "Servicios",
+      "projects": "Proyectos",
+      "blog": "Blog",
+      "about": "Acerca de",
+      "contact": "Contacto"
+    }
+  },
+  "common": {
+    "readMore": "Leer más",
+    "loading": "Cargando…",
+    "backToTop": "Volver arriba",
+    "search": "Buscar",
+    "submit": "Enviar",
+    "cancel": "Cancelar",
+    "next": "Siguiente",
+    "previous": "Anterior",
+    "home": "Inicio",
+    "map": "Mapa",
+    "mapConsentPrompt": "Acepta las cookies para cargar el mapa interactivo.",
+    "viewOnGoogleMaps": "Ver en Google Maps",
+    "themeModeTitle": "Tema: {mode} (haz clic para cambiar)",
+    "googleMaps": "Google Maps",
+    "progress": "Progreso",
+    "themeMode": "Tema: {mode}",
+    "browseByTag": "Navegar por etiqueta",
+    "techStack": "Tecnologías",
+    "togglePassword": "Mostrar u ocultar contraseña",
+    "breadcrumb": "Ruta de navegación",
+    "copyCode": "Copiar código al portapapeles",
+    "dismiss": "Cerrar",
+    "notifications": "Notificaciones",
+    "closeDialog": "Cerrar diálogo",
+    "tabs": "Pestañas",
+    "verticalTabs": "Pestañas verticales"
+  },
+  "blog": {
+    "title": "Blog",
+    "description": "Artículos y actualizaciones recientes",
+    "readingTime": "{minutes} min de lectura",
+    "publishedOn": "Publicado el {date}",
+    "updatedOn": "Actualizado el {date}",
+    "writtenBy": "Escrito por {author}",
+    "tagsLabel": "Etiquetas",
+    "featured": "Destacado",
+    "draft": "Borrador",
+    "noPostsFound": "No se encontraron publicaciones.",
+    "tableOfContents": "Tabla de contenido",
+    "shareThisPost": "Compartir esta publicación",
+    "relatedPosts": "Publicaciones relacionadas",
+    "share": "Compartir:",
+    "shareOn": "Compartir en {platform}",
+    "copyLink": "Copiar enlace",
+    "metaTitle": "Blog",
+    "metaDescription": "El blog de Astro Rocket: guías prácticas para configurar, personalizar y crear con el tema.",
+    "heroBadge": "Todas las publicaciones",
+    "heroDescription": "Todo lo que necesitas saber sobre Astro Rocket, explicado en guías prácticas.",
+    "allPosts": "Todas las publicaciones",
+    "noPosts": "No se encontraron publicaciones",
+    "pageMetaTitle": "Blog — Página {page}",
+    "pageMetaDescription": "Página {page} de {total} — guías prácticas para configurar, personalizar y crear con Astro Rocket.",
+    "pageBadge": "Página {page} de {total}",
+    "newestPosts": "Publicaciones más recientes",
+    "tagMetaTitle": "#{tag} — Blog",
+    "tagMetaDescription": "Publicaciones con la etiqueta \"{tag}\".",
+    "tagBadge": "Etiqueta",
+    "tagCountOne": "{count} publicación con la etiqueta \"{tag}\".",
+    "tagCountOther": "{count} publicaciones con la etiqueta \"{tag}\".",
+    "tagEmpty": "No se encontraron publicaciones para esta etiqueta.",
+    "tagBackToAll": "Volver a todas las publicaciones",
+    "onThisPage": "En esta página",
+    "tocShow": "Mostrar",
+    "tocHide": "Ocultar",
+    "backToBlog": "Volver al blog",
+    "updated": "Actualizado",
+    "rssFeed": "Feed RSS",
+    "cta": {
+      "heading": "¿Listo para crear?",
+      "description": "Clona Astro Rocket, elige un tema y lanza tu próximo proyecto en minutos.",
+      "button": "Empezar"
+    }
+  },
+  "comments": {
+    "title": "Comentarios",
+    "loadError": "No se pudieron cargar los comentarios. Actualiza la página e inténtalo de nuevo.",
+    "requiresJs": "Los comentarios requieren JavaScript para cargarse."
+  },
+  "projects": {
+    "title": "Proyectos",
+    "description": "Cosas que he construido",
+    "viewProject": "Ver proyecto",
+    "viewSource": "Ver código fuente",
+    "noProjectsFound": "No se encontraron proyectos.",
+    "carouselChooseSlide": "Seleccionar diapositiva",
+    "carouselNextSlide": "Diapositiva siguiente",
+    "carouselPreviousSlide": "Diapositiva anterior",
+    "galleryLabel": "Vista de medios",
+    "galleryClose": "Cerrar vista ampliada",
+    "galleryNextImage": "Imagen siguiente",
+    "galleryPreviousImage": "Imagen anterior",
+    "metaTitle": "Proyectos",
+    "metaDescription": "Trabajo seleccionado: sitios web, herramientas y proyectos de código abierto creados por Astro Rocket.",
+    "heroBadge": "Trabajo seleccionado",
+    "heroDescription": "El trabajo del que estoy más orgulloso.",
+    "allProjects": "Todos los proyectos",
+    "pageMetaTitle": "Proyectos — Página {page}",
+    "pageMetaDescription": "Página {page} de {total} — trabajo seleccionado, herramientas y proyectos de código abierto de Astro Rocket.",
+    "pageBadge": "Página {page} de {total}",
+    "tagMetaTitle": "#{tag} — Proyectos",
+    "tagMetaDescription": "Proyectos con la etiqueta \"{tag}\".",
+    "tagBadge": "Etiqueta",
+    "tagCountOne": "{count} proyecto con la etiqueta \"{tag}\".",
+    "tagCountOther": "{count} proyectos con la etiqueta \"{tag}\".",
+    "tagEmpty": "No se encontraron proyectos para esta etiqueta.",
+    "tagBackToAll": "Volver a todos los proyectos",
+    "backToProjects": "Volver a proyectos",
+    "moreProjects": "Más proyectos",
+    "ctaBadge": "Hablemos",
+    "ctaHeading": "Hablemos de tus necesidades",
+    "ctaLead": "Cada sitio web que creo es un diseño personalizado, hecho con el cuidado que ves aquí. Dime qué tienes en mente.",
+    "ctaPrimary": "Enviar mensaje",
+    "ctaSecondary": "Más sobre mí",
+    "closingHeading": "¿Tienes un proyecto en mente?",
+    "closingLead": "Ya sea una nueva creación o algo que necesite una nueva perspectiva, me encantaría saberlo."
+  },
+  "pagination": {
+    "page": "Página {current} de {total}",
+    "label": "Paginación",
+    "previousPage": "Página anterior",
+    "nextPage": "Página siguiente",
+    "morePages": "Más páginas"
+  },
+  "errors": {
+    "pageNotFound": "Página no encontrada",
+    "pageNotFoundMessage": "La página que buscas no existe o se ha movido.",
+    "goHome": "Ir a la página de inicio",
+    "metaTitle": "Página no encontrada",
+    "metaDescription": "Esta página se ha movido, eliminado o nunca existió.",
+    "badge": "404 — página no encontrada",
+    "titleLead": "Página no",
+    "titleHighlight": "encontrada.",
+    "description": "Esta página se ha movido, eliminado o nunca existió. Te ayudaremos a volver a la normalidad.",
+    "backHome": "Volver a inicio",
+    "browseBlog": "Ver el blog",
+    "tryInstead": "Prueba alguna de estas",
+    "projectsDesc": "Trabajos seleccionados y estudios de caso.",
+    "blogDesc": "Notas sobre diseño, código y la profesión.",
+    "contactTitle": "Contacto",
+    "contactDesc": "Inicia una conversación sobre tu proyecto."
+  },
+  "newsletter": {
+    "heading": "Suscríbete al boletín",
+    "description": "Recibe las últimas publicaciones en tu bandeja de entrada.",
+    "emailPlaceholder": "Introduce tu dirección de correo electrónico",
+    "subscribe": "Suscribirse",
+    "subscribing": "Suscribiendo…",
+    "success": "¡Gracias por suscribirte!",
+    "genericError": "Algo salió mal",
+    "notConfigured": "Aún no está configurado: configura RESEND_API_KEY y RESEND_AUDIENCE_ID para activarlo. Solo tú ves esta línea.",
+    "unavailable": "La suscripción no está disponible en este momento.",
+    "error": "Suscripción fallida. Inténtalo de nuevo."
+  },
+  "contact": {
+    "heading": "Cuéntanos tu idea",
+    "name": "Nombre completo",
+    "email": "Correo electrónico",
+    "phone": "Teléfono (opcional)",
+    "subject": "Nombre / Título de la idea",
+    "appType": "Tipo de proyecto",
+    "appTypePlaceholder": "App móvil, sistema web, ambos…",
+    "targetAudience": "Público objetivo",
+    "targetAudiencePlaceholder": "¿Para quién es esta idea?",
+    "monetization": "Modelo de monetización",
+    "monetizationPlaceholder": "Suscripciones, marketplace, publicidad, freemium…",
+    "message": "Describe tu idea",
+    "messagePlaceholder": "Cuéntanos tu idea en detalle: qué problema resuelve, cómo funciona, qué la hace única…",
+    "send": "Enviar mi idea",
+    "sending": "Enviando…",
+    "success": "¡Tu idea fue recibida! La revisaremos y nos pondremos en contacto pronto.",
+    "genericError": "Algo salió mal",
+    "notConfigured": "Aún no está configurado: configura RESEND_API_KEY para activarlo. Solo tú ves esta línea.",
+    "unavailable": "Este formulario no está disponible en este momento.",
+    "error": "Envío fallido. Inténtalo de nuevo."
+  },
+  "theme": {
+    "selectColourTheme": "Seleccionar tema de color",
+    "colourTheme": "Tema de color",
+    "colourMode": "Modo de color",
+    "modeTrigger": "Tema: {mode}. Haz clic para cambiar.",
+    "system": "Sistema",
+    "light": "Claro",
+    "dark": "Oscuro",
+    "currentlyLight": "Actualmente claro",
+    "currentlyDark": "Actualmente oscuro",
+    "swatchLabel": "Tema {name}"
+  },
+  "search": {
+    "placeholder": "Buscar publicaciones, proyectos y páginas…",
+    "inputLabel": "Búsqueda",
+    "resultsLabel": "Resultados de búsqueda",
+    "hint": "Empieza a escribir para buscar en el sitio.",
+    "noResults": "No hay resultados para “{query}”",
+    "unavailable": "El índice de búsqueda se genera durante la compilación y no está disponible en <code class=\"rounded bg-secondary px-1.5 py-0.5 text-xs\">astro dev</code>.<br />Ejecuta <code class=\"rounded bg-secondary px-1.5 py-0.5 text-xs\">pnpm build &amp;&amp; pnpm preview</code> para probarlo localmente."
+  },
+  "video": {
+    "playLabel": "Reproducir video: {title}",
+    "watchOn": "Ver en YouTube"
+  },
+  "footer": {
+    "copyright": "© {year} {siteName}",
+    "credit": "Tema de <a href=\"https://hansmartens.dev\" class=\"transition-colors hover:text-foreground\" target=\"_blank\" rel=\"noopener noreferrer\">Hans Martens Dev</a>",
+    "builtWith": "Construido con Astro Rocket",
+    "groups": {
+      "site": "Sitio",
+      "topics": "Temas",
+      "projects": "Proyectos",
+      "questions": "¿Preguntas?"
+    },
+    "followOn": "Síguenos en {platform}"
+  },
+  "pages": {
+    "about": {
+      "meta": {
+        "title": "Acerca de — Tema gratuito de código abierto para Astro 7",
+        "description": "Qué es Astro Rocket y cómo se construyó: un tema de inicio gratuito y ultrarrápido para Astro 7 con 44 componentes diseñados, 12 temas de color, i18n incorporado y modo oscuro."
+      },
+      "hero": {
+        "badge": "Acerca de",
+        "titleLead": "Astro Rocket —",
+        "typingWords": [
+          "Ultrarrápido",
+          "Tema de inicio",
+          "44 Componentes",
+          "12 Temas",
+          "Modo oscuro",
+          "i18n incorporado"
+        ],
+        "typingWordsMobile": [
+          "Ultrarrápido",
+          "Tema de inicio",
+          "12 Temas",
+          "Modo oscuro",
+          "i18n incorporado"
+        ],
+        "description": "Un tema de inicio gratuito y de código abierto para Astro 7 para construir todo."
+      },
+      "whatYouGet": {
+        "badge": "Lo que obtienes",
+        "heading": "Todo lo que un sitio web necesita",
+        "lead": "La biblioteca de componentes es el corazón del tema. Todo lo demás ya está incluido.",
+        "items": [
+          {
+            "icon": "component",
+            "title": "44 componentes diseñados",
+            "description": "Desde botones hasta secciones de héroe completas: tipificados, accesibles, consistentes y documentados en una exhibición en vivo."
+          },
+          {
+            "icon": "paintbrush",
+            "title": "Páginas para empezar",
+            "description": "Inicio, acerca de, servicios, contacto, blog, proyectos y 404, completamente diseñados y responsivos, listos para que los hagas tuyos."
+          },
+          {
+            "icon": "palette",
+            "title": "12 temas de color",
+            "description": "Cambia la paleta de colores completa en vivo desde la cabecera. Incluye modo claro y oscuro."
+          },
+          {
+            "icon": "book-open",
+            "title": "Blog con tabla de contenidos",
+            "description": "MDX, RSS, etiquetas, comentarios, publicaciones relacionadas y una tabla de contenidos con seguimiento de desplazamiento. Escribe y publica."
+          },
+          {
+            "icon": "image",
+            "title": "Proyectos con galerías",
+            "description": "Una sección de portafolio con galerías de fotos, carruseles de video, etiquetas y una tabla de contenidos personalizada."
+          },
+          {
+            "icon": "globe",
+            "title": "i18n completo, opcional",
+            "description": "Blog, proyectos, navegación, formularios y 404: todos localizados por idioma. Desactivado por defecto, sin coste si no lo usas."
+          },
+          {
+            "icon": "search",
+            "title": "Búsqueda en el sitio",
+            "description": "Búsqueda estática rápida (Pagefind) con una ventana ⌘K: cero JavaScript hasta que se abre."
+          },
+          {
+            "icon": "trending-up",
+            "title": "Kit de herramientas SEO",
+            "description": "Metadatos, sitemaps, datos estructurados e imágenes OG, correctos desde el principio."
+          },
+          {
+            "icon": "server",
+            "title": "Formularios y despliegue",
+            "description": "Formularios de contacto y boletín protegidos contra spam, y despliegue a Vercel, Netlify o Cloudflare con un solo interruptor."
+          }
+        ]
+      },
+      "principles": {
+        "badge": "Principios de diseño",
+        "heading": "Construido con intención",
+        "lead": "Cada elección en Astro Rocket, desde la estructura de componentes hasta la configuración predeterminada, surge de los mismos tres principios.",
+        "items": [
+          {
+            "icon": "zap",
+            "title": "Rendimiento primero",
+            "description": "JavaScript estándar cero. Cada componente está optimizado para velocidad, Core Web Vitals y salida compacta."
+          },
+          {
+            "icon": "badge",
+            "title": "Experiencia del desarrollador",
+            "description": "TypeScript en todas partes, configuraciones predeterminadas sensatas y una biblioteca de componentes que puedes arrastrar y soltar en cualquier página."
+          },
+          {
+            "icon": "rocket",
+            "title": "Moderno desde cero",
+            "description": "Astro 7, Tailwind CSS 4 y una arquitectura limpia que es fácil de extender y mantener."
+          }
+        ]
+      },
+      "stack": {
+        "badge": "Herramientas y tecnología",
+        "title": "La pila",
+        "description": "Las tecnologías detrás de Astro Rocket, elegidas por su rendimiento, excelente experiencia de desarrollador y confiabilidad a largo plazo."
+      },
+      "faq": {
+        "badge": "Bueno saber",
+        "heading": "Preguntas frecuentes",
+        "lead": "Todo lo que necesitas saber antes de empezar.",
+        "cards": [
+          {
+            "icon": "rocket",
+            "title": "Sobre Astro",
+            "items": [
+              {
+                "question": "¿Qué es Astro?",
+                "answer": "Astro es un framework web moderno construido para sitios impulsados por contenido. Ofrece cero JavaScript por defecto: solo se envía lo que la página realmente necesita. El resultado: tiempos de carga rápidos, excelentes puntuaciones en Core Web Vitals y código compacto y mantenible."
+              },
+              {
+                "question": "¿Por qué construir con Astro?",
+                "answer": "Astro es la elección correcta para sitios ricos en contenido: JavaScript mínimo, HTML limpio, SEO bueno por defecto y una experiencia de desarrollador que no se interpone en tu camino. Es compacto, enfocado y construido para durar."
+              },
+              {
+                "question": "¿Qué puedo construir con Astro Rocket?",
+                "answer": "Portafolios, sitios de negocios, páginas de marketing, blogs, sitios de documentación: cualquier proyecto impulsado por contenido. Astro Rocket te brinda la estructura, los componentes y las configuraciones predeterminadas para empezar de inmediato."
+              },
+              {
+                "question": "¿Está Astro Rocket en el directorio oficial de temas de Astro?",
+                "answer": "Sí. <a href=\"https://astro.build/themes/details/astro-rocket/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"underline underline-offset-2 decoration-brand-500 hover:text-brand-400 transition-colors\">Astro Rocket</a> está en el directorio oficial de temas de Astro como un tema gratuito y listo para producción."
+              },
+              {
+                "question": "¿Sigue Astro Rocket las nuevas versiones de Astro?",
+                "answer": "Sí. Astro Rocket se mantiene activamente y se actualiza para seguir las nuevas versiones de Astro. Sigue el blog o mantente atento al repositorio de GitHub para ver las actualizaciones."
+              }
+            ]
+          },
+          {
+            "icon": "code-2",
+            "title": "Usar el tema",
+            "items": [
+              {
+                "question": "¿Es de uso gratuito?",
+                "answer": "Sí, completamente gratis. Astro Rocket tiene licencia MIT: úsalo para proyectos personales y comerciales, no se requiere atribución."
+              },
+              {
+                "question": "¿Cómo cambio de tema?",
+                "answer": "Cambia una línea en tu configuración. Astro Rocket viene con 12 temas de color hechos a mano: cámbialos instantáneamente sin tocar una sola línea de CSS."
+              },
+              {
+                "question": "¿Soporta TypeScript?",
+                "answer": "Sí, TypeScript se usa en todas partes. Todos los componentes, configuraciones y utilidades están completamente tipados."
+              },
+              {
+                "question": "¿Cómo agrego mi propio idioma para i18n?",
+                "answer": "La i18n de Astro Rocket se basa en la configuración. Agrega tu locale al archivo de configuración de i18n, crea un archivo de traducción correspondiente y el enrutamiento y la interfaz se adaptarán automáticamente."
+              },
+              {
+                "question": "¿Dónde reporto errores o sugiero funciones?",
+                "answer": "Abre un problema o inicia una discusión en el <a href=\"https://github.com/hansmartensdev/astro-rocket\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"underline underline-offset-2 decoration-brand-500 hover:text-brand-400 transition-colors\">repositorio de GitHub</a>. Las contribuciones y la retroalimentación son siempre bienvenidas."
+              }
+            ]
+          }
+        ]
+      },
+      "openSource": {
+        "badge": "Código abierto",
+        "heading": "Construido en público",
+        "description": "Astro Rocket es gratuito, de código abierto y tiene licencia MIT. Mira el código fuente, abre problemas, envía PRs, o simplemente clónalo y construye algo hermoso.",
+        "button": "Ver en GitHub",
+        "cards": [
+          {
+            "title": "Hecho por Hans Martens Dev",
+            "text": "Astro Rocket está diseñado y construido por <a href=\"https://hansmartens.dev\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"underline underline-offset-2 decoration-brand-500 hover:text-brand-400 transition-colors\">Hans Martens Dev</a>, un desarrollador de temas de Astro con sede en Veghel."
+          },
+          {
+            "title": "Licencia MIT",
+            "text": "Gratis para usar en proyectos personales y comerciales. No se requiere atribución, aunque una estrella en GitHub siempre es apreciada."
+          },
+          {
+            "title": "Mantenimiento activo",
+            "text": "El tema se mantiene actualizado con las nuevas versiones de Astro y se mejora regularmente en función de los comentarios de la comunidad."
+          }
+        ]
+      },
+      "cta": {
+        "badge": "Empezar",
+        "heading": "¿Listo para construir?",
+        "description": "Clona Astro Rocket, elige un tema y lanza tu próximo proyecto en minutos.",
+        "button": "Empezar"
+      }
+    },
+    "services": {
+      "meta": {
+        "title": "Servicios — Diseño web, desarrollo web y optimización web",
+        "description": "Diseño web freelance, desarrollo web y optimización web: sitios web personalizados de Astro limpios y ultrarrápidos. Una primera consulta gratuita, una propuesta clara, un precio fijo."
+      },
+      "includedLabel": "Lo que obtienes",
+      "hero": {
+        "badge": "Servicios",
+        "titleLead": "Diseño web, desarrollo web,",
+        "titleHighlight": "y optimización web",
+        "description": "Tres servicios, un producto: un sitio web personalizado de Astro limpio y ultrarrápido en el que estarás orgulloso de poner tu nombre.",
+        "jumpLabels": [
+          "Diseño web",
+          "Desarrollo web",
+          "Optimización web"
+        ]
+      },
+      "design": {
+        "badge": "Diseño",
+        "heading": "Diseño web",
+        "paragraphs": [
+          "El diseño web es cómo se ve y se siente tu sitio web: el diseño, los colores, las imágenes y la forma en que los visitantes encuentran su camino.",
+          "Diseño cada sitio web en torno a tu negocio — tu marca, tu contenido y los clientes a los que quieres llegar — para que cause una fuerte primera impresión y guíe a las personas directamente al núcleo. Elegante, moderno y hecho para funcionar en cualquier pantalla, desde el monitor hasta el teléfono."
+        ],
+        "included": [
+          {
+            "lead": "Un diseño que es tuyo",
+            "text": "moldeado en torno a tu negocio, tu marca y los clientes a los que quieres llegar."
+          },
+          {
+            "lead": "Una fuerte primera impresión",
+            "text": "una apariencia elegante y moderna que muestra de inmediato quién eres."
+          },
+          {
+            "lead": "Navegación clara",
+            "text": "un diseño que guía a los visitantes directamente a lo que es importante para ellos."
+          },
+          {
+            "lead": "Un diseño para cada pantalla",
+            "text": "se ve y funciona maravillosamente en teléfono, tableta y escritorio."
+          },
+          {
+            "lead": "Tu contenido en su mejor momento",
+            "text": "tus palabras e imágenes en un diseño que es agradable de leer y se ve bien."
+          }
+        ],
+        "ctaLabel": "Discute un proyecto de diseño"
+      },
+      "development": {
+        "badge": "Desarrollo",
+        "heading": "Desarrollo web",
+        "paragraphs": [
+          "El desarrollo web es la construcción de tu sitio web: convertir el diseño en el código que se ejecuta en el navegador de tu visitante.",
+          "Construyo con Astro, un framework moderno en el que confían para algunos de los sitios web más rápidos en línea. Esto hace que tu sitio sea rápido, seguro y fácil de mantener durante años. Y es tuyo desde el primer día, con el código, el dominio y el hosting a tu nombre."
+        ],
+        "included": [
+          {
+            "lead": "Un sitio web ultrarrápido",
+            "text": "construido con Astro, el framework detrás de algunos de los sitios web más rápidos en línea."
+          },
+          {
+            "lead": "Un sitio web seguro y confiable",
+            "text": "uno que se mantiene seguro y sigue funcionando, año tras año."
+          },
+          {
+            "lead": "Propiedad total",
+            "text": "el código, el dominio y el hosting a tu nombre desde el primer día."
+          },
+          {
+            "lead": "Cuidado posterior al lanzamiento",
+            "text": "tu sitio web se mantiene y se asegura con el plan de mantenimiento mensual, mientras tú te enfocas en tu negocio."
+          },
+          {
+            "lead": "Espacio para crecer",
+            "text": "espacio para nuevas páginas y funciones cuando tu negocio las necesite."
+          }
+        ],
+        "ctaLabel": "Ver proyectos recientes"
+      },
+      "performance": {
+        "badge": "Optimización",
+        "heading": "Optimización web",
+        "paragraphs": [
+          "La optimización web es el trabajo que hace que tu sitio web funcione: cargue rápido, tenga buena clasificación en los motores de búsqueda y funcione para todos.",
+          "Integro velocidad, SEO y accesibilidad desde la primera línea, no como un añadido. Así, tu sitio web es fácil de encontrar y entender para Google, se abre rápidamente para cada visitante y cualquiera que llegue puede usarlo."
+        ],
+        "included": [
+          {
+            "lead": "Un sitio web que Google y la IA encuentran",
+            "text": "construido para que los motores de búsqueda y los asistentes de IA puedan leer, comprender y recomendar tus páginas."
+          },
+          {
+            "lead": "Velocidad en cada dispositivo",
+            "text": "páginas que se mantienen rápidas, incluso en un teléfono o con una conexión lenta."
+          },
+          {
+            "lead": "Un sitio web para todos",
+            "text": "accesible para cada visitante, sin importar su dispositivo o limitación."
+          },
+          {
+            "lead": "Puntuaciones de alto rendimiento",
+            "text": "resultados sólidos en las propias pruebas de velocidad y calidad de Google (Lighthouse)."
+          },
+          {
+            "lead": "Optimización desde el primer día",
+            "text": "velocidad, SEO y accesibilidad integrados desde la primera línea."
+          }
+        ],
+        "ctaLabel": "Iniciar un proyecto"
+      },
+      "process": {
+        "badge": "Cómo funciona",
+        "heading": "Cómo transcurre un proyecto",
+        "lead": "Desde tu primer mensaje hasta un sitio web en vivo.",
+        "steps": [
+          {
+            "title": "Primer contacto",
+            "description": "Envías un mensaje a través del formulario de contacto. Respondo en un día hábil y programamos una llamada gratuita e informativa sobre lo que necesitas. Sin compromiso."
+          },
+          {
+            "title": "Propuesta",
+            "description": "Después de nuestra llamada, recibes un documento claro: lo que construiré, cuándo estará listo y el precio fijo. Tú decides con toda la información sobre la mesa."
+          },
+          {
+            "title": "Diseño y construcción",
+            "description": "Trabajo en ciclos cortos. Sigues el progreso en un enlace de staging y ves cómo tu sitio web toma forma."
+          },
+          {
+            "title": "Lanzamiento y soporte",
+            "description": "Tu sitio web se lanza en tu propio dominio y hosting, a tu nombre. Después, sigo estando disponible, y para actualizaciones regulares, existe el plan de mantenimiento mensual."
+          }
+        ]
+      },
+      "faq": {
+        "badge": "Preguntas",
+        "heading": "Preguntas y respuestas",
+        "lead": "Las cosas que los clientes preguntan antes de empezar.",
+        "cards": [
+          {
+            "icon": "badge",
+            "title": "Antes de empezar",
+            "items": [
+              {
+                "question": "¿Cuánto cuesta un sitio web?",
+                "answer": "Cada proyecto tiene un precio fijo, acordado antes de empezar. Sin facturación por horas, sin sorpresas posteriores. La llamada gratuita — y la revisión gratuita, si ya existe un sitio web — me dice lo que necesita tu proyecto, y recibes el precio en una propuesta clara."
+              },
+              {
+                "question": "¿Cuánto tiempo dura un proyecto?",
+                "answer": "Depende del tamaño del sitio web. La propuesta indica la planificación junto con el precio, para que conozcas ambos antes de empezar."
+              },
+              {
+                "question": "¿Qué pasa con mi sitio web actual?",
+                "answer": "Permanece en línea hasta que el nuevo esté listo. Tu contenido, tu dirección web y tus posiciones en Google se trasladan. Reviso tu sitio web actual antes de nuestra primera llamada, para que recibas respuestas claras desde el principio."
+              },
+              {
+                "question": "¿Debo encargarme yo del hosting o del dominio?",
+                "answer": "No. Yo configuro el hosting y el dominio por ti, a tu propio nombre. Si ya tienes un dominio, lo mantenemos."
+              },
+              {
+                "question": "¿Necesitamos reunirnos en persona?",
+                "answer": "No es necesario. La mayoría de los proyectos se realizan completamente por teléfono, video y correo electrónico. Trabajo con clientes en todo el mundo, y las zonas horarias rara vez son un problema."
+              }
+            ]
+          },
+          {
+            "icon": "user",
+            "title": "Colaborar conmigo",
+            "items": [
+              {
+                "question": "¿Eres una empresa o una agencia?",
+                "answer": "Soy una empresa unipersonal: un autónomo, no una agencia. Trabajas directamente con quien hace el trabajo, desde la primera conversación hasta el sitio web terminado. Sin equipo de ventas, sin gerentes de cuentas, sin traspasos."
+              },
+              {
+                "question": "¿Puedo modificar el sitio web yo mismo después del lanzamiento?",
+                "answer": "Simplemente puedes enviarme tus cambios, y para eso está el plan de mantenimiento mensual. Si quieres editar el sitio web tú mismo, menciónalo en la primera conversación y configuraré el sitio para ello."
+              },
+              {
+                "question": "¿Construyes también tiendas online?",
+                "answer": "No. Las grandes tiendas online son lo único que no construyo. Construyo todo lo demás que necesita un sitio web personalizado de Astro: cuéntame en la primera conversación lo que tienes en mente y seré honesto sobre si soy el constructor adecuado para ello."
+              },
+              {
+                "question": "¿El sitio web es realmente mío?",
+                "answer": "Completamente. El dominio, el hosting y el código están a tu nombre desde el primer día. Si alguna vez quieres seguir adelante, te llevas todo: no estás atado a nada."
+              },
+              {
+                "question": "¿Qué pasa si algo se rompe después del lanzamiento?",
+                "answer": "Pocas cosas pueden romperse: el sitio web no tiene plugins ni base de datos que puedan fallar. Y sigo estando disponible después del lanzamiento; para actualizaciones y monitoreo regulares, existe el plan de mantenimiento mensual."
+              }
+            ]
+          }
+        ]
+      },
+      "cta": {
+        "badge": "Hablemos",
+        "heading": "Hablemos de tus necesidades",
+        "description": "La primera conversación es gratuita e informativa, totalmente sin compromiso: por teléfono, video o correo electrónico. Obtendrás respuestas honestas y, después de la conversación, una propuesta clara con un cronograma y un precio fijo.",
+        "primary": "Envía un mensaje",
+        "secondary": "Más sobre mí"
+      }
+    },
+    "contact": {
+      "meta": {
+        "title": "Envía tu Idea",
+        "description": "¿Tienes una idea para una app o sistema web? Cuéntanosla. La desarrollamos, la lanzamos al mercado y compartimos las ganancias contigo."
+      },
+      "hero": {
+        "badge": "Envía tu idea",
+        "titleLead": "Cuéntanos tu",
+        "titleHighlight": "gran idea",
+        "description": "Completa el formulario con los detalles de tu idea. Nuestro equipo la revisará y se pondrá en contacto contigo en 1 a 2 días hábiles."
+      },
+      "formTitle": "Formulario de envío de idea",
+      "channelsTitle": "Otros canales",
+      "channelsSubtitle": "¿Prefieres un canal directo? Elige lo que mejor funcione.",
+      "emailLabel": "Correo electrónico",
+      "emailNote": "Envía un mensaje",
+      "socialNote": "Síguenos",
+      "basedIn": "Con sede en {country}"
+    },
+    "home": {
+      "meta": {
+        "title": "Desarrollamos tu Idea de App — Envía tu Concepto",
+        "description": "¿Tienes una idea para una app o sistema web? La desarrollamos profesionalmente, la lanzamos al mercado y compartimos las ganancias contigo. Envía tu idea hoy."
+      },
+      "hero": {
+        "badge": "Buscamos grandes ideas",
+        "titleLine1": "¿Tienes una gran idea?",
+        "titleLine2": "La desarrollamos juntos.",
+        "description": "Buscamos personas con ideas para apps y sistemas web. Comparte tu concepto: nuestro equipo técnico la desarrollará, diseñará y lanzará al mercado.",
+        "descriptionMobile": "Comparte tu idea de app o web: la desarrollamos y lanzamos. Ganancias compartidas contigo.",
+        "sendIdea": "Enviar mi idea",
+        "getStarted": "Cómo funciona"
+      },
+      "services": {
+        "badge": "Cómo funciona",
+        "heading": "Cuatro pasos para lanzar",
+        "lead": "De tu idea a un producto en el mercado sin inversión inicial.",
+        "learnMore": "Saber más",
+        "cards": [
+          { "icon": "lightbulb", "title": "1. Enviar tu idea", "description": "Comparte tu concepto innovador para una app móvil o sistema web. Cuéntanos qué problema resuelve y a quién va dirigido." },
+          { "icon": "lightbulb", "title": "2. Revisión y retroalimentación", "description": "Nuestro equipo revisa la idea, evalúa su viabilidad y te brinda retroalimentación constructiva sobre su potencial de mercado." },
+          { "icon": "cpu", "title": "3. Desarrollo profesional", "description": "Nuestro equipo técnico diseña, construye y prueba el producto: desde la arquitectura hasta el lanzamiento final." },
+          { "icon": "trending-up", "title": "4. Lanzamiento y ganancias", "description": "Lanzamos el producto al mercado para generar ingresos pasivos. Las ganancias se reparten entre todos los involucrados." }
+        ]
+      },
+      "workWithMe": {
+        "badge": "Ganancias compartidas",
+        "heading": "Los beneficios se reparten entre todos",
+        "lead": "Tu idea. Nuestra ejecución. Todos ganan.",
+        "cards": [
+          { "icon": "shield-check", "title": "Cero inversión inicial", "description": "Tú aportas la idea, nosotros asumimos el desarrollo, infraestructura y costos de lanzamiento. Sin capital de tu parte." },
+          { "icon": "users", "title": "Equipo técnico experto", "description": "Desarrolladores, diseñadores y gestores de producto experimentados trabajan en tu idea como si fuera propia." },
+          { "icon": "rocket", "title": "Lanzamiento al mercado", "description": "Gestionamos todo el go-to-market: tiendas de apps, plataformas web, marketing y escalado." },
+          { "icon": "bar-chart-2", "title": "Reparto de ganancias", "description": "Una vez que el producto genere ingresos, recibirás una parte de las ganancias como autor original de la idea." }
+        ],
+        "cta": "Enviar mi idea ahora"
+      },
+      "portfolio": {
+        "badge": "Proyectos",
+        "heading": "Ideas en desarrollo",
+        "lead": "Una selección de conceptos que estamos construyendo.",
+        "viewAll": "Ver todos los proyectos"
+      },
+      "testimonials": {
+        "badge": "Historias de éxito",
+        "heading": "Autores de ideas hablan",
+        "lead": "Experiencias reales de personas que compartieron su idea con nosotros.",
+        "items": [
+          {
+            "quote": "Tenía la idea desde hacía años pero no sabía cómo construirla. La envié y en pocas semanas teníamos un prototipo funcional. Ahora la app está en el mercado y genera ingresos cada mes.",
+            "name": "Carlos Rodríguez",
+            "role": "Autor de idea, FitTrack App"
+          },
+          {
+            "quote": "El proceso fue transparente desde el primer día. Me mantuvieron informado en cada etapa y el producto final superó todo lo que había imaginado. Recomiendo enviar tu idea sin dudarlo.",
+            "name": "María González",
+            "role": "Autora de idea, EduConnect Platform"
+          }
+        ]
+      },
+      "aboutTeaser": {
+        "badge": "Quiénes somos",
+        "headingLine1": "Equipo experto,",
+        "headingLine2": "visión compartida.",
+        "para1WithLocation": "Somos un estudio de emprendimiento digital con sede en {location} especializado en convertir ideas en productos exitosos. Tomamos tu concepto, aplicamos nuestra experiencia técnica y lo convertimos en una app o sistema web listo para el mercado.",
+        "para1NoLocation": "Somos un estudio de emprendimiento digital especializado en convertir ideas en productos exitosos. Tomamos tu concepto, aplicamos nuestra experiencia técnica y lo convertimos en una app o sistema web listo para el mercado.",
+        "para2": "En nuestro blog compartimos perspectivas sobre emprendimiento digital, desarrollo de productos y cómo hacer realidad las ideas.",
+        "moreAboutMe": "Conocer más sobre nosotros",
+        "statsIntro": "Algunos números.",
+        "stat1": "Ideas lanzadas",
+        "stat2": "Modelo de ganancias compartidas",
+        "stat3": "Alcance global",
+        "basedIn": "Ubicados en"
+      },
+      "blog": {
+        "badge": "Del blog",
+        "heading": "Emprendimiento digital",
+        "viewAll": "Ver todas las publicaciones"
+      },
+      "hireUs": {
+        "eyebrow": "Saltate los pasos",
+        "heading": "¿Te querés saltar todos los pasos y que construyamos tu idea de una vez?",
+        "lead": "También nos podés contratar directamente — y el proyecto terminado sería totalmente tuyo.",
+        "point1": "Sin pagos de regalías, sin divisiones porcentuales.",
+        "point2": "El control del proyecto y los beneficios que puedas sacar serían tuyos.",
+        "cta": "Hablemos"
+      },
+      "cta": {
+        "badge": "Únete",
+        "heading": "Envía tu idea hoy",
+        "description": "No dejes tu idea sin desarrollar. Compártela con nosotros: no te cuesta nada y podría convertirse en el próximo gran producto digital.",
+        "primary": "Enviar mi idea",
+        "secondary": "Conocer más"
+      }
+    }
+  }
+}

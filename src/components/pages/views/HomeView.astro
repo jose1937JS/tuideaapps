@@ -17,14 +17,12 @@ import Badge from '@/components/ui/data-display/Badge/Badge.astro';
 import Card from '@/components/ui/data-display/Card/Card.astro';
 import ProofTile from '@/components/ui/data-display/ProofTile/ProofTile.astro';
 import Icon from '@/components/ui/primitives/Icon/Icon.astro';
-import BlogCard from '@/components/blog/BlogCard.astro';
 import LetterGlitchBand from '@/components/patterns/LetterGlitchBand.astro';
 import StackMarquee from '@/components/landing/StackMarquee.astro';
 import { getCollection } from 'astro:content';
 import siteConfig from '@/config/site.config';
-import { getPostUrl, getPublishedPosts } from '@/lib/blog';
+import { getPublishedPosts } from '@/lib/blog';
 import { getVisibleProjects } from '@/lib/projects';
-import ProjectCard from '@/components/projects/ProjectCard.astro';
 import { t, tData, defaultLocale, localizedPath } from '@/i18n';
 
 interface Props {
@@ -45,27 +43,17 @@ interface Testimonial {
 
 const { locale = defaultLocale } = Astro.props;
 
-// Featured projects for this locale, falling back to the default locale so the
-// section is never empty on a locale that hasn't translated its projects yet.
+// Projects and posts are loaded but only used inside the commented-out sections;
+// keep the fetches so re-enabling those sections doesn't need further scaffolding.
 let projectItems = await getVisibleProjects(locale);
 if (projectItems.length === 0 && locale !== defaultLocale) {
   projectItems = await getVisibleProjects(defaultLocale);
 }
-const featuredProjects = projectItems
-  .filter((p) => p.data.featured)
-  .sort((a, b) => a.data.order - b.data.order)
-  .slice(0, 4);
 
 let postItems = await getPublishedPosts(locale);
 if (postItems.length === 0 && locale !== defaultLocale) {
   postItems = await getPublishedPosts(defaultLocale);
 }
-const posts = [...postItems]
-  .sort((a, b) => {
-    if (a.data.featured !== b.data.featured) return a.data.featured ? -1 : 1;
-    return b.data.publishedAt.valueOf() - a.data.publishedAt.valueOf();
-  })
-  .slice(0, 4);
 
 // Hero marquee — a focused subset of the tech stack, in this order, pulled from
 // the same `stack` collection so icons and links stay single-sourced. Seven logos
@@ -87,26 +75,30 @@ const hero = tData<{
   badge: string;
   titleLine1: string;
   titleLine2: string;
-  titleLine3: string;
   description: string;
   /** Shorter variant shown below the `sm` breakpoint so the hero stays compact on phones. */
   descriptionMobile: string;
-  github: string;
+  sendIdea: string;
   getStarted: string;
 }>('pages.home.hero', locale)!;
+
 const workWithMe = tData<{ badge: string; heading: string; lead: string; cards: IconCard[]; cta: string }>(
   'pages.home.workWithMe',
   locale
 )!;
+
 const servicesSection = tData<{ badge: string; heading: string; lead: string; learnMore: string; cards: IconCard[] }>(
   'pages.home.services',
   locale
 )!;
-const portfolio = tData<{ badge: string; heading: string; lead: string; viewAll: string }>('pages.home.portfolio', locale)!;
+
+// portfolio tData kept for when the section is re-enabled
+// const portfolio = tData<{ badge: string; heading: string; lead: string; viewAll: string }>('pages.home.portfolio', locale)!;
 const testimonials = tData<{ badge: string; heading: string; lead: string; items: Testimonial[] }>(
   'pages.home.testimonials',
   locale
 )!;
+
 const aboutTeaser = tData<{
   badge: string;
   headingLine1: string;
@@ -119,20 +111,21 @@ const aboutTeaser = tData<{
   stat3: string;
   basedIn: string;
 }>('pages.home.aboutTeaser', locale)!;
-const blogSection = tData<{ badge: string; heading: string; viewAll: string }>('pages.home.blog', locale)!;
+
+const hireUs = tData<{ eyebrow: string; heading: string; lead: string; point1: string; point2: string; cta: string }>(
+  'pages.home.hireUs',
+  locale
+)!;
+
 const cta = tData<{ badge: string; heading: string; description: string; primary: string; secondary: string }>(
   'pages.home.cta',
   locale
 )!;
 
-const servicesUrl = localizedPath('/services', locale);
-const projectsUrl = localizedPath('/projects', locale);
+// const servicesUrl = localizedPath('/services', locale); // unused while services section is hidden
+// const projectsUrl = localizedPath('/projects', locale);  // unused while portfolio section is hidden
 const aboutUrl = localizedPath('/about', locale);
-const contactUrl = localizedPath('/contact', locale);
-const blogUrl = localizedPath('/blog', locale);
-// The getting-started guide lives at the default-locale URL; link there so the
-// CTA always resolves even before a locale has translated that post.
-const getStartedUrl = '/blog/astro-rocket-getting-started';
+const contactUrl = localizedPath('/contact', locale)
 
 // About-teaser copy with the configured location woven in (mirrors the original
 // page's conditional). Falls back to a location-free sentence when no city is set.
@@ -152,19 +145,13 @@ const basedInDisplay = `${city ?? 'Your City'}${country ? `, ${country}` : ''}`;
   includeProfessionalServiceSchema={true}
 >
   <!-- Hero -->
-  <!-- data-header-flip-anchor: the floating header keeps its over-the-hero
-       look until this section is nearly out from under it. See the flip
-       threshold in Header.astro. -->
   <Hero layout="centered" size="xl" class="hero-dark-gradient" fullHeight data-header-flip-anchor>
-    <Badge slot="badge" variant="brand" pill pulse class="dark:text-brand-200">{hero.badge}</Badge>
 
-    {/* 12.6vw fills the mobile column (~95-98% at 320-390px), sized to the
-        English demo strings — translated hero copy is the site owner's to
-        refit. The 3rem cap keeps the size continuous with sm:text-5xl at
-        the 640px boundary. */}
     <h1 slot="title" class="!text-[clamp(2rem,12.6vw,3rem)] sm:!text-5xl md:!text-6xl lg:!text-7xl">
-      <span class="text-brand-600 dark:text-foreground [-webkit-text-fill-color:currentColor] whitespace-nowrap">{hero.titleLine1}</span><br />
-      <span class="text-brand-600 dark:text-foreground [-webkit-text-fill-color:currentColor]">{hero.titleLine2}</span><br class="md:hidden" /><span class="text-brand-600 dark:text-foreground [-webkit-text-fill-color:currentColor]">{' '}{hero.titleLine3}</span>
+      <span class="text-brand-600 dark:text-foreground [-webkit-text-fill-color:currentColor] whitespace-nowrap">{hero.titleLine1}</span>
+      <br />
+      <span class="text-brand-600 dark:text-foreground [-webkit-text-fill-color:currentColor]">{hero.titleLine2}</span>
+      <br class="md:hidden" />
     </h1>
 
     <p slot="description" class="!text-balance">
@@ -173,12 +160,12 @@ const basedInDisplay = `${city ?? 'Your City'}${country ? `, ${country}` : ''}`;
     </p>
 
    <Fragment slot="actions">
-      <Button size="lg" href="https://github.com/hansmartensdev/Astro-Rocket">
-        {hero.github}
+      <Button size="lg" href={contactUrl} class="cta-btn-brand" variant="outline">
+        {hero.sendIdea}
         <Icon name="arrow-right" size="sm" />
       </Button>
-      <Button size="lg" variant="outline" href={getStartedUrl}>
-        <Icon name="rocket" size="sm" />
+      <Button size="lg" variant="outline" href="#4-steps">
+        <Icon name="lightbulb" size="sm" />
         {hero.getStarted}
         <Icon name="arrow-right" size="sm" />
       </Button>
@@ -191,7 +178,7 @@ const basedInDisplay = `${city ?? 'Your City'}${country ? `, ${country}` : ''}`;
          phones. cardWidth="auto" lets each card hug its logo + name so the logos sit
          close together; StackMarquee repeats the set to fill the row so the loop
          stays seamless. -->
-    <div slot="bottom" class="mx-auto w-full max-w-6xl px-6">
+    <div slot="bottom" class="mx-auto w-full max-w-7xl px-6">
       <!-- Tablet & up: the animated tech-stack marquee. -->
       <div class="hp-hero-marquee" aria-hidden="true">
         <StackMarquee items={heroStackItems} rows={1} duration={55} pauseOnHover={false} linked={false} cardWidth="auto" gap="1rem" />
@@ -210,15 +197,14 @@ const basedInDisplay = `${city ?? 'Your City'}${country ? `, ${country}` : ''}`;
     </div>
   </Hero>
 
-  <!-- Services Section -->
-  <section class="relative z-10 py-[var(--space-section-md)] bg-background-secondary border-t border-border">
-    <div class="mx-auto max-w-6xl px-6 flex flex-col gap-8">
+  <!-- 4-steps to launch Section — bg alternates: secondary → primary → secondary → primary → … -->
+  <section id="4-steps" class="relative z-10 py-[var(--space-section-md)] bg-background-secondary border-t border-border">
+    <div class="mx-auto max-w-7xl px-6 flex flex-col gap-8">
       <div class="flex flex-col items-center gap-4 text-center" data-reveal>
         <div class="flex flex-col items-center gap-6">
-          <Badge variant="brand" pill>
-            <Icon name="sparkles" size="sm" />
+          <!-- <p class="font-display text-md md:text-lg font-bold text-brand-500">
             {servicesSection.badge}
-          </Badge>
+          </p> -->
           <h2 class="font-display text-3xl md:text-4xl font-bold text-foreground">
             {servicesSection.heading}
           </h2>
@@ -231,7 +217,6 @@ const basedInDisplay = `${city ?? 'Your City'}${country ? `, ${country}` : ''}`;
       <div class="grid gap-6 sm:grid-cols-3">
         {servicesSection.cards.map((card, i) => (
           <ProofTile
-            href={servicesUrl}
             icon={card.icon}
             title={card.title}
             data-reveal
@@ -244,15 +229,11 @@ const basedInDisplay = `${city ?? 'Your City'}${country ? `, ${country}` : ''}`;
     </div>
   </section>
 
-  <!-- Work with me -->
+  <!-- Beneficios compartidos -->
   <section class="relative z-10 py-[var(--space-section-md)] bg-background border-t border-border">
-    <div class="mx-auto max-w-6xl px-6 flex flex-col gap-8">
+    <div class="mx-auto max-w-7xl px-6 flex flex-col gap-8">
       <div class="flex flex-col items-center gap-4 text-center" data-reveal>
         <div class="flex flex-col items-center gap-6">
-          <Badge variant="brand" pill>
-            <Icon name="handshake" size="sm" />
-            {workWithMe.badge}
-          </Badge>
           <h2 class="font-display text-3xl md:text-4xl font-bold text-foreground text-balance">
             {workWithMe.heading}
           </h2>
@@ -271,7 +252,7 @@ const basedInDisplay = `${city ?? 'Your City'}${country ? `, ${country}` : ''}`;
       </div>
 
       <div class="flex justify-center mt-4" data-reveal>
-        <Button size="lg" href={servicesUrl} class="cta-btn-brand">
+        <Button size="lg" href={contactUrl} class="cta-btn-brand">
           {workWithMe.cta}
           <Icon name="arrow-right" size="sm" />
         </Button>
@@ -279,15 +260,11 @@ const basedInDisplay = `${city ?? 'Your City'}${country ? `, ${country}` : ''}`;
     </div>
   </section>
 
-  <!-- Portfolio -->
-  <section id="work" class="relative z-10 py-[var(--space-section-md)] bg-background-secondary border-t border-border">
-    <div class="mx-auto max-w-6xl px-6 flex flex-col gap-8">
+  <!-- Ideas en desarrollo Section -->
+  <!-- <section id="work" class="relative z-10 py-[var(--space-section-md)] bg-background-secondary border-t border-border">
+    <div class="mx-auto max-w-7xl px-6 flex flex-col gap-8">
       <div class="flex flex-col items-center gap-4 text-center" data-reveal>
         <div class="flex flex-col items-center gap-6">
-          <Badge variant="brand" pill>
-            <Icon name="layers" size="sm" />
-            {portfolio.badge}
-          </Badge>
           <h2 class="font-display text-3xl md:text-4xl font-bold text-foreground">
             {portfolio.heading}
           </h2>
@@ -314,17 +291,13 @@ const basedInDisplay = `${city ?? 'Your City'}${country ? `, ${country}` : ''}`;
         </Button>
       </div>
     </div>
-  </section>
+  </section> -->
 
-  <!-- Testimonials -->
-  <section class="relative z-10 py-[var(--space-section-md)] bg-background border-t border-border">
-    <div class="mx-auto max-w-6xl px-6 flex flex-col gap-8">
+  <!-- Testimonials — bg-background-secondary so it alternates with the bg-background section above -->
+  <section class="relative z-10 py-[var(--space-section-md)] bg-background-secondary border-t border-border">
+    <div class="mx-auto max-w-7xl px-6 flex flex-col gap-8">
       <div class="flex flex-col items-center gap-4 text-center" data-reveal>
         <div class="flex flex-col items-center gap-6">
-          <Badge variant="brand" pill>
-            <Icon name="quote" size="sm" />
-            {testimonials.badge}
-          </Badge>
           <h2 class="font-display text-3xl md:text-4xl font-bold text-foreground">
             {testimonials.heading}
           </h2>
@@ -364,16 +337,12 @@ const basedInDisplay = `${city ?? 'Your City'}${country ? `, ${country}` : ''}`;
     </div>
   </section>
 
-  <!-- About Teaser -->
-  <section class="relative z-10 py-[var(--space-section-md)] bg-background-secondary border-t border-border">
-    <div class="mx-auto max-w-6xl px-6">
+  <!-- About Teaser — bg-background alternates with testimonials above -->
+  <section class="relative z-10 py-[var(--space-section-md)] bg-background border-t border-border">
+    <div class="mx-auto max-w-7xl px-6">
       <div class="grid gap-10 glitch:grid-cols-2 glitch:gap-12">
         <div class="flex flex-col justify-center sm:items-center sm:text-center glitch:items-start glitch:text-left" data-reveal data-reveal-ease="smooth">
           <div class="flex flex-col gap-6 mb-6 sm:items-center glitch:items-start">
-            <Badge variant="brand" pill class="self-start sm:self-center glitch:self-start">
-              <Icon name="user" size="sm" />
-              {aboutTeaser.badge}
-            </Badge>
             <h2 class="font-display text-3xl md:text-4xl font-bold text-foreground">
               {aboutTeaser.headingLine1}<br />
               <span class="text-brand-500">{aboutTeaser.headingLine2}</span>
@@ -424,47 +393,7 @@ const basedInDisplay = `${city ?? 'Your City'}${country ? `, ${country}` : ''}`;
     </div>
   </section>
 
-  <!-- Blog -->
-  <section class="relative z-10 py-[var(--space-section-md)] bg-background border-t border-border">
-    <div class="mx-auto max-w-6xl px-6 flex flex-col gap-8">
-      <div class="flex flex-col items-center gap-6 text-center" data-reveal>
-        <Badge variant="brand" pill>
-          <Icon name="book" size="sm" />
-          {blogSection.badge}
-        </Badge>
-        <h2 class="font-display text-3xl md:text-4xl font-bold text-foreground">
-          {blogSection.heading}
-        </h2>
-      </div>
-
-      <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {posts.map((post, index) => (
-          <BlogCard
-            title={post.data.title}
-            description={post.data.description}
-            href={getPostUrl(post.id, post.data.locale)}
-            publishedAt={post.data.publishedAt}
-            tags={post.data.tags}
-            author={post.data.author}
-            image={post.data.image}
-            svgSlug={post.data.svgSlug}
-            body={post.body}
-            revealDelay={index}
-            class={index === 3 ? 'hidden sm:block lg:hidden' : undefined}
-          />
-        ))}
-      </div>
-
-      <div class="flex justify-center">
-        <Button variant="brand-outline" href={blogUrl}>
-          {blogSection.viewAll}
-          <Icon name="arrow-right" size="sm" />
-        </Button>
-      </div>
-    </div>
-  </section>
-
- <!-- CTA — `secondary` so it alternates with the `background` Blog section above and the `background` Footer below. -->
+  <!-- CTA — bg-background alternates with hire-us bg-background-secondary above -->
   <section class="relative z-10 py-[var(--space-section-md)] bg-background-secondary border-t border-border">
     <!-- Mobile: flat section, no card -->
     <div class="glitch:hidden mx-auto max-w-2xl px-6 text-center" data-reveal>
@@ -491,7 +420,7 @@ const basedInDisplay = `${city ?? 'Your City'}${country ? `, ${country}` : ''}`;
     </div>
 
     <!-- Desktop: contained LetterGlitch band with glass card -->
-    <LetterGlitchBand>
+    <LetterGlitchBand video="/video-ia-compressed.mp4" maxWidth="7xl">
       <h2 class="font-display text-4xl font-bold text-foreground mb-4 text-balance">
         {cta.heading}
       </h2>
@@ -511,139 +440,164 @@ const basedInDisplay = `${city ?? 'Your City'}${country ? `, ${country}` : ''}`;
     </LetterGlitchBand>
   </section>
 
-<script>
-  function initCountup() {
-    const counters = document.querySelectorAll<HTMLElement>('[data-countup]:not([data-countup-init])');
-    if (counters.length === 0) return;
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        observer.unobserve(entry.target);
-        const el = entry.target as HTMLElement;
-        const target = parseInt(el.dataset.countup ?? '0', 10);
-        const suffix = el.dataset.suffix ?? '';
-        const duration = 1200;
-        const start = performance.now();
-        const tick = (now: number) => {
-          const elapsed = now - start;
-          const progress = Math.min(elapsed / duration, 1);
-          const eased = 1 - Math.pow(1 - progress, 3);
-          el.textContent = Math.round(eased * target) + suffix;
-          if (progress < 1) requestAnimationFrame(tick);
-        };
-        requestAnimationFrame(tick);
+  <!-- Hire-us — bg-background alternates with CTA bg-background-secondary above -->
+  <section class="relative z-10 py-[var(--space-section-md)] bg-background border-t border-border">
+    <!-- Mobile and desktop: flat layout -->
+    <div class="mx-auto max-w-7xl px-6 text-center" data-reveal>
+      <h2 class="font-display text-3xl md:text-4xl font-bold text-foreground mb-4 text-balance">
+        {hireUs!.heading}
+      </h2>
+      <p class="text-lg text-foreground-muted mb-6 text-balance">{hireUs!.lead}</p>
+      <ul class="flex flex-col gap-3 mb-8 text-left max-w-xl mx-auto">
+        <li class="flex items-start gap-3">
+          <Icon name="check-circle" size="sm" class="mt-1 shrink-0 text-brand-500" />
+          <span class="text-foreground-muted">{hireUs!.point1}</span>
+        </li>
+        <li class="flex items-start gap-3">
+          <Icon name="check-circle" size="sm" class="mt-1 shrink-0 text-brand-500" />
+          <span class="text-foreground-muted">{hireUs!.point2}</span>
+        </li>
+      </ul>
+      <Button size="lg" href={contactUrl} class="cta-btn-brand">
+        {hireUs!.cta}
+        <Icon name="arrow-right" size="sm" />
+      </Button>
+    </div>
+  </section>
+
+  <script>
+    function initCountup() {
+      const counters = document.querySelectorAll<HTMLElement>('[data-countup]:not([data-countup-init])');
+      if (counters.length === 0) return;
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          observer.unobserve(entry.target);
+          const el = entry.target as HTMLElement;
+          const target = parseInt(el.dataset.countup ?? '0', 10);
+          const suffix = el.dataset.suffix ?? '';
+          const duration = 1200;
+          const start = performance.now();
+          const tick = (now: number) => {
+            const elapsed = now - start;
+            const progress = Math.min(elapsed / duration, 1);
+            const eased = 1 - Math.pow(1 - progress, 3);
+            el.textContent = Math.round(eased * target) + suffix;
+            if (progress < 1) requestAnimationFrame(tick);
+          };
+          requestAnimationFrame(tick);
+        });
+      }, { threshold: 0.4 });
+      counters.forEach((el) => {
+        el.dataset.countupInit = 'true';
+        observer.observe(el);
       });
-    }, { threshold: 0.4 });
-    counters.forEach((el) => {
-      el.dataset.countupInit = 'true';
-      observer.observe(el);
-    });
-  }
-
-  initCountup();
-</script>
-
-<style is:global>
-  /* Widen the homepage hero description from md upward so the paragraph
-     reads on two lines instead of three on landscape phones, tablets,
-     and all laptop/desktop sizes. Scoped via the unique
-     .hero-dark-gradient class so other heroes keep the default
-     max-w-xl reading measure. */
-  @media (min-width: 768px) {
-    .hero-dark-gradient .hero-title-slot + div {
-      max-width: 48rem;
     }
-  }
 
-  /* ── Homepage hero tech-stack marquee ──────────────────────────────────────
-     A decorative tech-stack strip floored into the hero in place of the scroll
-     indicator. It must stay secondary to the H1 / description / CTAs, so we strip
-     the card "box" (brand border, glow ring, panel surface) and let the
-     brand-coloured logos float on the hero gradient as light accents. The logos
-     keep their brand colour and soft chip; only the surrounding chrome is removed. */
-  .hp-hero-marquee .stack-marquee-item > * {
-    background: transparent;   /* drop the card panel */
-    border-color: transparent; /* drop the brand border */
-    box-shadow: none;          /* drop the brand glow ring */
-    padding-left: var(--space-3);  /* tighter now there's no box, so logos sit closer */
-    padding-right: var(--space-3);
-  }
-  /* Lighter, calmer tool names so the colourful logos lead the eye. */
-  .hp-hero-marquee .stack-marquee-item .font-display {
-    font-weight: 500;
-    color: var(--color-foreground-muted);
-  }
+    initCountup();
+  </script>
 
-  /* Floored into the hero: the marquee is the section's last flex child, pushed to
-     the floor (mt-auto, in Hero.astro). The CONTENT stays at the top and the
-     leftover hero height opens up BETWEEN the CTAs and the marquee — the roomy
-     "Chrome look". The section's column `gap` (--hero-floor-gap) is a GUARANTEED
-     MINIMUM gap, so on shorter windows the marquee can never crowd the buttons;
-     taller windows simply get more room. padding-bottom is the breathing room
-     beneath it. */
-  section.hero-dark-gradient {
-    --hero-floor-gap: var(--space-16); /* 4rem — minimum gap above the marquee */
-    padding-bottom: var(--space-16); /* 4rem — breathing room below it */
-  }
-  .hp-hero-marquee {
-    pointer-events: none; /* decorative; never intercepts taps */
-  }
+  <style is:global>
+    /* Widen the homepage hero description from md upward so the paragraph
+      reads on two lines instead of three on landscape phones, tablets,
+      and all laptop/desktop sizes. Scoped via the unique
+      .hero-dark-gradient class so other heroes keep the default
+      max-w-xl reading measure. */
+    @media (min-width: 768px) {
+      .hero-dark-gradient .hero-title-slot + div {
+        max-width: 48rem;
+      }
+    }
 
-  /* Entrance: the marquee sits outside the content stagger container, so it fades
-     in on its own once the hero has settled (a vertical slide would fight the
-     logos' horizontal scroll). */
-  @media (prefers-reduced-motion: no-preference) {
+    /* ── Homepage hero tech-stack marquee ──────────────────────────────────────
+      A decorative tech-stack strip floored into the hero in place of the scroll
+      indicator. It must stay secondary to the H1 / description / CTAs, so we strip
+      the card "box" (brand border, glow ring, panel surface) and let the
+      brand-coloured logos float on the hero gradient as light accents. The logos
+      keep their brand colour and soft chip; only the surrounding chrome is removed. */
+    .hp-hero-marquee .stack-marquee-item > * {
+      background: transparent;   /* drop the card panel */
+      border-color: transparent; /* drop the brand border */
+      box-shadow: none;          /* drop the brand glow ring */
+      padding-left: var(--space-3);  /* tighter now there's no box, so logos sit closer */
+      padding-right: var(--space-3);
+    }
+    /* Lighter, calmer tool names so the colourful logos lead the eye. */
+    .hp-hero-marquee .stack-marquee-item .font-display {
+      font-weight: 500;
+      color: var(--color-foreground-muted);
+    }
+
+    /* Floored into the hero: the marquee is the section's last flex child, pushed to
+      the floor (mt-auto, in Hero.astro). The CONTENT stays at the top and the
+      leftover hero height opens up BETWEEN the CTAs and the marquee — the roomy
+      "Chrome look". The section's column `gap` (--hero-floor-gap) is a GUARANTEED
+      MINIMUM gap, so on shorter windows the marquee can never crowd the buttons;
+      taller windows simply get more room. padding-bottom is the breathing room
+      beneath it. */
+    section.hero-dark-gradient {
+      --hero-floor-gap: var(--space-16); /* 4rem — minimum gap above the marquee */
+      padding-bottom: var(--space-16); /* 4rem — breathing room below it */
+    }
     .hp-hero-marquee {
-      animation: hp-hero-marquee-fade 0.6s ease-out 1.2s backwards;
+      pointer-events: none; /* decorative; never intercepts taps */
     }
-  }
-  @keyframes hp-hero-marquee-fade {
-    from { opacity: 0.01; }
-    to   { opacity: 1; }
-  }
 
-  /* Hidden on phones — portrait (width) and landscape (short + coarse pointer),
-     matching the tech-stack section's behaviour. Shown from tablet up. */
-  @media (max-width: 767px) {
-    .hp-hero-marquee { display: none; }
-  }
-  @media (orientation: landscape) and (max-height: 500px) and (pointer: coarse) {
-    .hp-hero-marquee { display: none; }
-  }
+    /* Entrance: the marquee sits outside the content stagger container, so it fades
+      in on its own once the hero has settled (a vertical slide would fight the
+      logos' horizontal scroll). */
+    @media (prefers-reduced-motion: no-preference) {
+      .hp-hero-marquee {
+        animation: hp-hero-marquee-fade 0.6s ease-out 1.2s backwards;
+      }
+    }
+    @keyframes hp-hero-marquee-fade {
+      from { opacity: 0.01; }
+      to   { opacity: 1; }
+    }
 
-  /* Portrait-phone static stack logos — the lightweight counterpart to the
-     marquee. Hidden by default and shown only on portrait phones, exactly where
-     the marquee is hidden. A centered, non-interactive row: no links and no
-     animation loop, so it costs nothing after paint. */
-  .hp-hero-logos {
-    display: none;
-    align-items: center;
-    justify-content: center;
-    gap: 1rem;
-    pointer-events: none;
-  }
-  @media (max-width: 767px) and (orientation: portrait) {
-    .hp-hero-logos { display: flex; padding-bottom: 2rem; }
-  }
+    /* Hidden on phones — portrait (width) and landscape (short + coarse pointer),
+      matching the tech-stack section's behaviour. Shown from tablet up. */
+    @media (max-width: 767px) {
+      .hp-hero-marquee { display: none; }
+    }
+    @media (orientation: landscape) and (max-height: 500px) and (pointer: coarse) {
+      .hp-hero-marquee { display: none; }
+    }
 
-  .hp-hero-logo {
-    display: inline-flex;
-    flex: none;
-    align-items: center;
-    justify-content: center;
-    width: 3rem;
-    height: 3rem;
-    border-radius: 9999px;
-    color: var(--color-brand-500);
-    background: color-mix(in oklch, var(--color-brand-500) 12%, transparent);
-  }
-
-  /* One-time fade-in only (reuses the marquee's keyframe); nothing loops. */
-  @media (prefers-reduced-motion: no-preference) {
+    /* Portrait-phone static stack logos — the lightweight counterpart to the
+      marquee. Hidden by default and shown only on portrait phones, exactly where
+      the marquee is hidden. A centered, non-interactive row: no links and no
+      animation loop, so it costs nothing after paint. */
     .hp-hero-logos {
-      animation: hp-hero-marquee-fade 0.6s ease-out 1.2s backwards;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      pointer-events: none;
     }
-  }
-</style>
+    @media (max-width: 767px) and (orientation: portrait) {
+      .hp-hero-logos { display: flex; padding-bottom: 2rem; }
+    }
+
+    .hp-hero-logo {
+      display: inline-flex;
+      flex: none;
+      align-items: center;
+      justify-content: center;
+      width: 3rem;
+      height: 3rem;
+      border-radius: 9999px;
+      color: var(--color-brand-500);
+      background: color-mix(in oklch, var(--color-brand-500) 12%, transparent);
+    }
+
+    /* One-time fade-in only (reuses the marquee's keyframe); nothing loops. */
+    @media (prefers-reduced-motion: no-preference) {
+      .hp-hero-logos {
+        animation: hp-hero-marquee-fade 0.6s ease-out 1.2s backwards;
+      }
+    }
+  </style>
 
 </LandingLayout>

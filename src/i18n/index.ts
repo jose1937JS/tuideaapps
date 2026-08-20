@@ -13,7 +13,7 @@ export type Dictionary = typeof en;
 // Auto-load every locale dictionary in this folder. Adding a new language is
 // just dropping a `src/i18n/<code>.json` file — no import or registration
 // needed here. (The locale must still be listed in `i18n.config.ts` to be
-// served.) The key is derived from the filename: `./nl.json` → `nl`.
+// served.) The key is derived from the filename: `./es.json` → `es`.
 const modules = import.meta.glob<{ default: Dictionary }>('./*.json', { eager: true });
 
 const dictionaries: Record<string, Dictionary> = Object.fromEntries(
