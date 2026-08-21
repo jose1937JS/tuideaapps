@@ -369,17 +369,16 @@
       "includedLabel": "What you get",
       "hero": {
         "badge": "Services",
-        "titleLead": "Web design, development,",
-        "titleHighlight": "and optimisation",
-        "description": "Three services, one product: a sleek, lightning-fast custom Astro website you're proud to put your name on.",
-        "jumpLabels": ["Web design", "Web development", "Web optimisation"]
+        "titleLead": "Design and Development of",
+        "titleHighlight": "Web Systems and Mobile Apps",
+        "description": "Comprehensive services in web systems and mobile app design and development: each project is unique and developed in close collaboration with the client to ensure their specific needs are met.",
+        "jumpLabels": ["Web systems", "Mobile apps", "Custom software"]
       },
       "design": {
-        "badge": "Design",
-        "heading": "Web design",
+        "badge": "Web systems",
+        "heading": "Development of Web Systems",
         "paragraphs": [
-          "Web design is how your website looks and feels: the layout, the colours, the images, and the way visitors find their way around.",
-          "I design every website around your business — your brand, your content, and the customers you want to reach — so it makes a strong first impression and guides people straight to what matters. Clean, modern, and made to work on every screen, from a desktop monitor to a phone."
+          "Each web system is designed around your business, your brand, and the customers you want to reach — ensuring a strong first impression and guiding visitors to what matters most. The result is a clean, modern, and responsive design that works seamlessly across all devices, from desktop computers to mobile phones."
         ],
         "included": [
           {

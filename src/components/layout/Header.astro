@@ -406,7 +406,7 @@ const buttonId = `${menuId}-button`;
   {effectiveShowScrollProgress && (
     isFloating ? (
       <div
-        class={`absolute inset-x-3 h-[2px] overflow-hidden rounded-full ${scrollProgressPosition === 'top' ? 'top-[2px]' : 'bottom-[2px]'}`}
+        class={`absolute inset-x-3 h-[2px] overflow-hidden rounded-full ${scrollProgressPosition === 'top' ? 'top-[0px]' : 'bottom-[2px]'}`}
         aria-hidden="true"
       >
         <div
@@ -785,9 +785,11 @@ const buttonId = `${menuId}-button`;
 
   let docMaxScrollY = 0;
   let docMetricsInited = false;
+  
   function updateDocMaxScrollY() {
     docMaxScrollY = document.documentElement.scrollHeight - window.innerHeight;
   }
+
   function initDocMetrics() {
     if (docMetricsInited) return;
     docMetricsInited = true;

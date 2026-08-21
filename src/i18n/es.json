@@ -433,26 +433,25 @@
       "includedLabel": "Lo que obtienes",
       "hero": {
         "badge": "Servicios",
-        "titleLead": "Diseño web, desarrollo web,",
-        "titleHighlight": "y optimización web",
-        "description": "Tres servicios, un producto: un sitio web personalizado de Astro limpio y ultrarrápido en el que estarás orgulloso de poner tu nombre.",
+        "titleLead": "Diseño y desarrollo de sistemas web y ",
+        "titleHighlight": "aplicaciones móviles.",
+        "description": "Servicios integrales de diseño y desarrollo de sistemas web y aplicaciones móviles: cada proyecto es único y se desarrolla en estrecha colaboración con el cliente para garantizar que se satisfagan sus necesidades específicas.",
         "jumpLabels": [
-          "Diseño web",
-          "Desarrollo web",
-          "Optimización web"
+          "Sistemas Web",
+          "Aplicaciones Móviles",
+          "Software Personalizado"
         ]
       },
       "design": {
-        "badge": "Diseño",
-        "heading": "Diseño web",
+        "badge": "Sistemas Web",
+        "heading": "Desarrollo de Sistemas",
         "paragraphs": [
-          "El diseño web es cómo se ve y se siente tu sitio web: el diseño, los colores, las imágenes y la forma en que los visitantes encuentran su camino.",
-          "Diseño cada sitio web en torno a tu negocio — tu marca, tu contenido y los clientes a los que quieres llegar — para que cause una fuerte primera impresión y guíe a las personas directamente al núcleo. Elegante, moderno y hecho para funcionar en cualquier pantalla, desde el monitor hasta el teléfono."
+          "Cada sistema web se diseña en torno a tu negocio, tu marca y los clientes a los que quieres llegar — asegurando una fuerte primera impresión y guiando a los visitantes a lo que es más importante. El resultado es un diseño limpio, moderno y adaptable que funciona sin problemas en todos los dispositivos, desde ordenadores de escritorio hasta teléfonos móviles."
         ],
         "included": [
           {
             "lead": "Un diseño que es tuyo",
-            "text": "moldeado en torno a tu negocio, tu marca y los clientes a los que quieres llegar."
+            "text": "hecho a la medida de tu negocio, tu marca y los clientes a los que quieres llegar."
           },
           {
             "lead": "Una fuerte primera impresión",

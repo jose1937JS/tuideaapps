@@ -90,21 +90,24 @@ const aboutUrl = localizedPath('/about', locale);
 
     <Fragment slot="actions">
       <Button size="lg" href="#design" variant="outline">
+        <Icon name="layout-template" size="sm" />
         {hero.jumpLabels[0]}
         <Icon name="arrow-down" size="sm" class="hero-jump-arrow" />
       </Button>
       <Button size="lg" href="#development" variant="outline">
+        <Icon name="tablet-smartphone" size="sm" />
         {hero.jumpLabels[1]}
         <Icon name="arrow-down" size="sm" class="hero-jump-arrow" />
       </Button>
       <Button size="lg" href="#performance" variant="outline">
+        <Icon name="cpu" size="sm" />
         {hero.jumpLabels[2]}
         <Icon name="arrow-down" size="sm" class="hero-jump-arrow" />
       </Button>
     </Fragment>
   </Hero>
 
-  <!-- Design -->
+  <!-- Web Development -->
   <section id="design" class="py-[var(--space-section-md)] bg-background-secondary border-t border-border">
     <div class="mx-auto max-w-7xl px-6">
       <div class="grid gap-10 glitch:grid-cols-2 glitch:gap-12 glitch:items-start">

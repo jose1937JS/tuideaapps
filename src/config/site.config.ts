@@ -263,43 +263,41 @@ const siteConfig: SiteConfig = {
   // Read from ./branding so the build-time favicon generator, which cannot
   // import this file, uses the same values. Change them there.
   name: SITE_NAME,
-  description:
-    'A free, fast Astro 7 starter theme to build anything on: 44 designed components, 12 colour themes, dark mode, and built-in i18n.',
-  tagline: 'Astro 7 starter theme to build anything on',
+  description: 'Tu Idea App es un centro de innovación donde las ideas se convierten en realidad.',
+  tagline: 'Tu Idea App, donde las ideas se convierten en realidad',
   footerNote: 'Free & open source · MIT licensed',
   url: SITE_URL || SITE_URL_FALLBACK,
   // Generated at build time from `name`, `tagline` and the brand colour below.
   // Point this at a file in `public/` to use your own — it has to be a raster
   // (PNG or JPEG): social platforms don't render SVG share images.
-  ogImage: '/og/default.png',
-  author: 'Hans Martens',
-  email: 'hello@hansmartens.dev',
+  ogImage: '/isotipo-tuideaapps.png',
+  author: 'Tu Idea App',
+  email: '',
   address: {
     street: '',
-    city: 'Amsterdam',
-    state: '',
-    zip: '',
-    country: 'the Netherlands',
+    city: 'San Juan de los Morros',
+    state: 'Guárico',
+    zip: '2301',
+    country: 'Venezuela',
   },
   socialLinks: [
-    'https://github.com/hansmartensdev',
-    'https://x.com/hansmartens_dev',
-    'https://www.linkedin.com/in/hansmartensdev',
-    'https://bsky.app/profile/hansmartensdev.bsky.social',
+    'https://github.com/TuIdeaApp',
+    'https://x.com/TuIdeaApp',
+    'https://www.linkedin.com/in/tuideaapp',
   ],
   header: {
     // Flip to `true` to show the social icons (incl. GitHub) in the header.
     showSocialLinks: false,
   },
   twitter: {
-    site: 'https://x.com/hansmartens_dev',
-    creator: '@hansmartens_dev',
+    site: 'https://x.com/tuideaapp',
+    creator: '@tuideaapp',
   },
   verification: {
     google: GOOGLE_SITE_VERIFICATION,
     bing: BING_SITE_VERIFICATION,
   },
-  authorImage: '/avatar.svg',
+  authorImage: '/isotipo-tuideaapps.png',
   blogImageOverlay: true,
   effects: {
     cursorTrail: true,
@@ -372,12 +370,12 @@ const siteConfig: SiteConfig = {
   i18n: i18nConfig,
   branding: {
     logo: {
-      alt: 'Astro Rocket',
+      alt: 'Tu Idea App',
       // image: '/logo.svg', // Optional: set to a file in public/ to use a custom logo image instead of the letter monogram.
-      imageUrl: '/favicon.svg',
+      imageUrl: '/isotipo-tuideaapps.png',
     },
     favicon: {
-      svg: '/favicon.svg',
+      svg: '/isotipo-tuideaapps.png',
     },
     colors: {
       themeColor: THEME_COLOR,
