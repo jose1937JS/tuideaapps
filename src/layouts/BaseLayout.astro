@@ -4,7 +4,8 @@ import outfitFont from '@fontsource-variable/outfit/files/outfit-latin-wght-norm
 import manropeFont from '@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2?url';
 import SEO from '@/components/seo/SEO.astro';
 import JsonLd from '@/components/seo/JsonLd.astro';
-import Analytics from '@/components/layout/Analytics.astro';
+// import Analytics from '@/components/layout/Analytics.astro';
+import Analytics from '@vercel/analytics/astro' // from vercel
 import ConsentBanner from '@/components/ui/overlay/ConsentBanner';
 import CursorTrail from '@/components/effects/CursorTrail.astro';
 import { createWebsiteSchema, createOrganizationSchema, createPersonSchema, createProfessionalServiceSchema } from '@/lib/schema';
@@ -128,7 +129,10 @@ if (commentsConfig?.enabled) {
     <!-- JSON-LD Structured Data -->
     <JsonLd schema={schemas} />
 
-    <!-- Analytics (loads if PUBLIC_GA_MEASUREMENT_ID or PUBLIC_GTM_ID is set) -->
+    <!-- Google Analytics (loads if PUBLIC_GA_MEASUREMENT_ID or PUBLIC_GTM_ID is set) -->
+    <!-- <Analytics /> -->
+
+    <!-- Vercel Analytics -->
     <Analytics />
 
     <!-- Client-side view transitions are intentionally disabled. They composed
