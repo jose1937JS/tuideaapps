@@ -16,14 +16,12 @@ import { Hero } from '@/components/hero';
 import LetterGlitchBand from '@/components/patterns/LetterGlitchBand.astro';
 import ProjectCard from '@/components/projects/ProjectCard.astro';
 import ProjectTagList from '@/components/projects/ProjectTagList.astro';
-import Pagination from '@/components/blog/Pagination.astro';
 import { t, defaultLocale, localizedPath } from '@/i18n';
 import {
   collectTopProjectTags,
   getProjectsPageUrl,
   getVisibleProjects,
   PROJECT_TAG_CLOUD_LIMIT,
-  PROJECTS_PER_PAGE,
 } from '@/lib/projects';
 
 interface Props {
@@ -33,12 +31,8 @@ interface Props {
 
 const { locale = defaultLocale } = Astro.props;
 
-const projects = await getVisibleProjects('en');
+const projects = await getVisibleProjects(locale);
 const topTags = collectTopProjectTags(projects, PROJECT_TAG_CLOUD_LIMIT);
-
-// Page 1 lives here at /projects; /projects/page/2..N handle the rest.
-const totalPages = Math.max(1, Math.ceil(projects.length / PROJECTS_PER_PAGE));
-const pageProjects = projects.slice(0, PROJECTS_PER_PAGE);
 
 const contactUrl = localizedPath('/contact', locale);
 const aboutUrl = localizedPath('/about', locale);
@@ -70,16 +64,10 @@ const aboutUrl = localizedPath('/about', locale);
         )}
 
         <div class="grid gap-6 md:grid-cols-2">
-          {pageProjects.map((project, i) => (
+          {projects.map((project, i) => (
             <ProjectCard project={project} index={i} locale={locale} />
           ))}
         </div>
-
-        <Pagination
-          currentPage={1}
-          totalPages={totalPages}
-          href={(p) => getProjectsPageUrl(p, locale)}
-        />
       </div>
     </section>
   )}
