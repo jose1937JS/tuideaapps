@@ -2,3 +2,4 @@
 
 declare module '@editorjs/link';
 declare module '@editorjs/attaches';
+declare module '@editorjs/simple-image';

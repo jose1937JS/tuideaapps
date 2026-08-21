@@ -48,11 +48,15 @@ const { title, description, image, imageAlt, noindex, nofollow, showScrollProgre
     showActiveState
     showCta={false}
     showScrollProgress={showScrollProgress}
-  />
+  >
+    <img src="/horizontal-logo-1080-removebg-preview.png" alt="Logo" slot="logo" class="h-18" />
+  </Header>
 
   <main class="min-h-screen pt-16">
     <slot />
   </main>
 
-  <Footer slot="footer" layout="columns" background={footerBackground} />
+  <Footer slot="footer" layout="columns" background={footerBackground}>
+    <img src="/horizontal-logo-1080-removebg-preview.png" alt="Logo" slot="logo" class="h-14" />
+  </Footer>
 </BaseLayout>

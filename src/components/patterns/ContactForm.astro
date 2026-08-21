@@ -3,36 +3,36 @@ import Input from '@/components/ui/form/Input/Input.astro';
 import Button from '@/components/ui/form/Button/Button.astro';
 import Icon from '@/components/ui/primitives/Icon/Icon.astro';
 import { cn } from '@/lib/cn';
-import { t, getLocaleFromPath } from '@/i18n';
-import { contactConfigured } from '@/lib/email';
+import { t, tData, getLocaleFromPath } from '@/i18n';
 
 interface Props {
-  action?: string;
-  successMessage?: string;
   class?: string;
 }
 
 const locale = getLocaleFromPath(Astro.url.pathname);
 
-const unconfigured = !contactConfigured;
-const showDevNotice = unconfigured && import.meta.env.DEV;
+const { class: className } = Astro.props;
 
-const {
-  action = '/api/contact',
-  successMessage = t('contact.success', locale),
-  class: className,
-} = Astro.props;
+const appTypeOptions = tData<string[]>('contact.appTypeOptions', locale) ?? [];
+const appTypeSelectLabel = t('contact.appTypeSelect', locale);
 ---
 
 <form
   id="contact-form"
-  action={action}
-  method="POST"
   class={cn('space-y-6', className)}
-  data-success-message={successMessage}
+  data-success-message={t('contact.success', locale)}
   data-sending={t('contact.sending', locale)}
   data-generic-error={t('contact.genericError', locale)}
   data-error-message={t('contact.error', locale)}
+  data-val-name-required={t('contact.validation.nameRequired', locale)}
+  data-val-email-required={t('contact.validation.emailRequired', locale)}
+  data-val-email-invalid={t('contact.validation.emailInvalid', locale)}
+  data-val-app-type-required={t('contact.validation.appTypeRequired', locale)}
+  data-val-target-required={t('contact.validation.targetAudienceRequired', locale)}
+  data-val-monetization-required={t('contact.validation.monetizationRequired', locale)}
+  data-val-message-required={t('contact.validation.messageRequired', locale)}
+  data-val-message-too-short={t('contact.validation.messageTooShort', locale)}
+  novalidate
 >
 
   <!-- Row 1: Name + Email -->
@@ -65,23 +65,36 @@ const {
       label={t('contact.subject', locale)}
       name="subject"
       type="text"
-      required
     />
   </div>
 
-  <!-- Row 3: App type + Target audience -->
+  <!-- Row 3: App type (select) + Target audience -->
   <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-    <Input
-      label={t('contact.appType', locale)}
-      name="appType"
-      type="text"
-      placeholder={t('contact.appTypePlaceholder', locale)}
-    />
+    <!-- App Type Select -->
+    <div class="space-y-2">
+      <label class="block text-sm font-medium text-foreground" for="appType">
+        {t('contact.appType', locale)} <span class="text-destructive" aria-hidden="true">*</span>
+      </label>
+      <select
+        id="appType"
+        name="appType"
+        required
+        class="w-full rounded-lg border border-border bg-background px-3 py-2 text-sm text-foreground transition-colors focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
+      >
+        <option value="" disabled selected>{appTypeSelectLabel}</option>
+        {appTypeOptions.map((opt) => (
+          <option value={opt}>{opt}</option>
+        ))}
+      </select>
+      <p id="appType-error" class="hidden text-xs text-destructive" role="alert"></p>
+    </div>
+
     <Input
       label={t('contact.targetAudience', locale)}
       name="targetAudience"
       type="text"
       placeholder={t('contact.targetAudiencePlaceholder', locale)}
+      required
     />
   </div>
 
@@ -91,6 +104,7 @@ const {
     name="monetization"
     type="text"
     placeholder={t('contact.monetizationPlaceholder', locale)}
+    required
   />
 
   <!-- WYSIWYG Editor — replaces plain Textarea for the "message" field -->
@@ -108,6 +122,7 @@ const {
 
     <!-- Serialized JSON injected here before submit — read by the API endpoint -->
     <input type="hidden" name="message" id="message-hidden" />
+    <p id="message-error" class="hidden text-xs text-destructive" role="alert"></p>
   </div>
 
   <!-- Honeypot field for spam protection -->
@@ -117,28 +132,17 @@ const {
 
   <div id="form-message" class="hidden text-sm"></div>
 
-  {showDevNotice && (
-    <p class="text-center text-xs text-foreground-subtle text-balance">
-      {t('contact.notConfigured', locale)}
-    </p>
-  )}
-
-  {unconfigured && !import.meta.env.DEV && (
-    <p class="text-center text-xs text-foreground-subtle text-balance">
-      {t('contact.unavailable', locale)}
-    </p>
-  )}
-
   <div class="flex justify-center">
     <Button
       type="submit"
       id="submit-button"
-      disabled={unconfigured && !import.meta.env.DEV}
-      class="gap-2"
+      size="lg"
+      class="gap-2 hero-btn-brand"
     >
       {t('contact.send', locale)}
       <Icon name="send" size="sm" />
     </Button>
+    
   </div>
 </form>
 
@@ -149,10 +153,21 @@ const {
 <script>
   import EditorJS from '@editorjs/editorjs';
   import Header from '@editorjs/header';
-  import ImageTool from '@editorjs/image';
   import List from '@editorjs/list';
+  import emailjs from '@emailjs/browser';
   import LinkTool from '@editorjs/link';
+  import SimpleImage from "@editorjs/simple-image";
   import AttachesTool from '@editorjs/attaches';
+
+
+  // ─── EmailJS config ───────────────────────────────────────────────────────
+  const EMAILJS_SERVICE_ID  = 'service_8jqxbwj';
+  const EMAILJS_TEMPLATE_ID = 'template_e0sn67c';
+  const EMAILJS_PUBLIC_KEY  = 'r8EzIy-QpZr2b6mXe';
+
+  // ─── Validation messages (read from data attributes set at build time) ────
+  // We store locale-specific strings in hidden data attributes on the form
+  // so the client-side script can use them without needing i18n at runtime.
 
   let editor: InstanceType<typeof EditorJS> | null = null;
 
@@ -174,68 +189,17 @@ const {
 
     editor = new EditorJS({
       holder: wrapper,
-      placeholder: 'Cuéntanos tu idea en detalle: qué problema resuelve, cómo funciona, qué la hace única…',
+      placeholder: 'Cuéntanos tu idea en detalle: qué problema resuelve, cómo funciona, qué la hace rentable...',
       tools: {
-        header: {
-          class: Header,
-          inlineToolbar: true,
-          config: { levels: [2, 3], defaultLevel: 2 },
-        },
+        header: Header,
         list: {
           class: List,
           inlineToolbar: true,
           config: { defaultStyle: 'unordered' },
         },
-        image: {
-          class: ImageTool,
-          config: {
-            // Upload endpoint — mirrors the /api/contact pattern; use a
-            // dedicated upload route if you need server-side image handling.
-            // For now we use base64 so no extra endpoint is required.
-            uploader: {
-              uploadByFile(file: File) {
-                return new Promise((resolve) => {
-                  const reader = new FileReader();
-                  reader.onload = () =>
-                    resolve({ success: 1, file: { url: reader.result as string } });
-                  reader.readAsDataURL(file);
-                });
-              },
-              uploadByUrl(url: string) {
-                return Promise.resolve({ success: 1, file: { url } });
-              },
-            },
-          },
-        },
-        linkTool: {
-          class: LinkTool,
-          config: {
-            // Proxy endpoint for link metadata; leave blank to disable previews.
-            endpoint: '',
-          },
-        },
-        attaches: {
-          class: AttachesTool,
-          config: {
-            uploader: {
-              uploadByFile(file: File) {
-                return new Promise((resolve) => {
-                  const reader = new FileReader();
-                  reader.onload = () =>
-                    resolve({
-                      success: 1,
-                      file: {
-                        url: reader.result as string,
-                        name: file.name,
-                        size: file.size,
-                      },
-                    });
-                  reader.readAsDataURL(file);
-                });
-              },
-            },
-          },
-        },
+        link: LinkTool,
+        image: SimpleImage,
+        attaches: AttachesTool,
       },
       minHeight: 180,
     });
@@ -246,7 +210,21 @@ const {
     const submitHandler = async (e: SubmitEvent) => {
       e.preventDefault();
 
-      // Validate editor content
+      // ── 1. Clear previous errors ──────────────────────────────────────────
+      clearErrors(form);
+      messageEl.classList.add('hidden');
+
+      // ── 2. Collect plain form values ──────────────────────────────────────
+      const data = new FormData(form);
+      const name          = (data.get('name') as string ?? '').trim();
+      const email         = (data.get('email') as string ?? '').trim();
+      const phone         = (data.get('phone') as string ?? '').trim();
+      const subject       = (data.get('subject') as string ?? '').trim();
+      const appType       = (data.get('appType') as string ?? '').trim();
+      const targetAudience = (data.get('targetAudience') as string ?? '').trim();
+      const monetization  = (data.get('monetization') as string ?? '').trim();
+
+      // ── 3. Validate editor content ────────────────────────────────────────
       let outputData;
       try {
         outputData = await editor!.save();
@@ -267,43 +245,153 @@ const {
         .replace(/<[^>]+>/g, '') // strip any inline HTML tags from editor output
         .trim();
 
-      if (plainText.length < 10) {
-        showMessage(messageEl, 'Por favor describe tu idea con más detalle (al menos un par de oraciones).', 'error');
-        return;
+      // ── 4. Client-side validation ─────────────────────────────────────────
+      let valid = true;
+
+      const validationMsgs = getValidationMessages(form);
+
+      if (!name) {
+        valid = false;
+        setFieldError('name', validationMsgs.nameRequired, form);
       }
+
+      if (!email) {
+        valid = false;
+        setFieldError('email', validationMsgs.emailRequired, form);
+      } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        valid = false;
+        setFieldError('email', validationMsgs.emailInvalid, form);
+      }
+
+      if (!appType) {
+        valid = false;
+        showErrorById('appType-error', validationMsgs.appTypeRequired);
+      }
+
+      if (!targetAudience) {
+        valid = false;
+        setFieldError('targetAudience', validationMsgs.targetAudienceRequired, form);
+      }
+
+      if (!monetization) {
+        valid = false;
+        setFieldError('monetization', validationMsgs.monetizationRequired, form);
+      }
+
+      if (!plainText) {
+        valid = false;
+        showErrorById('message-error', validationMsgs.messageRequired);
+      } else if (plainText.length < 100) {
+        valid = false;
+        showErrorById('message-error', validationMsgs.messageTooShort);
+      }
+
+      if (!valid) return;
 
       hiddenInput.value = JSON.stringify(outputData);
 
-      // Submit via fetch
-      const successMsg = form.dataset.successMessage ?? 'Idea enviada!';
+      // ── 5. Build EmailJS payload ──────────────────────────────────────────
+      const now = new Date();
+      const timeStr = now.toLocaleString('es-VE', {
+        timeZone: 'America/Caracas',
+        year: 'numeric', month: '2-digit', day: '2-digit',
+        hour: '2-digit', minute: '2-digit', second: '2-digit',
+        hour12: false,
+      });
+
+      const payload = {
+        name,
+        time:           timeStr,
+        email,
+        phone:          phone || 'N/A',
+        appType,
+        targetAudience,
+        monetization,
+        subject:        subject || 'N/A',
+        message:        plainText,
+      };
+
+      // ── 6. Send via EmailJS ───────────────────────────────────────────────
+      const successMsg = form.dataset.successMessage ?? '¡Idea enviada!';
       const origHTML   = button.innerHTML;
       button.disabled  = true;
       button.textContent = form.dataset.sending ?? 'Enviando…';
-      messageEl.classList.add('hidden');
 
       try {
-        const res  = await fetch(form.action, { method: 'POST', body: new FormData(form) });
-        const data = await res.json() as { success: boolean; errors?: Record<string, string[]> };
+        await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, payload, {
+          publicKey: EMAILJS_PUBLIC_KEY,
+        });
 
-        if (data.success) {
-          showMessage(messageEl, successMsg, 'success');
-          form.reset();
-          await editor!.clear();
-        } else {
-          const errText = data.errors
-            ? Object.values(data.errors).flat().join(', ')
-            : (form.dataset.genericError ?? 'Algo salió mal');
-          showMessage(messageEl, errText, 'error');
-        }
-      } catch {
+        showMessage(messageEl, successMsg, 'success');
+        form.reset();
+        await editor!.clear();
+      } catch (err) {
+        console.error('[EmailJS] send error:', err);
         showMessage(messageEl, form.dataset.errorMessage ?? 'Error al enviar. Intenta de nuevo.', 'error');
       } finally {
-        button.disabled   = false;
-        button.innerHTML  = origHTML;
+        button.disabled  = false;
+        button.innerHTML = origHTML;
       }
     };
 
     form.addEventListener('submit', submitHandler);
+  }
+
+  // ── Helpers ────────────────────────────────────────────────────────────────
+
+  interface ValidationMessages {
+    nameRequired: string;
+    emailRequired: string;
+    emailInvalid: string;
+    appTypeRequired: string;
+    targetAudienceRequired: string;
+    monetizationRequired: string;
+    messageRequired: string;
+    messageTooShort: string;
+  }
+
+  function getValidationMessages(form: HTMLFormElement): ValidationMessages {
+    return {
+      nameRequired:           form.dataset.valNameRequired          ?? 'Name is required.',
+      emailRequired:          form.dataset.valEmailRequired         ?? 'Email is required.',
+      emailInvalid:           form.dataset.valEmailInvalid          ?? 'Invalid email.',
+      appTypeRequired:        form.dataset.valAppTypeRequired       ?? 'Project type is required.',
+      targetAudienceRequired: form.dataset.valTargetRequired        ?? 'Target audience is required.',
+      monetizationRequired:   form.dataset.valMonetizationRequired  ?? 'Monetization is required.',
+      messageRequired:        form.dataset.valMessageRequired       ?? 'Message is required.',
+      messageTooShort:        form.dataset.valMessageTooShort       ?? 'Message is too short.',
+    };
+  }
+
+  function setFieldError(name: string, msg: string, form: HTMLFormElement): void {
+    const input = form.querySelector(`[name="${name}"]`) as HTMLElement | null;
+    if (!input) return;
+    // Insert or find sibling error <p>
+    let errorEl = input.parentElement?.querySelector('[role="alert"]') as HTMLElement | null;
+    if (!errorEl) {
+      errorEl = document.createElement('p');
+      errorEl.setAttribute('role', 'alert');
+      errorEl.className = 'text-xs text-destructive mt-1';
+      input.parentElement?.appendChild(errorEl);
+    }
+    errorEl.textContent = msg;
+    errorEl.classList.remove('hidden');
+    input.setAttribute('aria-invalid', 'true');
+  }
+
+  function showErrorById(id: string, msg: string): void {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.remove('hidden');
+  }
+
+  function clearErrors(form: HTMLFormElement): void {
+    form.querySelectorAll('[role="alert"]').forEach((el) => {
+      (el as HTMLElement).textContent = '';
+      (el as HTMLElement).classList.add('hidden');
+    });
+    form.querySelectorAll('[aria-invalid]').forEach((el) => el.removeAttribute('aria-invalid'));
   }
 
   function showMessage(el: HTMLElement, text: string, type: 'success' | 'error') {
@@ -372,15 +460,9 @@ const {
     border-color: var(--color-border);
   }
 
-  /* Image block */
-  .editorjs-host .image-tool__caption {
-    color: var(--color-foreground-muted);
-  }
-
-  /* Attaches block */
-  .editorjs-host .cdx-attaches {
-    border-color: var(--color-border);
-    background: var(--color-background-secondary);
+  /* Select field */
+  select option {
+    background-color: var(--color-background);
     color: var(--color-foreground);
   }
 </style>

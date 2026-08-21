@@ -117,7 +117,7 @@
     "metaTitle": "Proyectos",
     "metaDescription": "Trabajo seleccionado: sitios web, herramientas y proyectos de código abierto creados por Astro Rocket.",
     "heroBadge": "Trabajo seleccionado",
-    "heroDescription": "El trabajo del que estoy más orgulloso.",
+    "heroDescription": "Los trabajos de los cuales estoy más orgulloso.",
     "allProjects": "Todos los proyectos",
     "pageMetaTitle": "Proyectos — Página {page}",
     "pageMetaDescription": "Página {page} de {total} — trabajo seleccionado, herramientas y proyectos de código abierto de Astro Rocket.",
@@ -181,9 +181,19 @@
     "name": "Nombre completo",
     "email": "Correo electrónico",
     "phone": "Teléfono (opcional)",
-    "subject": "Nombre / Título de la idea",
+    "subject": "Nombre / Título de la idea (opcional)",
     "appType": "Tipo de proyecto",
-    "appTypePlaceholder": "App móvil, sistema web, ambos…",
+    "appTypeSelect": "Selecciona el tipo de proyecto…",
+    "appTypeOptions": [
+      "App Móvil",
+      "Sistema Web",
+      "Landing Page",
+      "E-commerce",
+      "Dashboard Administrativo",
+      "API / Backend",
+      "App Móvil + Sistema Web",
+      "Otro"
+    ],
     "targetAudience": "Público objetivo",
     "targetAudiencePlaceholder": "¿Para quién es esta idea?",
     "monetization": "Modelo de monetización",
@@ -194,9 +204,17 @@
     "sending": "Enviando…",
     "success": "¡Tu idea fue recibida! La revisaremos y nos pondremos en contacto pronto.",
     "genericError": "Algo salió mal",
-    "notConfigured": "Aún no está configurado: configura RESEND_API_KEY para activarlo. Solo tú ves esta línea.",
-    "unavailable": "Este formulario no está disponible en este momento.",
-    "error": "Envío fallido. Inténtalo de nuevo."
+    "error": "Envío fallido. Inténtalo de nuevo.",
+    "validation": {
+      "nameRequired": "El nombre completo es requerido.",
+      "emailRequired": "El correo electrónico es requerido.",
+      "emailInvalid": "Por favor ingresa un correo electrónico válido.",
+      "appTypeRequired": "Por favor selecciona el tipo de proyecto.",
+      "targetAudienceRequired": "El público objetivo es requerido.",
+      "monetizationRequired": "El modelo de monetización es requerido.",
+      "messageRequired": "Por favor describe tu idea.",
+      "messageTooShort": "Por favor describe tu idea con más detalles (mínimo 100 caracteres)."
+    }
   },
   "theme": {
     "selectColourTheme": "Seleccionar tema de color",
@@ -442,7 +460,7 @@
           "Software Personalizado"
         ]
       },
-      "design": {
+      "development": {
         "badge": "Sistemas Web",
         "heading": "Desarrollo de Sistemas",
         "paragraphs": [
@@ -472,38 +490,37 @@
         ],
         "ctaLabel": "Discute un proyecto de diseño"
       },
-      "development": {
-        "badge": "Desarrollo",
-        "heading": "Desarrollo web",
+      "apps": {
+        "badge": "Apps",
+        "heading": "Aplicaciones móviles",
         "paragraphs": [
-          "El desarrollo web es la construcción de tu sitio web: convertir el diseño en el código que se ejecuta en el navegador de tu visitante.",
-          "Construyo con Astro, un framework moderno en el que confían para algunos de los sitios web más rápidos en línea. Esto hace que tu sitio sea rápido, seguro y fácil de mantener durante años. Y es tuyo desde el primer día, con el código, el dominio y el hosting a tu nombre."
+          "Construimos aplicaciones móviles multiplataforma (Android, iOS) personalizadas que hacen que las tareas repetitivas de tu empresa sean más rápidas y sencillas, ya sea para uso interno o para tus clientes."
         ],
         "included": [
           {
-            "lead": "Un sitio web ultrarrápido",
-            "text": "construido con Astro, el framework detrás de algunos de los sitios web más rápidos en línea."
+            "lead": "Para Android e iOS",
+            "text": "Una sola aplicación que funciona tanto en Android como en iOS."
           },
           {
-            "lead": "Un sitio web seguro y confiable",
-            "text": "uno que se mantiene seguro y sigue funcionando, año tras año."
+            "lead": "Diseñado para tu negocio",
+            "text": "hecho a la medida de tu negocio y tus necesidades específicas."
           },
           {
-            "lead": "Propiedad total",
-            "text": "el código, el dominio y el hosting a tu nombre desde el primer día."
+            "lead": "Proceso de desarrollo",
+            "text": "un proceso de desarrollo claro y eficiente que garantiza que obtengas exactamente lo que necesitas."
           },
           {
-            "lead": "Cuidado posterior al lanzamiento",
-            "text": "tu sitio web se mantiene y se asegura con el plan de mantenimiento mensual, mientras tú te enfocas en tu negocio."
+            "lead": "Un diseño para cada pantalla",
+            "text": "se ve y funciona maravillosamente en teléfonos y tabletas."
           },
           {
-            "lead": "Espacio para crecer",
-            "text": "espacio para nuevas páginas y funciones cuando tu negocio las necesite."
+            "lead": "Despliegue en Play Store y App Store",
+            "text": "tu aplicación estará disponible para usuarios de Android e iOS."
           }
         ],
-        "ctaLabel": "Ver proyectos recientes"
+        "ctaLabel": "Discute un proyecto de aplicación móvil"
       },
-      "performance": {
+      "personalized-software": {
         "badge": "Optimización",
         "heading": "Optimización web",
         "paragraphs": [
@@ -537,7 +554,7 @@
       "process": {
         "badge": "Cómo funciona",
         "heading": "Cómo transcurre un proyecto",
-        "lead": "Desde tu primer mensaje hasta un sitio web en vivo.",
+        "lead": "Desde tu primer mensaje hasta una herramienta funcional.",
         "steps": [
           {
             "title": "Primer contacto",
@@ -549,11 +566,11 @@
           },
           {
             "title": "Diseño y construcción",
-            "description": "Trabajo en ciclos cortos. Sigues el progreso en un enlace de staging y ves cómo tu sitio web toma forma."
+            "description": "Trabajo en ciclos cortos. Sigues el progreso en un enlace de staging y ves cómo tu proyecto toma forma."
           },
           {
             "title": "Lanzamiento y soporte",
-            "description": "Tu sitio web se lanza en tu propio dominio y hosting, a tu nombre. Después, sigo estando disponible, y para actualizaciones regulares, existe el plan de mantenimiento mensual."
+            "description": "Tu proyecto se lanza en tu propio dominio y hosting, a tu nombre. Después, sigo estando disponible, y para actualizaciones regulares, existe el plan de mantenimiento mensual."
           }
         ]
       },

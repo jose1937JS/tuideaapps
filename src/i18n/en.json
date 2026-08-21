@@ -117,7 +117,7 @@
     "metaTitle": "Projects",
     "metaDescription": "Selected work — websites, tools, and open-source projects built by Astro Rocket.",
     "heroBadge": "Selected work",
-    "heroDescription": "Work I'm most proud of.",
+    "heroDescription": "The projects I'm most proud of.",
     "allProjects": "All projects",
     "pageMetaTitle": "Projects — Page {page}",
     "pageMetaDescription": "Page {page} of {total} — selected work, tools, and open-source projects by Astro Rocket.",
@@ -181,9 +181,19 @@
     "name": "Full Name",
     "email": "Email Address",
     "phone": "Phone Number (optional)",
-    "subject": "Idea Name / Title",
+    "subject": "Idea Name / Title (optional)",
     "appType": "Type of Project",
-    "appTypePlaceholder": "Mobile App, Web System, Both…",
+    "appTypeSelect": "Select a project type…",
+    "appTypeOptions": [
+      "Mobile App",
+      "Web System",
+      "Landing Page",
+      "E-commerce",
+      "Admin Dashboard",
+      "API / Backend",
+      "Mobile App + Web System",
+      "Other"
+    ],
     "targetAudience": "Target Audience",
     "targetAudiencePlaceholder": "Who is this idea for?",
     "monetization": "Monetization Model",
@@ -194,9 +204,17 @@
     "sending": "Sending…",
     "success": "Your idea was received! We'll review it and get back to you soon.",
     "genericError": "Something went wrong",
-    "notConfigured": "Not configured yet — set RESEND_API_KEY to switch this on. Only you can see this line.",
-    "unavailable": "This form is not available right now.",
-    "error": "Failed to send your idea. Please try again."
+    "error": "Failed to send your idea. Please try again.",
+    "validation": {
+      "nameRequired": "Full name is required.",
+      "emailRequired": "Email address is required.",
+      "emailInvalid": "Please enter a valid email address.",
+      "appTypeRequired": "Please select a project type.",
+      "targetAudienceRequired": "Target audience is required.",
+      "monetizationRequired": "Monetization model is required.",
+      "messageRequired": "Please describe your idea.",
+      "messageTooShort": "Please describe your idea with more detail (at least 100 characters)."
+    }
   },
   "theme": {
     "selectColourTheme": "Select colour theme",
@@ -374,7 +392,7 @@
         "description": "Comprehensive services in web systems and mobile app design and development: each project is unique and developed in close collaboration with the client to ensure their specific needs are met.",
         "jumpLabels": ["Web systems", "Mobile apps", "Custom software"]
       },
-      "design": {
+      "development": {
         "badge": "Web systems",
         "heading": "Development of Web Systems",
         "paragraphs": [
@@ -404,38 +422,37 @@
         ],
         "ctaLabel": "Discuss a design project"
       },
-      "development": {
-        "badge": "Development",
-        "heading": "Web development",
+      "apps": {
+        "badge": "Apps",
+        "heading": "Mobile Apps",
         "paragraphs": [
-          "Web development is the building of your website: turning the design into the code that runs in your visitor's browser.",
-          "I build with Astro, a modern framework trusted for some of the fastest websites online. That makes your site quick to load, safe, and easy to look after for years to come. And it's yours from day one, with the code, the domain, and the hosting all in your name."
+          "We build custom multiplatform mobile apps (Android, iOS) that make your business's repetitive tasks faster and simpler, whether for internal use or for your customers."
         ],
         "included": [
           {
-            "lead": "A lightning-fast website",
-            "text": "built with Astro, the framework behind some of the fastest websites online."
+            "lead": "For Android and iOS",
+            "text": "A single app that works on both Android and iOS."
           },
           {
-            "lead": "A secure, reliable website",
-            "text": "one that stays safe and keeps working, year after year."
+            "lead": "Designed around your business",
+            "text": "customised to streamline your specific workflows and make your day-to-day operations smoother."
           },
           {
-            "lead": "Full ownership",
-            "text": "the code, the domain, and the hosting all in your name from day one."
+            "lead": "Development Process",
+            "text": "a clear and efficient development process that ensures you get exactly what you need."
           },
           {
-            "lead": "Care after launch",
-            "text": "your website kept updated and secure with the monthly care plan, while you run your business."
+            "lead": "A design for every screen",
+            "text": "looks and works beautifully on phones and tablets."
           },
           {
-            "lead": "Room to grow",
-            "text": "space to add new pages and features whenever your business needs them."
+            "lead": "Deployment on Play Store and App Store",
+            "text": "your app will be available to Android and iOS users."
           }
         ],
-        "ctaLabel": "See recent projects"
+        "ctaLabel": "Discuss a mobile app project"
       },
-      "performance": {
+      "personalized-software": {
         "badge": "Optimisation",
         "heading": "Web optimisation",
         "paragraphs": [
