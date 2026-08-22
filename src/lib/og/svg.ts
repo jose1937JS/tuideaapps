@@ -195,15 +195,6 @@ function truncate(text: string, max: number): string {
 }
 
 
-/** Path (relative to site root) for a blog post's generated OG image. */
-export function getBlogOgPath(slug: string): string {
-  return `/og/blog/${slug}.png`;
-}
-
-/** Path (relative to site root) for a blog tag archive's generated OG image. */
-export function getBlogTagOgPath(tagSlug: string): string {
-  return `/og/blog/tag/${tagSlug}.png`;
-}
 
 /** Path (relative to site root) for a project's generated OG image. */
 export function getProjectOgPath(slug: string): string {

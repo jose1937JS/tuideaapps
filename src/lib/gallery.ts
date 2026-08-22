@@ -10,7 +10,7 @@ import type { ImageMetadata } from 'astro';
 
 export interface GalleryImageSlide {
   src: ImageMetadata;
-  alt: string;
+  alt?: string;
 }
 
 export interface GalleryVideoSlide {
@@ -18,7 +18,7 @@ export interface GalleryVideoSlide {
   video: string;
   /** Poster frame shown before playback — required, it doubles as the slide's visual. */
   poster: ImageMetadata;
-  alt: string;
+  alt?: string;
 }
 
 export type GallerySlide = GalleryImageSlide | GalleryVideoSlide;

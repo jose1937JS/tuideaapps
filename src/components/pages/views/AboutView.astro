@@ -17,6 +17,7 @@ import TypingEffect from '@/components/ui/TypingEffect.astro';
 import TechStack from '@/components/landing/TechStack.astro';
 import { t, tData, defaultLocale } from '@/i18n';
 import { Image } from 'astro:assets';
+import { Hero } from '@/components/hero';
 
 interface Props {
   /** Locale whose copy this page renders. Defaults to the site default. */
@@ -60,18 +61,18 @@ interface TitleText {
 
 const { locale = defaultLocale } = Astro.props;
 
-const hero = tData<{
-  badge: string;
-  titleLead: string;
-  typingWords: string[];
-  typingWordsMobile: string[];
-  description: string;
-}>('pages.about.hero', locale)!;
+// const hero = tData<{
+//   badge: string;
+//   titleLead: string;
+//   typingWords: string[];
+//   typingWordsMobile: string[];
+//   description: string;
+// }>('pages.about.hero', locale)!;
 
-const whatYouGet = tData<{ badge: string; heading: string; lead: string; items: IconText[] }>(
-  'pages.about.whatYouGet',
-  locale
-)!;
+// const whatYouGet = tData<{ badge: string; heading: string; lead: string; items: IconText[] }>(
+//   'pages.about.whatYouGet',
+//   locale
+// )!;
 
 const team = tData<TeamSection>('pages.about.team', locale)!;
 
@@ -94,79 +95,34 @@ const openSource = tData<{
 <PageLayout
   title={t('pages.about.meta.title', locale)}
   description={t('pages.about.meta.description', locale)}
-  footerBackground="secondary"
+  footerBackground="default"
 >
-  <!-- Hero with background video and centered text -->
-  <section class="relative isolate overflow-hidden min-h-[600px] md:min-h-[900px] flex flex-col items-center justify-center text-center px-6 py-40 border-b border-border">
-    <video
-      autoplay
-      muted
-      loop
-      playsinline
-      class="absolute inset-0 w-full h-full object-cover z-0 pointer-events-none filter contrast(1.1) brightness(1.0)"
-    >
-      <source src="/video-ia.mp4" type="video/mp4" />
-  </video>
-
-    <!-- Centered Content -->
-    <div class="relative z-20 bg-black/60 flex flex-col items-center justify-center text-center max-w-6xl mx-auto space-y-6 p-10 rounded-2xl" data-reveal data-reveal-eager>
+  <Hero layout="centered" size="sm" class="isolate" showHeroHalo>
+    <div class="flex flex-col items-center justify-center text-center max-w-6xl mx-auto space-y-6 p-10" >
       <h1 class="font-display text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-balance leading-[1.1]">
-        <span class="text-slate-100 [-webkit-text-fill-color:currentColor]">{hero.titleLead}</span><br />
-        <span class="text-brand-500 [-webkit-text-fill-color:var(--color-brand-500)] sm:hidden">
+        <span class="text-foreground dark:text-slate-100 [-webkit-text-fill-color:currentColor]">{team.heading}</span>
+        <span class="text-brand-500">tuideaapps</span>
+        <br />
+        <!-- <span class="text-brand-500 [-webkit-text-fill-color:var(--color-brand-500)] sm:hidden">
           <TypingEffect words={hero.typingWordsMobile} />
         </span>
         <span class="text-brand-500 [-webkit-text-fill-color:var(--color-brand-500)] hidden sm:inline">
           <TypingEffect words={hero.typingWords} />
-        </span>
+        </span> -->
       </h1>
 
-      <p class="text-lg md:text-xl leading-relaxed text-slate-100 max-w-4xl mx-auto !text-balance">
-        {hero.description}
+      <p class="text-lg md:text-xl leading-relaxed text-foreground dark:text-slate-100 max-w-4xl mx-auto !text-balance">
+        {team.lead}
       </p>
     </div>
-  </section>
-
-  <!-- How it works / Business Model -->
-  <section class="py-[var(--space-section-md)] bg-background-secondary border-t border-border">
-    <div class="mx-auto max-w-7xl px-6 flex flex-col gap-8">
-      <div class="flex flex-col items-center gap-4 text-center" data-reveal data-reveal-eager data-reveal-ease="smooth">
-        <div class="flex flex-col items-center gap-6">
-          <h2 class="font-display text-3xl md:text-4xl font-bold text-foreground text-balance">
-            {whatYouGet.heading}
-          </h2>
-        </div>
-        <p class="text-lg text-foreground-muted max-w-2xl mx-auto text-balance">
-          {whatYouGet.lead}
-        </p>
-      </div>
-
-      <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {whatYouGet.items.map((item, i) => (
-          <ProofTile icon={item.icon} title={item.title} data-reveal data-reveal-delay={i % 3 || undefined}>
-            {item.description}
-          </ProofTile>
-        ))}
-      </div>
-    </div>
-  </section>
+  </Hero>
 
   <!-- Team Section -->
   {team && (
-    <section id="team" class="py-[var(--space-section-md)] bg-background border-t border-border">
+    <section id="team" class="py-[var(--space-section-md)] bg-background-secondary border-t border-border">
       <div class="mx-auto max-w-7xl px-6 flex flex-col gap-8">
-        <div class="flex flex-col items-center gap-4 text-center" data-reveal>
-          <div class="flex flex-col items-center gap-6">
-            <h2 class="font-display text-3xl md:text-4xl font-bold text-foreground">
-              {team.heading}
-            </h2>
-          </div>
-          <p class="text-lg text-foreground-muted max-w-2xl mx-auto text-balance">
-            {team.lead}
-          </p>
-        </div>
-
         <div class="grid gap-8 md:grid-cols-2">
-          <div class="w-full">
+          <div class="w-full shadow-lg" data-reveal>
             <Image 
               src="/about-us.jpg" 
               alt="Team photo" 
@@ -214,7 +170,7 @@ const openSource = tData<{
   )}
 
   <!-- Principles -->
-  <section class="py-[var(--space-section-md)] bg-background-secondary border-t border-border">
+  <section class="py-[var(--space-section-md)] bg-background border-t border-border">
     <div class="mx-auto max-w-7xl px-6">
       <div class="mb-8 text-center flex flex-col items-center gap-4" data-reveal>
         <div class="flex flex-col items-center gap-6">
@@ -241,11 +197,11 @@ const openSource = tData<{
     badgeIcon="wrench"
     title={stack.title}
     description={stack.description}
-    background="primary"
+    background="secondary"
   />
 
   <!-- FAQ -->
-  <section id="faq" class="scroll-mt-24 py-[var(--space-section-md)] bg-background-secondary border-t border-border">
+  <section id="faq" class="scroll-mt-24 py-[var(--space-section-md)] bg-background border-t border-border">
     <div class="mx-auto max-w-7xl px-6 flex flex-col gap-8">
       <div class="flex flex-col items-center gap-4 text-center" data-reveal>
         <div class="flex flex-col items-center gap-6">
@@ -285,7 +241,7 @@ const openSource = tData<{
   </section>
 
   <!-- Collaborative Model -->
-  <section class="py-[var(--space-section-md)] bg-background border-t border-border">
+  <section class="py-[var(--space-section-md)] bg-background-secondary border-t border-border">
     <div class="mx-auto max-w-7xl px-6">
       <div class="grid gap-8 sm:gap-10 glitch:grid-cols-2 glitch:items-center">
         <!-- Text -->

@@ -15,7 +15,7 @@ import { Hero } from '@/components/hero';
 import LetterGlitchBand from '@/components/patterns/LetterGlitchBand.astro';
 import ProjectCard from '@/components/projects/ProjectCard.astro';
 import ProjectTagList from '@/components/projects/ProjectTagList.astro';
-import Pagination from '@/components/blog/Pagination.astro';
+import Pagination from '@/components/ui/navigation/Pagination/Pagination.astro';
 import { t, defaultLocale, localizedPath } from '@/i18n';
 import {
   collectTopProjectTags,
@@ -124,7 +124,7 @@ const aboutUrl = localizedPath('/about', locale);
     </div>
 
     <!-- Desktop: contained LetterGlitch band with glass card -->
-    <LetterGlitchBand>
+    <LetterGlitchBand video="/video-ia.mp4" maxWidth="7xl">
       <h2 class="font-display text-4xl font-bold text-foreground mb-4 text-balance">
         {t('projects.ctaHeading', locale)}
       </h2>

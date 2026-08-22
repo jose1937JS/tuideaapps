@@ -55,8 +55,8 @@ export function localeStrippedSlug(id: string, locale: string): string {
  * `/projects/<slug>`; pages live at the site root `/<slug>`.
  */
 export function collectSlugRecords(
-  posts: ContentEntryLike[],
-  pages: ContentEntryLike[],
+  posts: ContentEntryLike[] = [],
+  pages: ContentEntryLike[] = [],
   projects: ContentEntryLike[] = []
 ): SlugRecord[] {
   const records: SlugRecord[] = [];
@@ -142,16 +142,14 @@ export function formatSlugCollisions(collisions: SlugCollision[]): string {
  */
 export async function assertNoSlugCollisions(): Promise<void> {
   const { getCollection } = await import('astro:content');
-  const [posts, pages, projects] = await Promise.all([
-    getCollection('blog'),
+  const [pages, projects] = await Promise.all([
     getCollection('pages'),
     getCollection('projects'),
   ]);
 
-  const publishablePosts = posts.filter((post) => post.data.draft !== true);
   const publishableProjects = projects.filter((project) => project.data.draft !== true);
   const collisions = findSlugCollisions(
-    collectSlugRecords(publishablePosts, pages, publishableProjects)
+    collectSlugRecords([], pages, publishableProjects)
   );
 
   if (collisions.length > 0) {

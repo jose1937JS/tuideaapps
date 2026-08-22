@@ -7,7 +7,7 @@ import Header from '@/components/layout/Header.astro';
 import Footer from '@/components/layout/Footer.astro';
 import Breadcrumbs from '@/components/seo/Breadcrumbs.astro';
 import ProjectHero from '@/components/projects/ProjectHero.astro';
-import TableOfContents from '@/components/blog/TableOfContents.astro';
+import TableOfContents from '@/components/ui/data-display/TableOfContents/TableOfContents.astro';
 import LetterGlitchBand from '@/components/patterns/LetterGlitchBand.astro';
 import ProjectCard from '@/components/projects/ProjectCard.astro';
 import Badge from '@/components/ui/data-display/Badge/Badge.astro';
@@ -25,12 +25,15 @@ import {
 interface Props {
   title: string;
   description: string;
+  category?: string;
+  subtitle?: string;
   meta?: string[];
   url?: string;
   repo?: string;
   image?: ImageMetadata;
   imageAlt?: string;
   gallery?: GallerySlide[];
+  images?: ImageMetadata[];
   tags?: string[];
   /** Project slug, used to resolve the per-project dynamic OG image. */
   slug?: string;
@@ -43,12 +46,15 @@ interface Props {
 const {
   title,
   description,
+  category,
+  subtitle,
   meta = [],
   url,
   repo,
   image,
   imageAlt,
   gallery = [],
+  images = [],
   tags = [],
   slug = '',
   related = [],
@@ -122,18 +128,23 @@ const languageAlternates = Object.fromEntries(
     showScrollProgress
     maxWidth="7xl"
     languageAlternates={languageAlternates}
-  />
+  >
+    <img src="/horizontal-logo-1080-removebg-preview.png" alt="Logo" slot="logo" class="h-18" />
+  </Header>
 
   <div class="min-h-screen pt-16">
     <ProjectHero
       title={title}
       description={description}
+      category={category}
+      subtitle={subtitle}
       meta={meta}
       url={url}
       repo={repo}
       image={image}
       imageAlt={imageAlt}
       gallery={gallery}
+      images={images}
       tags={tags}
     />
 
@@ -145,7 +156,7 @@ const languageAlternates = Object.fromEntries(
           : 'xl:grid xl:grid-cols-[minmax(0,1fr)_15rem] xl:gap-10'),
       ]}>
         {sidebarActive && sidebarOnLeft && (
-          <aside class="hidden xl:block" aria-label={t('blog.tableOfContents', locale)}>
+          <aside class="hidden xl:block" aria-label={t('projects.tableOfContents', locale)}>
             <TableOfContents
               headings={headings}
               maxDepth={tocConfig?.maxDepth ?? 3}
@@ -189,7 +200,7 @@ const languageAlternates = Object.fromEntries(
             </div>
           </div>
 
-          <footer class="border-border mt-12 border-t pt-8 flex justify-center" data-reveal>
+          <footer class="mt-8 flex justify-center" data-reveal>
             <Button href={projectsHref} variant="brand-outline" size="sm">
               <Icon name="arrow-left" size="sm" />
               {t('projects.backToProjects', locale)}
@@ -198,7 +209,7 @@ const languageAlternates = Object.fromEntries(
         </div>
 
         {sidebarActive && !sidebarOnLeft && (
-          <aside class="hidden xl:block" aria-label={t('blog.tableOfContents', locale)}>
+          <aside class="hidden xl:block" aria-label={t('projects.tableOfContents', locale)}>
             <TableOfContents
               headings={headings}
               maxDepth={tocConfig?.maxDepth ?? 3}
@@ -253,7 +264,7 @@ const languageAlternates = Object.fromEntries(
       </div>
 
       <!-- Desktop: LetterGlitch band with glass card -->
-      <LetterGlitchBand maxWidth="7xl">
+      <LetterGlitchBand video='/video-ia.mp4' maxWidth="7xl">
         <h2 class="font-display text-4xl font-bold text-foreground mb-4 text-balance">
           {t('projects.closingHeading', locale)}
         </h2>
@@ -279,5 +290,7 @@ const languageAlternates = Object.fromEntries(
     layout="columns"
     background="secondary"
     maxWidth="7xl"
-  />
+  >
+    <img src="/horizontal-logo-1080-removebg-preview.png" alt="Logo" slot="logo" class="h-14" />
+  </Footer>
 </BaseLayout>

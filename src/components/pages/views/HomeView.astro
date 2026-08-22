@@ -21,7 +21,6 @@ import LetterGlitchBand from '@/components/patterns/LetterGlitchBand.astro';
 import StackMarquee from '@/components/landing/StackMarquee.astro';
 import { getCollection } from 'astro:content';
 import siteConfig from '@/config/site.config';
-import { getPublishedPosts } from '@/lib/blog';
 import { getVisibleProjects } from '@/lib/projects';
 import { t, tData, defaultLocale, localizedPath } from '@/i18n';
 
@@ -50,10 +49,7 @@ if (projectItems.length === 0 && locale !== defaultLocale) {
   projectItems = await getVisibleProjects(defaultLocale);
 }
 
-let postItems = await getPublishedPosts(locale);
-if (postItems.length === 0 && locale !== defaultLocale) {
-  postItems = await getPublishedPosts(defaultLocale);
-}
+
 
 // Hero marquee — a focused subset of the tech stack, in this order, pulled from
 // the same `stack` collection so icons and links stay single-sourced. Seven logos

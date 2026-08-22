@@ -31,12 +31,11 @@ describe('i18n t() helper', () => {
   });
 
   it('interpolates {placeholder} variables', () => {
-    expect(t('blog.readingTime', 'en', { minutes: 5 })).toBe('5 min read');
-    expect(t('blog.readingTime', 'nl', { minutes: 5 })).toBe('5 min leestijd');
+    expect(t('projects.pageMetaTitle', 'en', { page: 2 })).toBe('Projects — Page 2');
   });
 
   it('leaves unknown placeholders untouched', () => {
-    expect(t('blog.readingTime', 'en', {})).toBe('{minutes} min read');
+    expect(t('projects.pageMetaTitle', 'en', {})).toBe('Projects — Page {page}');
   });
 });
 
@@ -169,9 +168,6 @@ describe('i18n meta titles never embed the site name', () => {
   // and this guards the theme's own default dictionaries against a regression.
   const SITE_NAME = 'Astro Rocket';
   const METATITLE_KEYS = [
-    'blog.metaTitle',
-    'blog.pageMetaTitle',
-    'blog.tagMetaTitle',
     'projects.metaTitle',
     'projects.pageMetaTitle',
     'projects.tagMetaTitle',

@@ -50,62 +50,22 @@
     "tabs": "Tabs",
     "verticalTabs": "Vertical tabs"
   },
-  "blog": {
-    "title": "Blog",
-    "description": "Latest articles and updates",
-    "readingTime": "{minutes} min read",
-    "publishedOn": "Published on {date}",
-    "updatedOn": "Updated on {date}",
-    "writtenBy": "Written by {author}",
-    "tagsLabel": "Tags",
-    "featured": "Featured",
-    "draft": "Draft",
-    "noPostsFound": "No posts found.",
-    "tableOfContents": "Table of contents",
-    "shareThisPost": "Share this post",
-    "relatedPosts": "Related Posts",
-    "share": "Share:",
-    "shareOn": "Share on {platform}",
-    "copyLink": "Copy link",
-    "metaTitle": "Blog",
-    "metaDescription": "The Astro Rocket blog: practical guides to setting up, configuring, and building with the theme.",
-    "heroBadge": "All posts",
-    "heroDescription": "Everything you need to know about Astro\u00a0Rocket, explained in practical guides.",
-    "allPosts": "All posts",
-    "noPosts": "No posts found",
-    "pageMetaTitle": "Blog — Page {page}",
-    "pageMetaDescription": "Page {page} of {total} — practical guides to setting up, configuring, and building with Astro Rocket.",
-    "pageBadge": "Page {page} of {total}",
-    "newestPosts": "Newest posts",
-    "tagMetaTitle": "#{tag} — Blog",
-    "tagMetaDescription": "Posts tagged \"{tag}\".",
-    "tagBadge": "Tag",
-    "tagCountOne": "{count} post tagged \"{tag}\".",
-    "tagCountOther": "{count} posts tagged \"{tag}\".",
-    "tagEmpty": "No posts found for this tag.",
-    "tagBackToAll": "Back to all posts",
-    "onThisPage": "On this page",
-    "tocShow": "Show",
-    "tocHide": "Hide",
-    "backToBlog": "Back to Blog",
-    "updated": "Updated",
-    "rssFeed": "RSS Feed",
-    "cta": {
-      "heading": "Ready to build?",
-      "description": "Clone Astro Rocket, pick a theme, and launch your next project in minutes.",
-      "button": "Get Started"
-    }
-  },
   "comments": {
     "title": "Comments",
     "loadError": "Comments failed to load. Please refresh and try again.",
     "requiresJs": "Comments require JavaScript to load."
   },
   "projects": {
+    "tableOfContents": "Table of contents",
+    "onThisPage": "On this page",
+    "tocShow": "Show",
+    "tocHide": "Hide",
     "title": "Projects",
     "description": "Things I've built",
     "viewProject": "View project",
     "viewSource": "View source",
+    "viewGallery": "View gallery",
+    "viewPhotos": "View photos",
     "noProjectsFound": "No projects found.",
     "carouselChooseSlide": "Choose slide",
     "carouselNextSlide": "Next slide",
@@ -117,7 +77,7 @@
     "metaTitle": "Projects",
     "metaDescription": "Selected work — websites, tools, and open-source projects built by Astro Rocket.",
     "heroBadge": "Selected work",
-    "heroDescription": "The projects I'm most proud of.",
+    "heroDescription": "Some of the projects I've worked on at different companies.",
     "allProjects": "All projects",
     "pageMetaTitle": "Projects — Page {page}",
     "pageMetaDescription": "Page {page} of {total} — selected work, tools, and open-source projects by Astro Rocket.",
@@ -255,12 +215,10 @@
   "pages": {
     "about": {
       "meta": {
-        "title": "About tuideaapps — From Idea to App with Passive Profits",
-        "description": "Learn about tuideaapps and ideaapps.com: we transform user-submitted web and mobile app ideas into real products. We generate passive income and share a percentage with idea creators."
+        "title": "About us",
+        "description": "Learn about tuideaapps: we transform user-submitted web and mobile app ideas into real products. We generate passive income and share a percentage with idea creators."
       },
       "hero": {
-        "badge": "About tuideaapps",
-        "titleLead": "tuideaapps —",
         "typingWords": [
           "From Idea to App",
           "Passive Profits",
@@ -680,11 +638,6 @@
         "stat2": "Revenue sharing model",
         "stat3": "Global reach",
         "basedIn": "Based in"
-      },
-      "blog": {
-        "badge": "From the blog",
-        "heading": "Digital entrepreneurship",
-        "viewAll": "View all posts"
       },
       "hireUs": {
         "eyebrow": "Skip the steps",

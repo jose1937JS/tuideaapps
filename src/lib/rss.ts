@@ -1,18 +1,11 @@
 import { getCollection } from 'astro:content';
 import siteConfig from '@/config/site.config';
-import { getPostUrl } from '@/lib/blog';
-import { defaultLocale } from '@/i18n';
+import { defaultLocale, localizedPath } from '@/i18n';
+import { getProjectUrl } from '@/lib/projects';
 
-/**
- * RSS feed generation, shared by `/rss.xml` and `/<locale>/rss.xml`.
- *
- * The feed used to be built inline in the default-locale route, filtered to
- * the default locale's posts and hardcoded `/blog/<slug>` links. Every page in
- * every locale linked to it, so a reader on a translated page was offered a
- * feed in a language they had not asked for, with links to pages in that other
- * language. Moving the body here lets each locale have its own feed without
- * two copies of the XML drifting apart.
- */
+export function getRssUrl(locale: string = defaultLocale): string {
+  return localizedPath('/rss.xml', locale);
+}
 
 function escapeXml(text: string): string {
   return text
@@ -28,7 +21,7 @@ function formatRfc822Date(date: Date): string {
 }
 
 interface BuildFeedOptions {
-  /** The locale this feed is for. Decides the posts, the links and the language. */
+  /** The locale this feed is for. Decides the items, the links and the language. */
   locale?: string;
   /** The site's own address, from `Astro.site` where available. */
   site?: string;
@@ -41,30 +34,27 @@ export async function buildRssFeed({
   site,
   feedPath = '/rss.xml',
 }: BuildFeedOptions = {}): Promise<string> {
-  const posts = await getCollection('blog', ({ data }) => data.locale === locale && !data.draft);
+  const projects = await getCollection('projects', ({ data }) => data.locale === locale && !data.draft);
 
-  const sortedPosts = posts.sort(
-    (a, b) => new Date(b.data.publishedAt).getTime() - new Date(a.data.publishedAt).getTime()
+  const sortedProjects = projects.sort(
+    (a, b) => (a.data.order ?? 99) - (b.data.order ?? 99)
   );
 
   const base = (site ?? siteConfig.url).replace(/\/$/, '');
 
-  const items = sortedPosts
-    .map((post) => {
-      // getPostUrl prefixes the locale for every locale but the default one,
-      // so a translated feed links to the translated pages.
-      const link = `${base}${getPostUrl(post.id, locale)}/`;
-      const categories = post.data.tags
+  const items = sortedProjects
+    .map((project) => {
+      const link = `${base}${getProjectUrl(project.id, locale)}/`;
+      const categories = project.data.tags
         .map((tag) => `<category>${escapeXml(tag)}</category>`)
         .join('\n        ');
 
       return `    <item>
-      <title>${escapeXml(post.data.title)}</title>
+      <title>${escapeXml(project.data.title)}</title>
       <link>${link}</link>
       <guid>${link}</guid>
-      <description>${escapeXml(post.data.description)}</description>
-      <pubDate>${formatRfc822Date(post.data.publishedAt)}</pubDate>
-      <author>${escapeXml(post.data.author)}</author>
+      <description>${escapeXml(project.data.description)}</description>
+      <pubDate>${formatRfc822Date(new Date())}</pubDate>
       ${categories}
     </item>`;
     })
@@ -83,3 +73,4 @@ ${items}
   </channel>
 </rss>`;
 }
+

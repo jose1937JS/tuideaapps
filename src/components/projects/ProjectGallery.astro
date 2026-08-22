@@ -53,12 +53,12 @@ const slideData = images.map((item, i) =>
               controls
               playsinline
               preload="none"
-              aria-label={item.alt}
+              aria-label={item.alt ?? ''}
             />
           ) : (
             <Image
               src={item.src}
-              alt={item.alt}
+              alt={item.alt ?? ''}
               class="aspect-video w-full object-cover"
               loading="lazy"
             />

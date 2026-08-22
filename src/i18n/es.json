@@ -50,62 +50,22 @@
     "tabs": "Pestañas",
     "verticalTabs": "Pestañas verticales"
   },
-  "blog": {
-    "title": "Blog",
-    "description": "Artículos y actualizaciones recientes",
-    "readingTime": "{minutes} min de lectura",
-    "publishedOn": "Publicado el {date}",
-    "updatedOn": "Actualizado el {date}",
-    "writtenBy": "Escrito por {author}",
-    "tagsLabel": "Etiquetas",
-    "featured": "Destacado",
-    "draft": "Borrador",
-    "noPostsFound": "No se encontraron publicaciones.",
-    "tableOfContents": "Tabla de contenido",
-    "shareThisPost": "Compartir esta publicación",
-    "relatedPosts": "Publicaciones relacionadas",
-    "share": "Compartir:",
-    "shareOn": "Compartir en {platform}",
-    "copyLink": "Copiar enlace",
-    "metaTitle": "Blog",
-    "metaDescription": "El blog de Astro Rocket: guías prácticas para configurar, personalizar y crear con el tema.",
-    "heroBadge": "Todas las publicaciones",
-    "heroDescription": "Todo lo que necesitas saber sobre Astro Rocket, explicado en guías prácticas.",
-    "allPosts": "Todas las publicaciones",
-    "noPosts": "No se encontraron publicaciones",
-    "pageMetaTitle": "Blog — Página {page}",
-    "pageMetaDescription": "Página {page} de {total} — guías prácticas para configurar, personalizar y crear con Astro Rocket.",
-    "pageBadge": "Página {page} de {total}",
-    "newestPosts": "Publicaciones más recientes",
-    "tagMetaTitle": "#{tag} — Blog",
-    "tagMetaDescription": "Publicaciones con la etiqueta \"{tag}\".",
-    "tagBadge": "Etiqueta",
-    "tagCountOne": "{count} publicación con la etiqueta \"{tag}\".",
-    "tagCountOther": "{count} publicaciones con la etiqueta \"{tag}\".",
-    "tagEmpty": "No se encontraron publicaciones para esta etiqueta.",
-    "tagBackToAll": "Volver a todas las publicaciones",
-    "onThisPage": "En esta página",
-    "tocShow": "Mostrar",
-    "tocHide": "Ocultar",
-    "backToBlog": "Volver al blog",
-    "updated": "Actualizado",
-    "rssFeed": "Feed RSS",
-    "cta": {
-      "heading": "¿Listo para crear?",
-      "description": "Clona Astro Rocket, elige un tema y lanza tu próximo proyecto en minutos.",
-      "button": "Empezar"
-    }
-  },
   "comments": {
     "title": "Comentarios",
     "loadError": "No se pudieron cargar los comentarios. Actualiza la página e inténtalo de nuevo.",
     "requiresJs": "Los comentarios requieren JavaScript para cargarse."
   },
   "projects": {
+    "tableOfContents": "Tabla de contenidos",
+    "onThisPage": "En esta página",
+    "tocShow": "Mostrar",
+    "tocHide": "Ocultar",
     "title": "Proyectos",
     "description": "Cosas que he construido",
     "viewProject": "Ver proyecto",
     "viewSource": "Ver código fuente",
+    "viewGallery": "Ver galería",
+    "viewPhotos": "Ver capturas",
     "noProjectsFound": "No se encontraron proyectos.",
     "carouselChooseSlide": "Seleccionar diapositiva",
     "carouselNextSlide": "Diapositiva siguiente",
@@ -117,7 +77,7 @@
     "metaTitle": "Proyectos",
     "metaDescription": "Trabajo seleccionado: sitios web, herramientas y proyectos de código abierto creados por Astro Rocket.",
     "heroBadge": "Trabajo seleccionado",
-    "heroDescription": "Los trabajos de los cuales estoy más orgulloso.",
+    "heroDescription": "Algunos de los proyectos en los que he trabajado en empresas.",
     "allProjects": "Todos los proyectos",
     "pageMetaTitle": "Proyectos — Página {page}",
     "pageMetaDescription": "Página {page} de {total} — trabajo seleccionado, herramientas y proyectos de código abierto de Astro Rocket.",
@@ -137,7 +97,7 @@
     "ctaPrimary": "Enviar mensaje",
     "ctaSecondary": "Más sobre mí",
     "closingHeading": "¿Tienes un proyecto en mente?",
-    "closingLead": "Ya sea una nueva creación o algo que necesite una nueva perspectiva, me encantaría saberlo."
+    "closingLead": "Ya sea una nueva creación o algo que necesite una nueva perspectiva, nos encantaría saberlo y ayudarte a construirlo."
   },
   "pagination": {
     "page": "Página {current} de {total}",
@@ -255,12 +215,10 @@
   "pages": {
     "about": {
       "meta": {
-        "title": "Acerca de tuideaapps — De Idea a App con Ganancias Pasivas",
-        "description": "Conoce tuideaapps y ideaapps.com: transformamos ideas de aplicaciones web y móviles solicitadas por las personas en productos reales. Generamos ganancias pasivas y compartimos un porcentaje con los creadores de las ideas."
+        "title": "Acerca de nosotros",
+        "description": "Conoce tuideaapps: transformamos ideas de aplicaciones web y móviles solicitadas por las personas en productos reales. Generamos ganancias pasivas y compartimos un porcentaje con los creadores de las ideas."
       },
       "hero": {
-        "badge": "Acerca de tuideaapps",
-        "titleLead": "tuideaapps —",
         "typingWords": [
           "De Idea a App",
           "Ganancias Pasivas",
@@ -273,8 +231,7 @@
           "Ganancias Pasivas",
           "Desarrollo Web & Apps",
           "Monetización"
-        ],
-        "description": "Transformamos las mejores y más interesantes ideas de la comunidad en proyectos reales. Nosotros financiamos, desarrollamos y promocionamos cada proyecto, compartiendo un porcentaje de las ganancias generadas con la persona creadora de la idea."
+        ]
       },
       "whatYouGet": {
         "badge": "Cómo Funciona",
@@ -315,7 +272,7 @@
       },
       "team": {
         "badge": "El Equipo",
-        "heading": "Las Mentes Detrás de tuideaapps",
+        "heading": "Las Mentes Detrás de",
         "lead": "La combinación perfecta entre desarrollo de software de alta calidad y estrategias de publicidad y ventas digitales.",
         "members": [
           {
@@ -737,15 +694,10 @@
         "stat3": "Alcance global",
         "basedIn": "Ubicados en"
       },
-      "blog": {
-        "badge": "Del blog",
-        "heading": "Emprendimiento digital",
-        "viewAll": "Ver todas las publicaciones"
-      },
       "hireUs": {
         "eyebrow": "Saltate los pasos",
         "heading": "¿Te querés saltar todos los pasos y que construyamos tu idea de una vez?",
-        "lead": "También nos podés contratar directamente — y el proyecto terminado sería totalmente tuyo.",
+        "lead": "También nos puedes contratar directamente y desarrollamos tu proyecto personalizado.",
         "point1": "Sin pagos de regalías, sin divisiones porcentuales.",
         "point2": "El control del proyecto y los beneficios que puedas sacar serían tuyos.",
         "cta": "Hablemos"

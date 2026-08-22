@@ -1,6 +1,5 @@
 import type { APIContext } from 'astro';
-import { buildRssFeed } from '@/lib/rss';
-import { getRssUrl } from '@/lib/blog';
+import { buildRssFeed, getRssUrl } from '@/lib/rss';
 import { defaultLocale } from '@/i18n';
 
 /**

@@ -32,12 +32,15 @@ const { Content, headings } = await render(project);
 <ProjectLayout
   title={project.data.title}
   description={project.data.description}
+  category={project.data.category}
+  subtitle={project.data.subtitle}
   meta={project.data.meta}
   url={project.data.url}
   repo={project.data.repo}
   image={project.data.image}
   imageAlt={project.data.imageAlt}
   gallery={project.data.gallery}
+  images={project.data.images}
   tags={project.data.tags}
   slug={project.id}
   related={related}

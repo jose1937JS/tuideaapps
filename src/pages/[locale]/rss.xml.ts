@@ -1,6 +1,6 @@
 import type { APIContext } from 'astro';
-import { buildRssFeed } from '@/lib/rss';
-import { getRssUrl, getSecondaryLocales } from '@/lib/blog';
+import { buildRssFeed, getRssUrl } from '@/lib/rss';
+import { getSecondaryLocales } from '@/i18n';
 
 /**
  * A feed per secondary locale, at `/<locale>/rss.xml`.
