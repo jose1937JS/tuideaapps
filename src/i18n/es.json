@@ -255,192 +255,194 @@
   "pages": {
     "about": {
       "meta": {
-        "title": "Acerca de — Tema gratuito de código abierto para Astro 7",
-        "description": "Qué es Astro Rocket y cómo se construyó: un tema de inicio gratuito y ultrarrápido para Astro 7 con 44 componentes diseñados, 12 temas de color, i18n incorporado y modo oscuro."
+        "title": "Acerca de tuideaapps — De Idea a App con Ganancias Pasivas",
+        "description": "Conoce tuideaapps y ideaapps.com: transformamos ideas de aplicaciones web y móviles solicitadas por las personas en productos reales. Generamos ganancias pasivas y compartimos un porcentaje con los creadores de las ideas."
       },
       "hero": {
-        "badge": "Acerca de",
-        "titleLead": "Astro Rocket —",
+        "badge": "Acerca de tuideaapps",
+        "titleLead": "tuideaapps —",
         "typingWords": [
-          "Ultrarrápido",
-          "Tema de inicio",
-          "44 Componentes",
-          "12 Temas",
-          "Modo oscuro",
-          "i18n incorporado"
+          "De Idea a App",
+          "Ganancias Pasivas",
+          "Desarrollo Web & Móvil",
+          "Comunidad & Co-Creación",
+          "Monetización Compartida"
         ],
         "typingWordsMobile": [
-          "Ultrarrápido",
-          "Tema de inicio",
-          "12 Temas",
-          "Modo oscuro",
-          "i18n incorporado"
+          "De Idea a App",
+          "Ganancias Pasivas",
+          "Desarrollo Web & Apps",
+          "Monetización"
         ],
-        "description": "Un tema de inicio gratuito y de código abierto para Astro 7 para construir todo."
+        "description": "Transformamos las mejores y más interesantes ideas de la comunidad en proyectos reales. Nosotros financiamos, desarrollamos y promocionamos cada proyecto, compartiendo un porcentaje de las ganancias generadas con la persona creadora de la idea."
       },
       "whatYouGet": {
-        "badge": "Lo que obtienes",
-        "heading": "Todo lo que un sitio web necesita",
-        "lead": "La biblioteca de componentes es el corazón del tema. Todo lo demás ya está incluido.",
+        "badge": "Cómo Funciona",
+        "heading": "Tu idea, nuestro desarrollo, ganancias compartidas",
+        "lead": "Un proceso transparente y colaborativo para convertir tus conceptos en ingresos pasivos recurrentes.",
         "items": [
           {
-            "icon": "component",
-            "title": "44 componentes diseñados",
-            "description": "Desde botones hasta secciones de héroe completas: tipificados, accesibles, consistentes y documentados en una exhibición en vivo."
+            "icon": "lightbulb",
+            "title": "1. Envías tu Solicitud de Idea",
+            "description": "Cualquier persona puede proponer una idea o necesidad de aplicación web o móvil de forma totalmente gratuita."
           },
           {
-            "icon": "paintbrush",
-            "title": "Páginas para empezar",
-            "description": "Inicio, acerca de, servicios, contacto, blog, proyectos y 404, completamente diseñados y responsivos, listos para que los hagas tuyos."
-          },
-          {
-            "icon": "palette",
-            "title": "12 temas de color",
-            "description": "Cambia la paleta de colores completa en vivo desde la cabecera. Incluye modo claro y oscuro."
-          },
-          {
-            "icon": "book-open",
-            "title": "Blog con tabla de contenidos",
-            "description": "MDX, RSS, etiquetas, comentarios, publicaciones relacionadas y una tabla de contenidos con seguimiento de desplazamiento. Escribe y publica."
-          },
-          {
-            "icon": "image",
-            "title": "Proyectos con galerías",
-            "description": "Una sección de portafolio con galerías de fotos, carruseles de video, etiquetas y una tabla de contenidos personalizada."
-          },
-          {
-            "icon": "globe",
-            "title": "i18n completo, opcional",
-            "description": "Blog, proyectos, navegación, formularios y 404: todos localizados por idioma. Desactivado por defecto, sin coste si no lo usas."
-          },
-          {
-            "icon": "search",
-            "title": "Búsqueda en el sitio",
-            "description": "Búsqueda estática rápida (Pagefind) con una ventana ⌘K: cero JavaScript hasta que se abre."
+            "icon": "code-2",
+            "title": "2. Desarrollo e Ingeniería",
+            "description": "José López lidera la construcción técnica con tecnologías avanzadas (React Native, Astro, Node.js) garantizando apps rápidas y escalables."
           },
           {
             "icon": "trending-up",
-            "title": "Kit de herramientas SEO",
-            "description": "Metadatos, sitemaps, datos estructurados e imágenes OG, correctos desde el principio."
+            "title": "3. Marketing y Publicidad Digital",
+            "description": "Carlos Mogollón diseña y ejecuta estrategias de social media advertising (Meta Ads, TikTok Ads) para posicionar y vender la aplicación."
           },
           {
-            "icon": "server",
-            "title": "Formularios y despliegue",
-            "description": "Formularios de contacto y boletín protegidos contra spam, y despliegue a Vercel, Netlify o Cloudflare con un solo interruptor."
+            "icon": "zap",
+            "title": "4. Lanzamiento al Mercado",
+            "description": "Publicamos la aplicación en las tiendas de apps y en la web con modelos de monetización optimizados (suscripciones, anuncios, compras)."
+          },
+          {
+            "icon": "shield-check",
+            "title": "5. Ganancias Pasivas Compartidas",
+            "description": "Compartimos un porcentaje directo de los ingresos netos generados con la persona creadora de la idea de forma transparente."
+          },
+          {
+            "icon": "users",
+            "title": "6. Co-Creación Comunitaria",
+            "description": "Impulsamos el ecosistema digital haciendo que las mentes creativas moneticen su visión sin necesidad de saber programar."
+          }
+        ]
+      },
+      "team": {
+        "badge": "El Equipo",
+        "heading": "Las Mentes Detrás de tuideaapps",
+        "lead": "La combinación perfecta entre desarrollo de software de alta calidad y estrategias de publicidad y ventas digitales.",
+        "members": [
+          {
+            "name": "José López",
+            "role": "Desarrollador Lead & Fundador",
+            "experience": "Experiencia Profesional desde 2020",
+            "bio": "Desarrollador enfocado en creación de sitios web y aplicaciones móviles. Con experiencia profesional activa desde 2020, se especializa en arquitecturas limpias, desarrollo multiplataforma (React Native, iOS, Android) y aplicaciones web ultrarrápidas con Astro y Node.js. En tuideaapps es el encargado de transformar cualquier solicitud de la comunidad en un producto de software robusto, seguro y escalable.",
+            "skills": ["Desarrollo Web & Apps Móviles", "React Native & Astro", "Arquitectura de Software", "Fullstack Node.js"],
+            "icon": "code-2",
+            "initials": "JL",
+            "image": "/jose.jpeg"
+          },
+          {
+            "name": "Carlos Mogollón",
+            "role": "Experto en Social Media Advertising & Ventas",
+            "experience": "Especialista en Growth & Ads",
+            "bio": "Experto en marketing digital, publicidad en redes sociales y estrategias de ventas comerciales. Recién llegado de Colombia para iniciar una nueva vida e impulsar grandes metas profesionales en Venezuela. Carlos cuenta con amplia experiencia creando embudos de conversión y campañas publicitarias de alto ROI en Meta Ads, TikTok y Google Ads, encargándose de conectar cada app de tuideaapps con miles de usuarios para generar máximas ganancias pasivas.",
+            "skills": ["Social Media Advertising", "Estrategia de Ventas", "Meta & TikTok Ads", "Adquisición de Usuarios"],
+            "icon": "trending-up",
+            "initials": "CM",
+            "image": "/blanco.jpg"
           }
         ]
       },
       "principles": {
-        "badge": "Principios de diseño",
-        "heading": "Construido con intención",
-        "lead": "Cada elección en Astro Rocket, desde la estructura de componentes hasta la configuración predeterminada, surge de los mismos tres principios.",
+        "badge": "Valores",
+        "heading": "Nuestros Principios",
+        "lead": "La filosofía de trabajo que guía cada proyecto en tuideaapps e ideaapps.com.",
         "items": [
           {
             "icon": "zap",
-            "title": "Rendimiento primero",
-            "description": "JavaScript estándar cero. Cada componente está optimizado para velocidad, Core Web Vitals y salida compacta."
+            "title": "Velocidad de Ejecución",
+            "description": "Convertimos ideas en prototipos funcionales y lanzamientos reales en tiempo récord."
           },
           {
-            "icon": "badge",
-            "title": "Experiencia del desarrollador",
-            "description": "TypeScript en todas partes, configuraciones predeterminadas sensatas y una biblioteca de componentes que puedes arrastrar y soltar en cualquier página."
+            "icon": "award",
+            "title": "Calidad Técnica",
+            "description": "Código limpio, rendimiento optimizado y experiencia de usuario atractiva en cada dispositivo."
           },
           {
             "icon": "rocket",
-            "title": "Moderno desde cero",
-            "description": "Astro 7, Tailwind CSS 4 y una arquitectura limpia que es fácil de extender y mantener."
+            "title": "Ganancia Ganar-Ganar",
+            "description": "Creemos en la repartición justa de ingresos pasivos para recompensar la creatividad de la comunidad."
           }
         ]
       },
       "stack": {
-        "badge": "Herramientas y tecnología",
-        "title": "La pila",
-        "description": "Las tecnologías detrás de Astro Rocket, elegidas por su rendimiento, excelente experiencia de desarrollador y confiabilidad a largo plazo."
+        "badge": "Tecnología",
+        "title": "Nuestra Pila Tecnológica",
+        "description": "Utilizamos las herramientas más potentes del desarrollo web y móvil: Astro, React Native, Tailwind CSS, TypeScript y servicios Cloud de última generación."
       },
       "faq": {
-        "badge": "Bueno saber",
-        "heading": "Preguntas frecuentes",
-        "lead": "Todo lo que necesitas saber antes de empezar.",
+        "badge": "Respuestas Clave",
+        "heading": "Preguntas Frecuentes",
+        "lead": "Resuelve todas tus dudas sobre cómo proponer ideas, el desarrollo y las ganancias pasivas en tuideaapps.",
         "cards": [
           {
-            "icon": "rocket",
-            "title": "Sobre Astro",
+            "icon": "lightbulb",
+            "title": "Sobre las Ideas y Monetización",
             "items": [
               {
-                "question": "¿Qué es Astro?",
-                "answer": "Astro es un framework web moderno construido para sitios impulsados por contenido. Ofrece cero JavaScript por defecto: solo se envía lo que la página realmente necesita. El resultado: tiempos de carga rápidos, excelentes puntuaciones en Core Web Vitals y código compacto y mantenible."
+                "question": "¿Qué es tuideaapps / ideaapps.com?",
+                "answer": "Es un modelo innovador donde la comunidad propone ideas o solicitudes de aplicaciones web y móviles. Nuestro equipo asume todo el desarrollo, diseño y publicidad, lanzando el producto al mercado y compartiendo un porcentaje de las ganancias pasivas con el creador de la idea."
               },
               {
-                "question": "¿Por qué construir con Astro?",
-                "answer": "Astro es la elección correcta para sitios ricos en contenido: JavaScript mínimo, HTML limpio, SEO bueno por defecto y una experiencia de desarrollador que no se interpone en tu camino. Es compacto, enfocado y construido para durar."
+                "question": "¿Tiene algún costo enviar mi idea de aplicación?",
+                "answer": "No. Enviar tu idea es 100% gratuito. Nosotros asumimos el costo completo de inversión técnica, servidores, tiempo de desarrollo y presupuesto de publicidad digital."
               },
               {
-                "question": "¿Qué puedo construir con Astro Rocket?",
-                "answer": "Portafolios, sitios de negocios, páginas de marketing, blogs, sitios de documentación: cualquier proyecto impulsado por contenido. Astro Rocket te brinda la estructura, los componentes y las configuraciones predeterminadas para empezar de inmediato."
+                "question": "¿Cómo se calculan y reparten las ganancias pasivas?",
+                "answer": "Cuando la aplicación genera ingresos (vías suscripciones, compras in-app, licencias o publicidad), descontamos únicamente los costos directos de servidor e infraestructura. De las ganancias netas resultantes, compartimos un porcentaje acordado de forma periódica con la persona creadora de la idea."
               },
               {
-                "question": "¿Está Astro Rocket en el directorio oficial de temas de Astro?",
-                "answer": "Sí. <a href=\"https://astro.build/themes/details/astro-rocket/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"underline underline-offset-2 decoration-brand-500 hover:text-brand-400 transition-colors\">Astro Rocket</a> está en el directorio oficial de temas de Astro como un tema gratuito y listo para producción."
-              },
-              {
-                "question": "¿Sigue Astro Rocket las nuevas versiones de Astro?",
-                "answer": "Sí. Astro Rocket se mantiene activamente y se actualiza para seguir las nuevas versiones de Astro. Sigue el blog o mantente atento al repositorio de GitHub para ver las actualizaciones."
+                "question": "¿Qué tipo de ideas puedo enviar a la plataforma?",
+                "answer": "Aceptamos cualquier solicitud de apps móviles (iOS/Android) o herramientas web útiles: soluciones a problemas cotidianos, automatizaciones para pequeños negocios, herramientas de productividad, apps de estilo de vida, plataformas especializadas y más."
               }
             ]
           },
           {
-            "icon": "code-2",
-            "title": "Usar el tema",
+            "icon": "users",
+            "title": "Sobre el Equipo y Ejecución",
             "items": [
               {
-                "question": "¿Es de uso gratuito?",
-                "answer": "Sí, completamente gratis. Astro Rocket tiene licencia MIT: úsalo para proyectos personales y comerciales, no se requiere atribución."
+                "question": "¿Quiénes se encargan del desarrollo y diseño?",
+                "answer": "Toda la ingeniería web y de aplicaciones móviles es liderada por <strong>José López</strong>, desarrollador profesional activo desde el año 2020 con amplia experiencia en arquitecturas limpias y tecnologías modernas."
               },
               {
-                "question": "¿Cómo cambio de tema?",
-                "answer": "Cambia una línea en tu configuración. Astro Rocket viene con 12 temas de color hechos a mano: cámbialos instantáneamente sin tocar una sola línea de CSS."
+                "question": "¿Quién se encarga de la publicidad y las ventas?",
+                "answer": "La estrategia comercial, ventas y publicidad en redes sociales es gestionada por <strong>Carlos Mogollón</strong>, un experto publicista y vendedor recién llegado de Colombia para iniciar su nueva etapa en Venezuela impulsando proyectos de alto impacto."
               },
               {
-                "question": "¿Soporta TypeScript?",
-                "answer": "Sí, TypeScript se usa en todas partes. Todos los componentes, configuraciones y utilidades están completamente tipados."
+                "question": "¿Cómo sé si mi idea fue elegida para desarrollo?",
+                "answer": "Evaluamos cada solicitud según su viabilidad técnica y comercial. Si tu propuesta es seleccionada, te contactamos directamente para afinar los detalles y formalizar el acuerdo de participación en ganancias pasivas."
               },
               {
-                "question": "¿Cómo agrego mi propio idioma para i18n?",
-                "answer": "La i18n de Astro Rocket se basa en la configuración. Agrega tu locale al archivo de configuración de i18n, crea un archivo de traducción correspondiente y el enrutamiento y la interfaz se adaptarán automáticamente."
-              },
-              {
-                "question": "¿Dónde reporto errores o sugiero funciones?",
-                "answer": "Abre un problema o inicia una discusión en el <a href=\"https://github.com/hansmartensdev/astro-rocket\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"underline underline-offset-2 decoration-brand-500 hover:text-brand-400 transition-colors\">repositorio de GitHub</a>. Las contribuciones y la retroalimentación son siempre bienvenidas."
+                "question": "¿Necesito saber programar o tener experiencia previa?",
+                "answer": "Para nada. Tú solo aportas la idea y el concepto. Nosotros nos encargamos de todo el trabajo técnico, comercial, operativo y de marketing."
               }
             ]
           }
         ]
       },
       "openSource": {
-        "badge": "Código abierto",
-        "heading": "Construido en público",
-        "description": "Astro Rocket es gratuito, de código abierto y tiene licencia MIT. Mira el código fuente, abre problemas, envía PRs, o simplemente clónalo y construye algo hermoso.",
-        "button": "Ver en GitHub",
+        "badge": "Modelo Colaborativo",
+        "heading": "Construyendo Proyectos Juntos",
+        "description": "En tuideaapps unimos fuerzas: las mejores ideas de la gente con nuestra capacidad de desarrollo y aceleración en redes sociales.",
+        "button": "Proponer una Idea",
         "cards": [
           {
-            "title": "Hecho por Hans Martens Dev",
-            "text": "Astro Rocket está diseñado y construido por <a href=\"https://hansmartens.dev\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"underline underline-offset-2 decoration-brand-500 hover:text-brand-400 transition-colors\">Hans Martens Dev</a>, un desarrollador de temas de Astro con sede en Veghel."
+            "title": "Desarrollo por José López",
+            "text": "Software robusto, seguro y de alto rendimiento construido con experiencia profesional acumulada desde 2020."
           },
           {
-            "title": "Licencia MIT",
-            "text": "Gratis para usar en proyectos personales y comerciales. No se requiere atribución, aunque una estrella en GitHub siempre es apreciada."
+            "title": "Marketing por Carlos Mogollón",
+            "text": "Estrategias de ventas y publicidad efectivas traídas de la experiencia colombiana al mercado venezolano y global."
           },
           {
-            "title": "Mantenimiento activo",
-            "text": "El tema se mantiene actualizado con las nuevas versiones de Astro y se mejora regularmente en función de los comentarios de la comunidad."
+            "title": "Ganancias Pasivas Recurrentes",
+            "text": "Convierte tu creatividad en un activo que genera ingresos sin necesidad de hacer inversión de capital inicial."
           }
         ]
       },
       "cta": {
-        "badge": "Empezar",
-        "heading": "¿Listo para construir?",
-        "description": "Clona Astro Rocket, elige un tema y lanza tu próximo proyecto en minutos.",
-        "button": "Empezar"
+        "badge": "Lanza tu Idea",
+        "heading": "¿Tienes una Idea de App o Proyecto Web?",
+        "description": "Envíanos tu propuesta hoy mismo. Si la elegimos, la construimos, la promocionamos y compartimos las ganancias pasivas contigo.",
+        "button": "Enviar mi Idea Ahora"
       }
     },
     "services": {

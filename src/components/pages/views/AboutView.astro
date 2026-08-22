@@ -1,28 +1,22 @@
 ---
 /**
- * AboutView — the About page body.
+ * AboutView — the About page body for tuideaapps / ideaapps.com.
  *
  * Shared by the default-locale route (`/about`) and the locale-prefixed route
  * (`/<locale>/about`). All copy is read from the `pages.about.*` keys in the
- * locale dictionaries (`src/i18n/<locale>.json`) via `t()` / `tData()`, so
- * translating the page is a matter of editing JSON — no markup changes — and
- * any untranslated key falls back to the default locale automatically.
- *
- * Rendering with the default locale produces the same markup the page had
- * before this was extracted.
+ * locale dictionaries (`src/i18n/<locale>.json`) via `t()` / `tData()`.
  */
 import PageLayout from '@/layouts/PageLayout.astro';
 import Icon from '@/components/ui/primitives/Icon/Icon.astro';
-import Badge from '@/components/ui/data-display/Badge/Badge.astro';
 import Card from '@/components/ui/data-display/Card/Card.astro';
 import ProofTile from '@/components/ui/data-display/ProofTile/ProofTile.astro';
 import Button from '@/components/ui/form/Button/Button.astro';
-import { Hero } from '@/components/hero';
-import ProjectImageSVG from '@/components/projects/ProjectImageSVG.astro';
+import Avatar from '@/components/ui/data-display/Avatar/Avatar.astro';
+import Badge from '@/components/ui/data-display/Badge/Badge.astro';
 import TypingEffect from '@/components/ui/TypingEffect.astro';
 import TechStack from '@/components/landing/TechStack.astro';
-import LetterGlitchBand from '@/components/patterns/LetterGlitchBand.astro';
 import { t, tData, defaultLocale } from '@/i18n';
+import { Image } from 'astro:assets';
 
 interface Props {
   /** Locale whose copy this page renders. Defaults to the site default. */
@@ -33,6 +27,22 @@ interface IconText {
   icon: string;
   title: string;
   description: string;
+}
+interface TeamMember {
+  name: string;
+  role: string;
+  experience: string;
+  bio: string;
+  skills: string[];
+  icon: string;
+  initials: string;
+  image: string;
+}
+interface TeamSection {
+  badge: string;
+  heading: string;
+  lead: string;
+  members: TeamMember[];
 }
 interface FaqItem {
   question: string;
@@ -50,26 +60,29 @@ interface TitleText {
 
 const { locale = defaultLocale } = Astro.props;
 
-const GITHUB_URL = 'https://github.com/hansmartensdev/astro-rocket';
-
 const hero = tData<{
   badge: string;
   titleLead: string;
   typingWords: string[];
-  /** Shorter set for phones (below sm), dropping the one word wide enough to clip at the hero size. */
   typingWordsMobile: string[];
   description: string;
 }>('pages.about.hero', locale)!;
+
 const whatYouGet = tData<{ badge: string; heading: string; lead: string; items: IconText[] }>(
   'pages.about.whatYouGet',
   locale
 )!;
+
+const team = tData<TeamSection>('pages.about.team', locale)!;
+
 const principles = tData<{ badge: string; heading: string; lead: string; items: IconText[] }>(
   'pages.about.principles',
   locale
 )!;
+
 const stack = tData<{ badge: string; title: string; description: string }>('pages.about.stack', locale)!;
 const faq = tData<{ badge: string; heading: string; lead: string; cards: FaqCard[] }>('pages.about.faq', locale)!;
+
 const openSource = tData<{
   badge: string;
   heading: string;
@@ -77,62 +90,43 @@ const openSource = tData<{
   button: string;
   cards: TitleText[];
 }>('pages.about.openSource', locale)!;
-const cta = tData<{ badge: string; heading: string; description: string; button: string }>('pages.about.cta', locale)!;
 ---
 <PageLayout
   title={t('pages.about.meta.title', locale)}
   description={t('pages.about.meta.description', locale)}
   footerBackground="secondary"
 >
-  <Hero layout="centered" size="sm" class="isolate pb-[var(--space-section-md)]" showHeroHalo>
-    <h1 slot="title">
-      <span class="text-foreground [-webkit-text-fill-color:currentColor]">{hero.titleLead}</span><br />
-      <span class="text-brand-500 [-webkit-text-fill-color:var(--color-brand-500)] sm:hidden">
-        <TypingEffect words={hero.typingWordsMobile} />
-      </span>
-      <span class="text-brand-500 [-webkit-text-fill-color:var(--color-brand-500)] hidden sm:inline">
-        <TypingEffect words={hero.typingWords} />
-      </span>
-    </h1>
+  <!-- Hero with background video and centered text -->
+  <section class="relative isolate overflow-hidden min-h-[600px] md:min-h-[900px] flex flex-col items-center justify-center text-center px-6 py-40 border-b border-border">
+    <video
+      autoplay
+      muted
+      loop
+      playsinline
+      class="absolute inset-0 w-full h-full object-cover z-0 pointer-events-none filter contrast(1.1) brightness(1.0)"
+    >
+      <source src="/video-ia.mp4" type="video/mp4" />
+  </video>
 
-    <p slot="description" class="!text-balance">
-      {hero.description}
-    </p>
+    <!-- Centered Content -->
+    <div class="relative z-20 bg-black/60 flex flex-col items-center justify-center text-center max-w-6xl mx-auto space-y-6 p-10 rounded-2xl" data-reveal data-reveal-eager>
+      <h1 class="font-display text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-balance leading-[1.1]">
+        <span class="text-slate-100 [-webkit-text-fill-color:currentColor]">{hero.titleLead}</span><br />
+        <span class="text-brand-500 [-webkit-text-fill-color:var(--color-brand-500)] sm:hidden">
+          <TypingEffect words={hero.typingWordsMobile} />
+        </span>
+        <span class="text-brand-500 [-webkit-text-fill-color:var(--color-brand-500)] hidden sm:inline">
+          <TypingEffect words={hero.typingWords} />
+        </span>
+      </h1>
 
-    <!-- Hero's default slot renders directly under the actions, inside the
-         content column, which is `items-center text-center` on a centred
-         layout — so this needs no centring of its own.
-
-         Spacing is the same two-value scale the hero already runs on:
-         --space-section-md at the section edge, carried by the pb override
-         above, and --space-section-gap between the copy and the image.
-         --space-stack-lg is the block value and leaves an image this size
-         crowding the copy; a section-edge value above it would put a
-         boundary-scale gap inside a section.
-
-         The subtraction is why this is a calc rather than the token on its
-         own. Hero gives the description slot mb-[var(--space-stack-lg)],
-         because a row of buttons normally follows it. Nothing does here, so
-         that 32px stacks under the paragraph before this margin even starts,
-         and the token alone renders 80px at desktop and 64px on a phone
-         against the 48 and 32 it is meant to be. Taking --space-stack-lg back
-         off lands the total on the token at every width: 16 + 32 = 48 at
-         desktop, 0 + 32 = 32 on a phone. Delete the subtraction if the
-         paragraph ever gains buttons after it.
-
-         max-w-4xl also decides which of the two canvases renders, because
-         ProjectImageSVG switches on the image's own width rather than the
-         viewport's: 896px keeps the wide one, a phone's ~382px column takes
-         the tall one. -->
-    <div class="mt-[calc(var(--space-section-gap)_-_var(--space-stack-lg))] w-full max-w-4xl mx-auto">
-      <ProjectImageSVG
-        slug="astro-rocket"
-        title="Launch your next site with Astro Rocket — the rocket mark over a lit planet's edge, against a starfield."
-      />
+      <p class="text-lg md:text-xl leading-relaxed text-slate-100 max-w-4xl mx-auto !text-balance">
+        {hero.description}
+      </p>
     </div>
-  </Hero>
+  </section>
 
-  <!-- What you get -->
+  <!-- How it works / Business Model -->
   <section class="py-[var(--space-section-md)] bg-background-secondary border-t border-border">
     <div class="mx-auto max-w-7xl px-6 flex flex-col gap-8">
       <div class="flex flex-col items-center gap-4 text-center" data-reveal data-reveal-eager data-reveal-ease="smooth">
@@ -156,8 +150,71 @@ const cta = tData<{ badge: string; heading: string; description: string; button:
     </div>
   </section>
 
+  <!-- Team Section -->
+  {team && (
+    <section id="team" class="py-[var(--space-section-md)] bg-background border-t border-border">
+      <div class="mx-auto max-w-7xl px-6 flex flex-col gap-8">
+        <div class="flex flex-col items-center gap-4 text-center" data-reveal>
+          <div class="flex flex-col items-center gap-6">
+            <h2 class="font-display text-3xl md:text-4xl font-bold text-foreground">
+              {team.heading}
+            </h2>
+          </div>
+          <p class="text-lg text-foreground-muted max-w-2xl mx-auto text-balance">
+            {team.lead}
+          </p>
+        </div>
+
+        <div class="grid gap-8 md:grid-cols-2">
+          <div class="w-full">
+            <Image 
+              src="/about-us.jpg" 
+              alt="Team photo" 
+              class="w-full h-full object-cover rounded-2xl" 
+              width={800}
+              height={400}
+            />
+          </div>
+          <div class="flex flex-col gap-6">
+            {team.members.map((member, index) => (
+              <Card variant="elevated" padding="lg" class="flex flex-col justify-between h-full" data-reveal data-reveal-delay={index + 1}>
+                <div class="flex flex-col gap-5">
+                  <div class="flex items-start gap-4">
+                    <Avatar
+                      src={member.image}
+                      fallback={member.initials}
+                      size="xl"
+                      class="bg-brand-500/15 text-brand-500 font-bold text-lg border border-brand-500/30 shrink-0"
+                    />
+                    <div class="flex flex-col gap-1">
+                      <div class="flex items-center gap-2 flex-wrap">
+                        <h3 class="font-display text-xl font-bold text-foreground">{member.name}</h3>
+                        <Badge variant="brand" size="sm">{member.role}</Badge>
+                      </div>
+                      <span class="text-xs font-semibold text-brand-500 uppercase tracking-wider">{member.experience}</span>
+                    </div>
+                  </div>
+                  <p class="text-sm text-foreground-muted leading-relaxed">
+                    {member.bio}
+                  </p>
+                </div>
+                <div class="flex flex-wrap gap-2 mt-6 pt-4 border-t border-border">
+                  {member.skills.map((skill) => (
+                    <Badge variant="default" size="sm" class="text-xs">
+                      {skill}
+                    </Badge>
+                  ))}
+                </div>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  )}
+
   <!-- Principles -->
-  <section class="py-[var(--space-section-md)] bg-background border-t border-border">
+  <section class="py-[var(--space-section-md)] bg-background-secondary border-t border-border">
     <div class="mx-auto max-w-7xl px-6">
       <div class="mb-8 text-center flex flex-col items-center gap-4" data-reveal>
         <div class="flex flex-col items-center gap-6">
@@ -184,12 +241,11 @@ const cta = tData<{ badge: string; heading: string; description: string; button:
     badgeIcon="wrench"
     title={stack.title}
     description={stack.description}
-    background="secondary"
+    background="primary"
   />
 
-  <!-- FAQ. The id is what the footer's "Got questions?" column links to;
-       without it there was no way to point at this section. -->
-  <section id="faq" class="scroll-mt-24 py-[var(--space-section-md)] bg-background border-t border-border">
+  <!-- FAQ -->
+  <section id="faq" class="scroll-mt-24 py-[var(--space-section-md)] bg-background-secondary border-t border-border">
     <div class="mx-auto max-w-7xl px-6 flex flex-col gap-8">
       <div class="flex flex-col items-center gap-4 text-center" data-reveal>
         <div class="flex flex-col items-center gap-6">
@@ -228,16 +284,12 @@ const cta = tData<{ badge: string; heading: string; description: string; button:
     </div>
   </section>
 
-  <!-- Open Source -->
-  <section class="py-[var(--space-section-md)] bg-background-secondary border-t border-border">
+  <!-- Collaborative Model -->
+  <section class="py-[var(--space-section-md)] bg-background border-t border-border">
     <div class="mx-auto max-w-7xl px-6">
       <div class="grid gap-8 sm:gap-10 glitch:grid-cols-2 glitch:items-center">
         <!-- Text -->
         <div class="flex flex-col gap-4 sm:items-center sm:text-center glitch:items-start glitch:justify-center glitch:text-left" data-reveal data-reveal-ease="smooth">
-          <!-- <Badge variant="brand" pill class="self-start sm:self-center glitch:self-start">
-            <Icon name="github" size="sm" />
-            {openSource.badge}
-          </Badge> -->
           <h2 class="font-display text-3xl md:text-4xl font-bold text-foreground">
             {openSource.heading}
           </h2>
@@ -245,7 +297,7 @@ const cta = tData<{ badge: string; heading: string; description: string; button:
             {openSource.description}
           </p>
           <div class="flex flex-wrap gap-4 self-start sm:self-center sm:justify-center glitch:self-start mt-2">
-            <Button variant="brand-outline" size="lg" href={GITHUB_URL} target="_blank" rel="noopener noreferrer">
+            <Button variant="brand-outline" size="lg" href="/contact">
               {openSource.button}
               <Icon name="arrow-right" size="sm" />
             </Button>
@@ -267,40 +319,6 @@ const cta = tData<{ badge: string; heading: string; description: string; button:
     </div>
   </section>
 
-  <!-- CTA -->
-  <section class="relative z-10 py-[var(--space-section-md)] bg-background border-t border-border">
-    <!-- Mobile: flat section, no card -->
-    <div class="glitch:hidden mx-auto max-w-2xl px-6 text-center" data-reveal>
-      <!-- <Badge variant="brand" pill class="mb-6">
-        <Icon name="rocket" size="sm" />
-        {cta.badge}
-      </Badge> -->
-      <h2 class="font-display text-4xl font-bold text-foreground mb-4 text-balance">
-        {cta.heading}
-      </h2>
-      <p class="text-lg text-foreground-muted mb-8 text-balance">
-        {cta.description}
-      </p>
-      <Button size="lg" href={GITHUB_URL} target="_blank" rel="noopener noreferrer" class="cta-btn-brand">
-        {cta.button}
-        <Icon name="arrow-right" size="sm" />
-      </Button>
-    </div>
-
-    <!-- Desktop: contained LetterGlitch band with glass card -->
-    <LetterGlitchBand>
-      <h2 class="font-display text-4xl font-bold text-foreground mb-4 text-balance">
-        {cta.heading}
-      </h2>
-      <p class="text-lg text-foreground-muted mb-8 text-balance">
-        {cta.description}
-      </p>
-      <Button size="lg" href={GITHUB_URL} target="_blank" rel="noopener noreferrer" class="hero-btn-brand">
-        {cta.button}
-        <Icon name="arrow-right" size="sm" />
-      </Button>
-    </LetterGlitchBand>
-  </section>
 </PageLayout>
 
 <style>

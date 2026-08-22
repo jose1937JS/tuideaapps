@@ -18,7 +18,7 @@ import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 
 import en from '../i18n/en.json';
-import nl from '../i18n/nl.json';
+import es from '../i18n/es.json';
 
 const ROOT = process.cwd();
 const SCANNED = ['src/components', 'src/layouts'];
@@ -103,7 +103,7 @@ describe('interface text lives in the locale files', () => {
 });
 
 describe('every locale carries every key', () => {
-  const locales = { nl };
+  const locales = { es };
 
   for (const [name, dictionary] of Object.entries(locales)) {
     it(`${name}.json has no key missing against en.json`, () => {

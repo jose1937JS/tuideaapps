@@ -255,128 +255,192 @@
   "pages": {
     "about": {
       "meta": {
-        "title": "About — Free Open-Source Astro 7 Theme",
-        "description": "What Astro Rocket is and how it's built: a free Astro 7 starter theme with 44 designed components, 12 colour themes, i18n, and dark mode."
+        "title": "About tuideaapps — From Idea to App with Passive Profits",
+        "description": "Learn about tuideaapps and ideaapps.com: we transform user-submitted web and mobile app ideas into real products. We generate passive income and share a percentage with idea creators."
       },
       "hero": {
-        "badge": "About",
-        "titleLead": "Astro Rocket —",
-        "typingWords": ["Lightning-fast", "Starter theme", "44 Components", "12 Themes", "Dark Mode", "Built-in i18n"],
-        "typingWordsMobile": ["Lightning-fast", "Starter theme", "12 Themes", "Dark Mode", "Built-in i18n"],
-        "description": "A free, open-source Astro 7 starter\u00a0theme to build anything on."
+        "badge": "About tuideaapps",
+        "titleLead": "tuideaapps —",
+        "typingWords": [
+          "From Idea to App",
+          "Passive Profits",
+          "Web & Mobile Apps",
+          "Community Co-Creation",
+          "Shared Revenue"
+        ],
+        "typingWordsMobile": [
+          "From Idea to App",
+          "Passive Profits",
+          "Web & Mobile Apps",
+          "Shared Revenue"
+        ],
+        "description": "We transform the best and most interesting ideas from the community into real projects. We fund, develop, and market every project, sharing a percentage of the generated profits with the idea creator."
       },
       "whatYouGet": {
-        "badge": "What you get",
-        "heading": "Everything a website needs",
-        "lead": "The component library is the heart of the theme. Everything else is already on board.",
+        "badge": "How It Works",
+        "heading": "Your idea, our development, shared profits",
+        "lead": "A transparent and collaborative process to turn your concepts into recurring passive income.",
         "items": [
           {
-            "icon": "component",
-            "title": "44 designed components",
-            "description": "From buttons to hero sections: typed, accessible, consistent, and documented in a live showcase."
+            "icon": "lightbulb",
+            "title": "1. Submit Your Idea",
+            "description": "Anyone can submit a web or mobile application concept or request completely free of charge."
           },
           {
-            "icon": "layout",
-            "title": "Pages to start from",
-            "description": "Home, about, services, contact, blog, projects, and 404, fully designed and responsive, ready to make your own."
-          },
-          {
-            "icon": "palette",
-            "title": "12 colour themes",
-            "description": "Switch the whole site's palette live from the header. Light and dark mode included."
-          },
-          {
-            "icon": "book-open",
-            "title": "Blog with table of contents",
-            "description": "MDX, RSS, tags, comments, related posts, and a scroll-spy table of contents. Write and publish."
-          },
-          {
-            "icon": "image",
-            "title": "Projects with galleries",
-            "description": "A portfolio section with image galleries, video slides, tags, and its own table of contents."
-          },
-          {
-            "icon": "globe",
-            "title": "Full i18n, opt-in",
-            "description": "Blog, projects, navigation, forms, and 404: all localized per locale. Off by default, at zero cost when unused."
-          },
-          {
-            "icon": "search",
-            "title": "Site search",
-            "description": "Fast static search (Pagefind) with a ⌘K modal: zero JavaScript until it's opened."
+            "icon": "code-2",
+            "title": "2. Engineering & Design",
+            "description": "José López leads the technical build using modern tech stacks (React Native, Astro, Node.js) ensuring fast and scalable apps."
           },
           {
             "icon": "trending-up",
-            "title": "SEO toolkit",
-            "description": "Metadata, sitemaps, structured data, and OG images, correct out of the box."
+            "title": "3. Marketing & Digital Ads",
+            "description": "Carlos Mogollón designs and executes social media advertising strategies (Meta Ads, TikTok Ads) to position and sell the app."
           },
           {
-            "icon": "server",
-            "title": "Forms & deploy",
-            "description": "Spam-protected contact and newsletter forms, and one-switch deploys to Vercel, Netlify, or Cloudflare."
+            "icon": "zap",
+            "title": "4. Market Launch",
+            "description": "We deploy the application to app stores and the web with optimized monetization models (subscriptions, ads, purchases)."
+          },
+          {
+            "icon": "shield-check",
+            "title": "5. Shared Passive Income",
+            "description": "We share a direct percentage of net revenues generated with the original idea creator in a transparent manner."
+          },
+          {
+            "icon": "users",
+            "title": "6. Community Innovation",
+            "description": "We empower the digital ecosystem by enabling creative minds to monetize their vision without needing programming skills."
+          }
+        ]
+      },
+      "team": {
+        "badge": "The Team",
+        "heading": "The Minds Behind tuideaapps",
+        "lead": "The perfect synergy between high-quality software engineering and digital sales and advertising strategies.",
+        "members": [
+          {
+            "name": "José López",
+            "role": "Lead Developer & Founder",
+            "experience": "Professional Experience since 2020",
+            "bio": "Software developer focused on web and mobile app creation. Active professionally since 2020, specializing in clean architecture, cross-platform mobile apps (React Native, iOS, Android), and ultra-fast web apps with Astro and Node.js. At tuideaapps, José leads technical engineering, turning community requests into robust, secure, and scalable products.",
+            "skills": ["Web & Mobile Development", "React Native & Astro", "Software Architecture", "Fullstack Node.js"],
+            "icon": "code-2",
+            "initials": "JL"
+          },
+          {
+            "name": "Carlos Mogollón",
+            "role": "Social Media Advertising & Sales Expert",
+            "experience": "Digital Growth & Ads Specialist",
+            "bio": "Digital marketing expert, sales funnel strategist, and social media advertising specialist. Arrived from Colombia to start a new professional chapter in Venezuela. Carlos brings vast experience building high-ROI conversion funnels and ad campaigns on Meta Ads, TikTok, and Google Ads, connecting tuideaapps projects with thousands of users to maximize passive profits.",
+            "skills": ["Social Media Advertising", "Sales Strategy", "Meta & TikTok Ads", "User Acquisition"],
+            "icon": "trending-up",
+            "initials": "CM"
           }
         ]
       },
       "principles": {
-        "badge": "Design Principles",
-        "heading": "Built with intention",
-        "lead": "Every decision in Astro Rocket, from component structure to default config, is driven by the same three principles.",
+        "badge": "Values",
+        "heading": "Our Principles",
+        "lead": "The core philosophy guiding every project at tuideaapps and ideaapps.com.",
         "items": [
-          { "icon": "zap", "title": "Performance First", "description": "Zero JavaScript by default. Every component is optimised for speed, Core Web Vitals, and lean output." },
-          { "icon": "award", "title": "Developer Experience", "description": "TypeScript throughout, sensible defaults, and a component library you can drop straight into any page." },
-          { "icon": "rocket", "title": "Modern from the Ground Up", "description": "Astro 7, Tailwind CSS 4, and a clean architecture that's easy to extend and maintain." }
+          {
+            "icon": "zap",
+            "title": "Execution Speed",
+            "description": "We move from ideas to functional prototypes and live market releases in record time."
+          },
+          {
+            "icon": "award",
+            "title": "Technical Excellence",
+            "description": "Clean code, optimized performance, and engaging UI/UX across every device."
+          },
+          {
+            "icon": "rocket",
+            "title": "Win-Win Profit Sharing",
+            "description": "We believe in fair passive revenue sharing to reward community creativity."
+          }
         ]
       },
       "stack": {
-        "badge": "Tools & Tech",
-        "title": "The Stack",
-        "description": "The technologies powering Astro Rocket, chosen for performance, great developer experience, and long-term reliability."
+        "badge": "Technology",
+        "title": "Our Tech Stack",
+        "description": "We build with top-tier tools: Astro, React Native, Tailwind CSS, TypeScript, and modern Cloud infrastructure."
       },
       "faq": {
-        "badge": "Good to know",
-        "heading": "Frequently asked questions",
-        "lead": "Everything you need to know before getting started.",
+        "badge": "Key Answers",
+        "heading": "Frequently Asked Questions",
+        "lead": "Everything you need to know about submitting ideas, development, and passive profit sharing at tuideaapps.",
         "cards": [
           {
-            "icon": "rocket",
-            "title": "About Astro",
+            "icon": "lightbulb",
+            "title": "About Ideas and Monetization",
             "items": [
-              { "question": "What is Astro?", "answer": "Astro is a modern web framework built for content-driven sites. It ships zero JavaScript by default — only sending what the page actually needs. The result is fast load times, excellent Core Web Vitals scores, and lean, maintainable code." },
-              { "question": "Why build with Astro?", "answer": "Astro is the right tool for content-heavy sites: minimal JavaScript, clean HTML, great SEO out of the box, and a developer experience that stays out of your way. It's lean, purposeful, and built to last." },
-              { "question": "What can I build with Astro Rocket?", "answer": "Portfolios, business sites, marketing pages, blogs, documentation sites — any content-driven project. Astro Rocket gives you the structure, components, and defaults to hit the ground running." },
-              { "question": "Is Astro Rocket listed on the official Astro themes directory?", "answer": "Yes. <a href=\"https://astro.build/themes/details/astro-rocket/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"underline underline-offset-2 decoration-brand-500 hover:text-brand-400 transition-colors\">Astro Rocket</a> is listed on the official Astro themes directory as a free, production-ready theme." },
-              { "question": "Will Astro Rocket keep up with new Astro releases?", "answer": "Yes. Astro Rocket is actively maintained and updated to track new Astro releases. Follow along on the blog or watch the GitHub repository for updates." }
+              {
+                "question": "What is tuideaapps / ideaapps.com?",
+                "answer": "It is an innovative platform where people submit web or mobile app ideas. Our team handles all engineering, design, and advertising, launching the product to market and sharing a percentage of passive profits with the idea creator."
+              },
+              {
+                "question": "Is there any cost to submit my application idea?",
+                "answer": "No. Submitting your idea is 100% free. We cover all technical development, hosting, server infrastructure, and digital marketing expenses."
+              },
+              {
+                "question": "How are passive profits calculated and distributed?",
+                "answer": "When an app generates revenue (via subscriptions, in-app purchases, or ads), we deduct direct server and hosting costs. We then share an agreed-upon percentage of net profits with the creator periodically."
+              },
+              {
+                "question": "What kind of app ideas can I submit?",
+                "answer": "We accept requests for mobile apps (iOS/Android) or useful web tools: everyday solutions, small business automations, productivity tools, lifestyle apps, and specialized platforms."
+              }
             ]
           },
           {
-            "icon": "code-2",
-            "title": "Using the theme",
+            "icon": "users",
+            "title": "About Team & Execution",
             "items": [
-              { "question": "Is it free to use?", "answer": "Yes, completely free. Astro Rocket is MIT licensed — use it for personal and commercial projects, no attribution required." },
-              { "question": "How do I switch themes?", "answer": "Change a single line in your config. Astro Rocket ships with 12 hand-crafted colour themes — swap between them instantly without touching a line of CSS." },
-              { "question": "Does it support TypeScript?", "answer": "Yes, TypeScript is used throughout. All components, configs, and utilities are fully typed." },
-              { "question": "How do I add my own language for i18n?", "answer": "Astro Rocket's i18n is config-driven. Add your locale to the i18n config file, create a matching translation file, and the routing and UI adapt automatically." },
-              { "question": "Where do I report bugs or suggest features?", "answer": "Open an issue or start a discussion on the <a href=\"https://github.com/hansmartensdev/astro-rocket\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"underline underline-offset-2 decoration-brand-500 hover:text-brand-400 transition-colors\">GitHub repository</a>. Contributions and feedback are always welcome." }
+              {
+                "question": "Who handles the software development?",
+                "answer": "All web and mobile engineering is led by <strong>José López</strong>, a professional developer active since 2020 with deep experience in software architecture and modern stacks."
+              },
+              {
+                "question": "Who handles marketing and sales?",
+                "answer": "Digital marketing, sales strategy, and social media advertising are managed by <strong>Carlos Mogollón</strong>, a sales and advertising expert from Colombia driving new tech ventures in Venezuela."
+              },
+              {
+                "question": "How do I know if my idea was selected for development?",
+                "answer": "We review every submission for technical and commercial viability. If your proposal is selected, we reach out directly to formalize the passive profit sharing agreement."
+              },
+              {
+                "question": "Do I need coding skills or technical experience?",
+                "answer": "Not at all. You bring the idea and concept; we handle all coding, marketing, operations, and business execution."
+              }
             ]
           }
         ]
       },
       "openSource": {
-        "badge": "Open Source",
-        "heading": "Built in the open",
-        "description": "Astro Rocket is free, open source, and MIT licensed. Browse the source, open issues, submit PRs, or just clone it and build something great.",
-        "button": "View on GitHub",
+        "badge": "Collaborative Model",
+        "heading": "Building Projects Together",
+        "description": "At tuideaapps we join forces: great community ideas combined with our software engineering and social media advertising expertise.",
+        "button": "Submit an Idea",
         "cards": [
-          { "title": "Made by Hans Martens Dev", "text": "Astro Rocket was designed and built by <a href=\"https://hansmartens.dev\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"underline underline-offset-2 decoration-brand-500 hover:text-brand-400 transition-colors\">Hans Martens Dev</a> — an Astro theme developer in Veghel, the Netherlands." },
-          { "title": "MIT License", "text": "Free to use in personal and commercial projects. No attribution required, though a star on GitHub is always appreciated." },
-          { "title": "Actively maintained", "text": "The theme is kept up to date with new Astro releases and regularly improved based on community feedback." }
+          {
+            "title": "Development by José López",
+            "text": "Robust, secure, high-performance software built with professional experience accumulated since 2020."
+          },
+          {
+            "title": "Marketing by Carlos Mogollón",
+            "text": "Effective sales and ad strategies brought from Colombian market experience to Venezuela and beyond."
+          },
+          {
+            "title": "Recurrent Passive Profits",
+            "text": "Turn your creativity into an asset that generates revenue without initial capital investment."
+          }
         ]
       },
       "cta": {
-        "badge": "Get started",
-        "heading": "Ready to build?",
-        "description": "Clone Astro Rocket, pick a theme, and launch your next project in minutes.",
-        "button": "Get Started"
+        "badge": "Launch Your Idea",
+        "heading": "Have an App or Web Idea?",
+        "description": "Send us your proposal today. If selected, we build it, market it, and share passive profits with you.",
+        "button": "Submit My Idea Now"
       }
     },
     "services": {
