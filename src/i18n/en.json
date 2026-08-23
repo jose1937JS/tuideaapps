@@ -272,14 +272,14 @@
         ]
       },
       "team": {
+        "photoCaption": "Temporary reference photo, 98% real AI-generated image.",
         "badge": "The Team",
         "heading": "The Minds Behind tuideaapps",
         "lead": "The perfect synergy between high-quality software engineering and digital sales and advertising strategies.",
         "members": [
           {
             "name": "José López",
-            "role": "Lead Developer & Founder",
-            "experience": "Professional Experience since 2020",
+            "role": "Mobile & Full Stack Developer",
             "bio": "Software developer focused on web and mobile app creation. Active professionally since 2020, specializing in clean architecture, cross-platform mobile apps (React Native, iOS, Android), and ultra-fast web apps with Astro and Node.js. At tuideaapps, José leads technical engineering, turning community requests into robust, secure, and scalable products.",
             "skills": ["Web & Mobile Development", "React Native & Astro", "Software Architecture", "Fullstack Node.js"],
             "icon": "code-2",
@@ -288,7 +288,6 @@
           {
             "name": "Carlos Mogollón",
             "role": "Social Media Advertising & Sales Expert",
-            "experience": "Digital Growth & Ads Specialist",
             "bio": "Digital marketing expert, sales funnel strategist, and social media advertising specialist. Arrived from Colombia to start a new professional chapter in Venezuela. Carlos brings vast experience building high-ROI conversion funnels and ad campaigns on Meta Ads, TikTok, and Google Ads, connecting tuideaapps projects with thousands of users to maximize passive profits.",
             "skills": ["Social Media Advertising", "Sales Strategy", "Meta & TikTok Ads", "User Acquisition"],
             "icon": "trending-up",
@@ -299,7 +298,7 @@
       "principles": {
         "badge": "Values",
         "heading": "Our Principles",
-        "lead": "The core philosophy guiding every project at tuideaapps and ideaapps.com.",
+        "lead": "The core philosophy guiding every project at tuideaapps.",
         "items": [
           {
             "icon": "zap",
@@ -333,7 +332,7 @@
             "title": "About Ideas and Monetization",
             "items": [
               {
-                "question": "What is tuideaapps / ideaapps.com?",
+                "question": "What is tuideaapps?",
                 "answer": "It is an innovative platform where people submit web or mobile app ideas. Our team handles all engineering, design, and advertising, launching the product to market and sharing a percentage of passive profits with the idea creator."
               },
               {

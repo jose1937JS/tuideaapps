@@ -271,14 +271,14 @@
         ]
       },
       "team": {
+        "photoCaption": "Foto de referencia temporal, 98% real generada con Inteligencia Artificial.",
         "badge": "El Equipo",
         "heading": "Las Mentes Detrás de",
         "lead": "La combinación perfecta entre desarrollo de software de alta calidad y estrategias de publicidad y ventas digitales.",
         "members": [
           {
             "name": "José López",
-            "role": "Desarrollador Lead & Fundador",
-            "experience": "Experiencia Profesional desde 2020",
+            "role": "Desarrollador Móvil & Full Stack",
             "bio": "Desarrollador enfocado en creación de sitios web y aplicaciones móviles. Con experiencia profesional activa desde 2020, se especializa en arquitecturas limpias, desarrollo multiplataforma (React Native, iOS, Android) y aplicaciones web ultrarrápidas con Astro y Node.js. En tuideaapps es el encargado de transformar cualquier solicitud de la comunidad en un producto de software robusto, seguro y escalable.",
             "skills": ["Desarrollo Web & Apps Móviles", "React Native & Astro", "Arquitectura de Software", "Fullstack Node.js"],
             "icon": "code-2",
@@ -288,7 +288,6 @@
           {
             "name": "Carlos Mogollón",
             "role": "Experto en Social Media Advertising & Ventas",
-            "experience": "Especialista en Growth & Ads",
             "bio": "Experto en marketing digital, publicidad en redes sociales y estrategias de ventas comerciales. Recién llegado de Colombia para iniciar una nueva vida e impulsar grandes metas profesionales en Venezuela. Carlos cuenta con amplia experiencia creando embudos de conversión y campañas publicitarias de alto ROI en Meta Ads, TikTok y Google Ads, encargándose de conectar cada app de tuideaapps con miles de usuarios para generar máximas ganancias pasivas.",
             "skills": ["Social Media Advertising", "Estrategia de Ventas", "Meta & TikTok Ads", "Adquisición de Usuarios"],
             "icon": "trending-up",
@@ -300,7 +299,7 @@
       "principles": {
         "badge": "Valores",
         "heading": "Nuestros Principios",
-        "lead": "La filosofía de trabajo que guía cada proyecto en tuideaapps e ideaapps.com.",
+        "lead": "La filosofía de trabajo que guía cada proyecto en tuideaapps.",
         "items": [
           {
             "icon": "zap",
@@ -334,7 +333,7 @@
             "title": "Sobre las Ideas y Monetización",
             "items": [
               {
-                "question": "¿Qué es tuideaapps / ideaapps.com?",
+                "question": "¿Qué es tuideaapps?",
                 "answer": "Es un modelo innovador donde la comunidad propone ideas o solicitudes de aplicaciones web y móviles. Nuestro equipo asume todo el desarrollo, diseño y publicidad, lanzando el producto al mercado y compartiendo un porcentaje de las ganancias pasivas con el creador de la idea."
               },
               {
