@@ -79,10 +79,10 @@
     "heroBadge": "Trabajo seleccionado",
     "heroDescription": "Algunos de los proyectos en los que he trabajado en empresas.",
     "allProjects": "Todos los proyectos",
-    "pageMetaTitle": "Proyectos — Página {page}",
-    "pageMetaDescription": "Página {page} de {total} — trabajo seleccionado, herramientas y proyectos de código abierto de Astro Rocket.",
+    "pageMetaTitle": "Proyectos - Página {page}",
+    "pageMetaDescription": "Página {page} de {total}: trabajo seleccionado, herramientas y proyectos de código abierto de Astro Rocket.",
     "pageBadge": "Página {page} de {total}",
-    "tagMetaTitle": "#{tag} — Proyectos",
+    "tagMetaTitle": "#{tag} - Proyectos",
     "tagMetaDescription": "Proyectos con la etiqueta \"{tag}\".",
     "tagBadge": "Etiqueta",
     "tagCountOne": "{count} proyecto con la etiqueta \"{tag}\".",
@@ -201,7 +201,7 @@
     "watchOn": "Ver en YouTube"
   },
   "footer": {
-    "copyright": "© {year} {siteName}",
+    "copyright": "© {year} · {siteName}",
     "credit": "Tema de <a href=\"https://hansmartens.dev\" class=\"transition-colors hover:text-foreground\" target=\"_blank\" rel=\"noopener noreferrer\">Hans Martens Dev</a>",
     "builtWith": "Construido con Astro Rocket",
     "groups": {
@@ -279,8 +279,8 @@
           {
             "name": "José López",
             "role": "Desarrollador Móvil & Full Stack",
-            "bio": "Desarrollador enfocado en creación de sitios web y aplicaciones móviles. Con experiencia profesional activa desde 2020, se especializa en arquitecturas limpias, desarrollo multiplataforma (React Native, iOS, Android) y aplicaciones web ultrarrápidas con Astro y Node.js. En tuideaapps es el encargado de transformar cualquier solicitud de la comunidad en un producto de software robusto, seguro y escalable.",
-            "skills": ["Desarrollo Web & Apps Móviles", "React Native & Astro", "Arquitectura de Software", "Fullstack Node.js"],
+            "bio": "Desarrollador enfocado en creación de sitios web y aplicaciones móviles. Con experiencia profesional activa desde 2020, se especializa en arquitecturas limpias, desarrollo de apps moviles multiplataforma con React Native y sistemas web ultrarrápidas con Astro, React y Node.js. En tuideaapps es el encargado de transformar cualquier solicitud de la comunidad en un producto de software robusto, seguro y escalable.",
+            "skills": ["Desarrollo Web Full Stack", "Apps Móviles", "Arquitectura de Software", "Bases de Datos", "Servidores", "Inteligencia Artificial"],
             "icon": "code-2",
             "initials": "JL",
             "image": "/jose.jpeg"
@@ -321,7 +321,7 @@
       "stack": {
         "badge": "Tecnología",
         "title": "Nuestra Pila Tecnológica",
-        "description": "Utilizamos las herramientas más potentes del desarrollo web y móvil: Astro, React Native, Tailwind CSS, TypeScript y servicios Cloud de última generación."
+        "description": "Utilizamos las herramientas más populares y eficientes del desarrollo web y móvil: Astro, React, React Native, Tailwind CSS, TypeScript, Node.js, etc y servicios Cloud de última generación."
       },
       "faq": {
         "badge": "Respuestas Clave",
@@ -334,7 +334,7 @@
             "items": [
               {
                 "question": "¿Qué es tuideaapps?",
-                "answer": "Es un modelo innovador donde la comunidad propone ideas o solicitudes de aplicaciones web y móviles. Nuestro equipo asume todo el desarrollo, diseño y publicidad, lanzando el producto al mercado y compartiendo un porcentaje de las ganancias pasivas con el creador de la idea."
+                "answer": "Es un modelo innovador donde la comunidad propone ideas o solicitudes de aplicaciones web y/o móviles. Nuestro equipo asume todo el desarrollo, diseño y publicidad, lanzando el producto al mercado y compartiendo un porcentaje de las ganancias pasivas con el creador de la idea."
               },
               {
                 "question": "¿Tiene algún costo enviar mi idea de aplicación?",
@@ -342,11 +342,11 @@
               },
               {
                 "question": "¿Cómo se calculan y reparten las ganancias pasivas?",
-                "answer": "Cuando la aplicación genera ingresos (vías suscripciones, compras in-app, licencias o publicidad), descontamos únicamente los costos directos de servidor e infraestructura. De las ganancias netas resultantes, compartimos un porcentaje acordado de forma periódica con la persona creadora de la idea."
+                "answer": "Cuando la aplicación genera ingresos después de un tiempo (con suscripciones, compras in-app, licencias o publicidad), descontamos únicamente los costos directos de servidor e infraestructura. De las ganancias netas resultantes, compartimos un porcentaje acordado de forma periódica con la persona creadora de la idea."
               },
               {
                 "question": "¿Qué tipo de ideas puedo enviar a la plataforma?",
-                "answer": "Aceptamos cualquier solicitud de apps móviles (iOS/Android) o herramientas web útiles: soluciones a problemas cotidianos, automatizaciones para pequeños negocios, herramientas de productividad, apps de estilo de vida, plataformas especializadas y más."
+                "answer": "Aceptamos cualquier solicitud de apps móviles (iOS/Android) o herramientas web útiles: soluciones a problemas cotidianos, automatizaciones para pequeños negocios, herramientas de productividad, SaaS, plataformas especializadas y más. A excepción de juegos que requieran de renderizados complejos."
               }
             ]
           },
@@ -356,15 +356,15 @@
             "items": [
               {
                 "question": "¿Quiénes se encargan del desarrollo y diseño?",
-                "answer": "Toda la ingeniería web y de aplicaciones móviles es liderada por <strong>José López</strong>, desarrollador profesional activo desde el año 2020 con amplia experiencia en arquitecturas limpias y tecnologías modernas."
+                "answer": "Toda la ingeniería web y de aplicaciones móviles es liderada por <strong>José López</strong>, desarrollador profesional con amplia experiencia en arquitecturas limpias y tecnologías modernas."
               },
               {
                 "question": "¿Quién se encarga de la publicidad y las ventas?",
-                "answer": "La estrategia comercial, ventas y publicidad en redes sociales es gestionada por <strong>Carlos Mogollón</strong>, un experto publicista y vendedor recién llegado de Colombia para iniciar su nueva etapa en Venezuela impulsando proyectos de alto impacto."
+                "answer": "La estrategia comercial, ventas y publicidad en redes sociales es gestionada por <strong>Carlos Mogollón</strong>, un experto publicista y vendedor con amplia experiencia en el mercado."
               },
               {
                 "question": "¿Cómo sé si mi idea fue elegida para desarrollo?",
-                "answer": "Evaluamos cada solicitud según su viabilidad técnica y comercial. Si tu propuesta es seleccionada, te contactamos directamente para afinar los detalles y formalizar el acuerdo de participación en ganancias pasivas."
+                "answer": "Evaluamos cada solicitud según su viabilidad técnica y comercial. Si tu propuesta es seleccionada, te contactamos directamente para afinar los detalles y formalizar el acuerdo de participación."
               },
               {
                 "question": "¿Necesito saber programar o tener experiencia previa?",
@@ -377,12 +377,12 @@
       "openSource": {
         "badge": "Modelo Colaborativo",
         "heading": "Construyendo Proyectos Juntos",
-        "description": "En tuideaapps unimos fuerzas: las mejores ideas de la gente con nuestra capacidad de desarrollo y aceleración en redes sociales.",
+        "description": "En tuideaapps unimos fuerzas, las mejores ideas de la gente con nuestra capacidad de desarrollo y aceleración en redes sociales.",
         "button": "Proponer una Idea",
         "cards": [
           {
             "title": "Desarrollo por José López",
-            "text": "Software robusto, seguro y de alto rendimiento construido con experiencia profesional acumulada desde 2020."
+            "text": "Software robusto, seguro y de alto rendimiento construido con experiencia profesional acumulada."
           },
           {
             "title": "Marketing por Carlos Mogollón",
@@ -403,7 +403,7 @@
     },
     "services": {
       "meta": {
-        "title": "Servicios — Diseño web, desarrollo web y optimización web",
+        "title": "Diseño y Desarrollo de Sistemas Web y Aplicaciones Móviles",
         "description": "Diseño web freelance, desarrollo web y optimización web: sitios web personalizados de Astro limpios y ultrarrápidos. Una primera consulta gratuita, una propuesta clara, un precio fijo."
       },
       "includedLabel": "Lo que obtienes",
@@ -422,7 +422,7 @@
         "badge": "Sistemas Web",
         "heading": "Desarrollo de Sistemas",
         "paragraphs": [
-          "Cada sistema web se diseña en torno a tu negocio, tu marca y los clientes a los que quieres llegar — asegurando una fuerte primera impresión y guiando a los visitantes a lo que es más importante. El resultado es un diseño limpio, moderno y adaptable que funciona sin problemas en todos los dispositivos, desde ordenadores de escritorio hasta teléfonos móviles."
+          "Cada sistema web se diseña en torno a tu negocio, tu marca y los clientes a los que quieres llegar, asegurando una fuerte primera impresión y guiando a los visitantes a lo que es más importante. El resultado es un diseño limpio, moderno y adaptable que funciona sin problemas en todos los dispositivos, desde computadoras de escritorio hasta teléfonos móviles."
         ],
         "included": [
           {
@@ -473,7 +473,7 @@
           },
           {
             "lead": "Despliegue en Play Store y App Store",
-            "text": "tu aplicación estará disponible para usuarios de Android e iOS."
+            "text": "tu aplicación estará disponible para usuarios de Android e iOS según sea el caso y los requerimientos."
           }
         ],
         "ctaLabel": "Discute un proyecto de aplicación móvil"
@@ -528,7 +528,7 @@
           },
           {
             "title": "Lanzamiento y soporte",
-            "description": "Tu proyecto se lanza en tu propio dominio y hosting, a tu nombre. Después, sigo estando disponible, y para actualizaciones regulares, existe el plan de mantenimiento mensual."
+            "description": "Tu proyecto se lanza en tu propio dominio y hosting si lo requieres. Después, seguimos estando disponibles para actualizaciones regulares, y existe el plan opcional de mantenimiento mensual."
           }
         ]
       },
@@ -543,14 +543,14 @@
             "items": [
               {
                 "question": "¿Cuánto cuesta un sitio web?",
-                "answer": "Cada proyecto tiene un precio fijo, acordado antes de empezar. Sin facturación por horas, sin sorpresas posteriores. La llamada gratuita — y la revisión gratuita, si ya existe un sitio web — me dice lo que necesita tu proyecto, y recibes el precio en una propuesta clara."
+                "answer": "Cada proyecto tiene un precio fijo, acordado antes de empezar. Sin facturación por horas, sin sorpresas posteriores. La llamada gratuita y la revisión gratuita, si ya existe un sitio web me dice lo que necesita tu proyecto, y recibes el precio en una propuesta clara."
               },
               {
                 "question": "¿Cuánto tiempo dura un proyecto?",
-                "answer": "Depende del tamaño del sitio web. La propuesta indica la planificación junto con el precio, para que conozcas ambos antes de empezar."
+                "answer": "Depende del tamaño del sitio web. La propuesta incluye la planificación junto con el precio, para que conozcas ambos antes de empezar."
               },
               {
-                "question": "¿Qué pasa con mi sitio web actual?",
+                "question": "Si ya tengo un sitio web, ¿qué pasa con él?",
                 "answer": "Permanece en línea hasta que el nuevo esté listo. Tu contenido, tu dirección web y tus posiciones en Google se trasladan. Reviso tu sitio web actual antes de nuestra primera llamada, para que recibas respuestas claras desde el principio."
               },
               {
@@ -568,24 +568,24 @@
             "title": "Colaborar conmigo",
             "items": [
               {
-                "question": "¿Eres una empresa o una agencia?",
-                "answer": "Soy una empresa unipersonal: un autónomo, no una agencia. Trabajas directamente con quien hace el trabajo, desde la primera conversación hasta el sitio web terminado. Sin equipo de ventas, sin gerentes de cuentas, sin traspasos."
+                "question": "¿Somos una empresa o una agencia?",
+                "answer": "Por ahora somos un pequeño equipo. No somos una empresa ni una agencia. Trabajas directamente con quienes hacen el trabajo, desde la primera conversación hasta el sitio web terminado. Sin un equipo de ventas o RRHH, sin gerentes de cuentas, sin traspasos."
               },
               {
                 "question": "¿Puedo modificar el sitio web yo mismo después del lanzamiento?",
-                "answer": "Simplemente puedes enviarme tus cambios, y para eso está el plan de mantenimiento mensual. Si quieres editar el sitio web tú mismo, menciónalo en la primera conversación y configuraré el sitio para ello."
+                "answer": "Simplemente puedes enviarnos tus cambios, y para eso está el plan de mantenimiento mensual. Si quieres editar el sitio web tú mismo, menciónalo en la primera conversación y configuraré el sitio para ello."
               },
               {
                 "question": "¿Construyes también tiendas online?",
-                "answer": "No. Las grandes tiendas online son lo único que no construyo. Construyo todo lo demás que necesita un sitio web personalizado de Astro: cuéntame en la primera conversación lo que tienes en mente y seré honesto sobre si soy el constructor adecuado para ello."
+                "answer": "Si. Podemos construir desde cero una tienda online para ti, o utilizar herramamientas online como Shopify o PrestaShop para ello. Cuéntanos en la primera conversación lo que tienes en mente y te diremos la mejor manera de hacerlo."
               },
               {
                 "question": "¿El sitio web es realmente mío?",
-                "answer": "Completamente. El dominio, el hosting y el código están a tu nombre desde el primer día. Si alguna vez quieres seguir adelante, te llevas todo: no estás atado a nada."
+                "answer": "Completamente. El dominio, el hosting y el código están a tu nombre desde el primer día. Si alguna vez quieres seguir adelante, te llevas todo, no estás atado a nada."
               },
               {
                 "question": "¿Qué pasa si algo se rompe después del lanzamiento?",
-                "answer": "Pocas cosas pueden romperse: el sitio web no tiene plugins ni base de datos que puedan fallar. Y sigo estando disponible después del lanzamiento; para actualizaciones y monitoreo regulares, existe el plan de mantenimiento mensual."
+                "answer": "Nuestro equipo técnico trabaja arduamente para asegurar que tu sitio web funcione correctamente. Sin embargo, si llegase a pasar algo, te lo resolvemos lo más pronto posible. Por otro lado, ofrecemos un plan de mantenimiento mensual para actualizaciones regulares una vez el proyecto esté finalizado."
               }
             ]
           }
@@ -595,8 +595,8 @@
         "badge": "Hablemos",
         "heading": "Hablemos de tus necesidades",
         "description": "La primera conversación es gratuita e informativa, totalmente sin compromiso: por teléfono, video o correo electrónico. Obtendrás respuestas honestas y, después de la conversación, una propuesta clara con un cronograma y un precio fijo.",
-        "primary": "Envía un mensaje",
-        "secondary": "Más sobre mí"
+        "primary": "Envíanos un mensaje",
+        "secondary": "Conoce al equipo"
       }
     },
     "contact": {
@@ -620,19 +620,19 @@
     },
     "home": {
       "meta": {
-        "title": "Desarrollamos tu Idea de App — Envía tu Concepto",
+        "title": "Desarrollamos tu Idea de App. Envía tu Concepto",
         "description": "¿Tienes una idea para una app o sistema web? La desarrollamos profesionalmente, la lanzamos al mercado y compartimos las ganancias contigo. Envía tu idea hoy."
       },
       "hero": {
         "badge": "Buscamos grandes ideas",
         "titleLine1": "¿Tienes una gran idea?",
         "titleLine2": "La desarrollamos juntos.",
-        "description": "Buscamos personas con ideas para apps y sistemas web. Comparte tu concepto: nuestro equipo técnico la desarrollará, diseñará y lanzará al mercado.",
+        "description": "Buscamos personas con ideas para apps y sistemas web. Comparte tu concepto y nuestro equipo técnico la desarrollará y lanzará al mercado y tu podrias beneficiarte economicamente.",
         "descriptionMobile": "Comparte tu idea de app o web: la desarrollamos y lanzamos. Ganancias compartidas contigo.",
         "sendIdea": "Enviar mi idea",
         "getStarted": "Cómo funciona"
       },
-      "services": {
+      "fourSteps": {
         "badge": "Cómo funciona",
         "heading": "Cuatro pasos para lanzar",
         "lead": "De tu idea a un producto en el mercado sin inversión inicial.",
@@ -641,7 +641,7 @@
           { "icon": "lightbulb", "title": "1. Enviar tu idea", "description": "Comparte tu concepto innovador para una app móvil o sistema web. Cuéntanos qué problema resuelve y a quién va dirigido." },
           { "icon": "lightbulb", "title": "2. Revisión y retroalimentación", "description": "Nuestro equipo revisa la idea, evalúa su viabilidad y te brinda retroalimentación constructiva sobre su potencial de mercado." },
           { "icon": "cpu", "title": "3. Desarrollo profesional", "description": "Nuestro equipo técnico diseña, construye y prueba el producto: desde la arquitectura hasta el lanzamiento final." },
-          { "icon": "trending-up", "title": "4. Lanzamiento y ganancias", "description": "Lanzamos el producto al mercado para generar ingresos pasivos. Las ganancias se reparten entre todos los involucrados." }
+          { "icon": "trending-up", "title": "4. Lanzamiento y ganancias", "description": "Lanzamos el producto al mercado y hacemos la mercadotecnia para empezar a obtener posibles ganancias." }
         ]
       },
       "workWithMe": {
@@ -683,9 +683,9 @@
         "badge": "Quiénes somos",
         "headingLine1": "Equipo experto,",
         "headingLine2": "visión compartida.",
-        "para1WithLocation": "Somos un estudio de emprendimiento digital con sede en {location} especializado en convertir ideas en productos exitosos. Tomamos tu concepto, aplicamos nuestra experiencia técnica y lo convertimos en una app o sistema web listo para el mercado.",
-        "para1NoLocation": "Somos un estudio de emprendimiento digital especializado en convertir ideas en productos exitosos. Tomamos tu concepto, aplicamos nuestra experiencia técnica y lo convertimos en una app o sistema web listo para el mercado.",
-        "para2": "En nuestro blog compartimos perspectivas sobre emprendimiento digital, desarrollo de productos y cómo hacer realidad las ideas.",
+        "para1WithLocation": "Somos un estudio de emprendimiento digital con sede en {location} especializados en convertir ideas en proyectos exitosos. Tomamos tu concepto, aplicamos nuestra experiencia técnica y lo convertimos en un proyecto listo para el mercado.",
+        "para1NoLocation": "Somos un estudio de emprendimiento digital especializado en convertir ideas en proyectos exitosos. Tomamos tu concepto, aplicamos nuestra experiencia técnica y lo convertimos en una app o sistema web listo para el mercado.",
+        "para2": "",
         "moreAboutMe": "Conocer más sobre nosotros",
         "statsIntro": "Algunos números.",
         "stat1": "Ideas lanzadas",
@@ -699,6 +699,7 @@
         "lead": "También nos puedes contratar directamente y desarrollamos tu proyecto personalizado.",
         "point1": "Sin pagos de regalías, sin divisiones porcentuales.",
         "point2": "El control del proyecto y los beneficios que puedas sacar serían tuyos.",
+        "point3": "Le damos prioridad a tu proyecto.",
         "cta": "Hablemos"
       },
       "cta": {

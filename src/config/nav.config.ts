@@ -97,7 +97,7 @@ export const footerNavItems: NavItem[] = [
   { label: 'Projects', href: '/projects', order: 2, labelKey: 'nav.items.projects' },
   { label: 'About', href: '/about', order: 4, labelKey: 'nav.items.about' },
   { label: 'Contact', href: '/contact', order: 5, labelKey: 'nav.items.contact' },
-  { label: 'GitHub', href: 'https://github.com/hansmartensdev/Astro-Rocket', order: 6, external: true },
+  // { label: 'GitHub', href: 'https://github.com/hansmartensdev/Astro-Rocket', order: 6, external: true },
 ];
 
 export const legalLinks: LegalLink[] = [];

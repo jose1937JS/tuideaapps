@@ -75,14 +75,14 @@
     "galleryNextImage": "Next image",
     "galleryPreviousImage": "Previous image",
     "metaTitle": "Projects",
-    "metaDescription": "Selected work — websites, tools, and open-source projects built by Astro Rocket.",
+    "metaDescription": "Selected work, websites, tools, and open-source projects built by Astro Rocket.",
     "heroBadge": "Selected work",
     "heroDescription": "Some of the projects I've worked on at different companies.",
     "allProjects": "All projects",
-    "pageMetaTitle": "Projects — Page {page}",
-    "pageMetaDescription": "Page {page} of {total} — selected work, tools, and open-source projects by Astro Rocket.",
+    "pageMetaTitle": "Projects - Page {page}",
+    "pageMetaDescription": "Page {page} of {total}, selected work, tools, and open-source projects by Astro Rocket.",
     "pageBadge": "Page {page} of {total}",
-    "tagMetaTitle": "#{tag} — Projects",
+    "tagMetaTitle": "#{tag} - Projects",
     "tagMetaDescription": "Projects tagged \"{tag}\".",
     "tagBadge": "Tag",
     "tagCountOne": "{count} project tagged \"{tag}\".",
@@ -97,7 +97,7 @@
     "ctaPrimary": "Send a message",
     "ctaSecondary": "More about me",
     "closingHeading": "Have a project in mind?",
-    "closingLead": "Whether it's a new build or something that needs a fresh perspective — I'd love to hear about it."
+    "closingLead": "Whether it's a new build or something that needs a fresh perspective, I'd love to hear about it."
   },
   "pagination": {
     "page": "Page {current} of {total}",
@@ -280,8 +280,8 @@
           {
             "name": "José López",
             "role": "Mobile & Full Stack Developer",
-            "bio": "Software developer focused on web and mobile app creation. Active professionally since 2020, specializing in clean architecture, cross-platform mobile apps (React Native, iOS, Android), and ultra-fast web apps with Astro and Node.js. At tuideaapps, José leads technical engineering, turning community requests into robust, secure, and scalable products.",
-            "skills": ["Web & Mobile Development", "React Native & Astro", "Software Architecture", "Fullstack Node.js"],
+            "bio": "Software developer focused on web and mobile app creation. Active professionally since 2020, specializing in clean architecture, cross-platform mobile apps using React Native and ultra-fast web apps with Astro, React and Node.js. At tuideaapps, José leads technical engineering, turning community requests into robust, secure, and scalable products.",
+            "skills": ["Web Full Stack Development", "Mobile Apps", "Software Architecture", "Databases", "Servers", "Artificial Intelligence"],
             "icon": "code-2",
             "initials": "JL"
           },
@@ -320,7 +320,7 @@
       "stack": {
         "badge": "Technology",
         "title": "Our Tech Stack",
-        "description": "We build with top-tier tools: Astro, React Native, Tailwind CSS, TypeScript, and modern Cloud infrastructure."
+        "description": "We use the most popular and efficient tools in web and mobile development: Astro, React, React Native, Tailwind CSS, TypeScript, Node.js, etc. and modern Cloud infrastructure."
       },
       "faq": {
         "badge": "Key Answers",
@@ -333,7 +333,7 @@
             "items": [
               {
                 "question": "What is tuideaapps?",
-                "answer": "It is an innovative platform where people submit web or mobile app ideas. Our team handles all engineering, design, and advertising, launching the product to market and sharing a percentage of passive profits with the idea creator."
+                "answer": "It is an innovative platform where people submit web and/or mobile app ideas. Our team handles all engineering, design, and advertising, launching the product to market and sharing a percentage of passive profits with the idea creator."
               },
               {
                 "question": "Is there any cost to submit my application idea?",
@@ -341,11 +341,11 @@
               },
               {
                 "question": "How are passive profits calculated and distributed?",
-                "answer": "When an app generates revenue (via subscriptions, in-app purchases, or ads), we deduct direct server and hosting costs. We then share an agreed-upon percentage of net profits with the creator periodically."
+                "answer": "When an app generates revenue after a while (with subscriptions, in-app purchases, or ads), we deduct direct server and hosting costs. We then share an agreed-upon percentage of net profits with the creator periodically."
               },
               {
                 "question": "What kind of app ideas can I submit?",
-                "answer": "We accept requests for mobile apps (iOS/Android) or useful web tools: everyday solutions, small business automations, productivity tools, lifestyle apps, and specialized platforms."
+                "answer": "We accept requests for mobile apps (iOS/Android) or useful web tools: everyday solutions, small business automations, productivity tools, SaaS, specialized platforms and more. Except games that require complex rendering."
               }
             ]
           },
@@ -355,15 +355,15 @@
             "items": [
               {
                 "question": "Who handles the software development?",
-                "answer": "All web and mobile engineering is led by <strong>José López</strong>, a professional developer active since 2020 with deep experience in software architecture and modern stacks."
+                "answer": "All web and mobile engineering is led by <strong>José López</strong>, a professional developer with deep experience in software architecture and modern stacks."
               },
               {
                 "question": "Who handles marketing and sales?",
-                "answer": "Digital marketing, sales strategy, and social media advertising are managed by <strong>Carlos Mogollón</strong>, a sales and advertising expert from Colombia driving new tech ventures in Venezuela."
+                "answer": "Digital marketing, sales strategy, and social media advertising are managed by <strong>Carlos Mogollón</strong>, a sales and advertising expert with extensive market experience."
               },
               {
                 "question": "How do I know if my idea was selected for development?",
-                "answer": "We review every submission for technical and commercial viability. If your proposal is selected, we reach out directly to formalize the passive profit sharing agreement."
+                "answer": "We review every submission for technical and commercial viability. If your proposal is selected, we reach out directly to formalize the profit sharing agreement."
               },
               {
                 "question": "Do I need coding skills or technical experience?",
@@ -376,12 +376,12 @@
       "openSource": {
         "badge": "Collaborative Model",
         "heading": "Building Projects Together",
-        "description": "At tuideaapps we join forces: great community ideas combined with our software engineering and social media advertising expertise.",
+        "description": "At tuideaapps we join forces, great community ideas combined with our software engineering and social media advertising expertise.",
         "button": "Submit an Idea",
         "cards": [
           {
             "title": "Development by José López",
-            "text": "Robust, secure, high-performance software built with professional experience accumulated since 2020."
+            "text": "Robust, secure, high-performance software built with professional experience accumulated."
           },
           {
             "title": "Marketing by Carlos Mogollón",
@@ -402,8 +402,8 @@
     },
     "services": {
       "meta": {
-        "title": "Services — Web Design, Development & Optimisation",
-        "description": "Freelance web design, development, and optimisation: sleek, lightning-fast custom Astro websites. A free first talk, one clear proposal, one fixed price."
+        "title": "Design and web development of mobile apps",
+        "description": "Web and mobile development services, tailored to your needs. Professional, custom, and delivered with transparent communication."
       },
       "includedLabel": "What you get",
       "hero": {
@@ -417,7 +417,7 @@
         "badge": "Web systems",
         "heading": "Development of Web Systems",
         "paragraphs": [
-          "Each web system is designed around your business, your brand, and the customers you want to reach — ensuring a strong first impression and guiding visitors to what matters most. The result is a clean, modern, and responsive design that works seamlessly across all devices, from desktop computers to mobile phones."
+          "Each web system is designed around your business, your brand, and the customers you want to reach, ensuring a strong first impression and guiding visitors to what matters most. The result is a clean, modern, and responsive design that works seamlessly across all devices, from desktop computers to mobile phones."
         ],
         "included": [
           {
@@ -468,7 +468,7 @@
           },
           {
             "lead": "Deployment on Play Store and App Store",
-            "text": "your app will be available to Android and iOS users."
+            "text": "your application will be available to Android and iOS users according to the case and requirements."
           }
         ],
         "ctaLabel": "Discuss a mobile app project"
@@ -512,7 +512,7 @@
           { "title": "First contact", "description": "You send a message through the contact form. I reply within a working day, and we plan a free, informational talk about what you need. No obligations." },
           { "title": "Proposal", "description": "After our talk you get one clear document: what I'll build, when it's ready, and the fixed price. You decide with everything on the table." },
           { "title": "Design & build", "description": "I work in short cycles. You follow the progress on a staging link, and you see your website take shape." },
-          { "title": "Launch & support", "description": "Your website goes live on your own domain and hosting, in your name. Afterwards I stay reachable, and there's a monthly care plan if you want regular updates." }
+          { "title": "Launch & support", "description": "Your website goes live on your own domain and hosting if you want. Afterwards we stay reachable, and there's an optional monthly care plan if you want regular updates." }
         ]
       },
       "faq": {
@@ -524,9 +524,9 @@
             "icon": "tag",
             "title": "Before we start",
             "items": [
-              { "question": "What does a website cost?", "answer": "Every project gets one fixed price, agreed before we start. No hourly billing, no surprises afterwards. The free talk — and the free check, if there's already a website — tells me what your project needs, and you get the price in one clear proposal." },
+              { "question": "What does a website cost?", "answer": "Every project gets one fixed price, agreed before we start. No hourly billing, no surprises afterwards. The free talk and the free check, if there's already a website tells me what your project needs, and you get the price in one clear proposal." },
               { "question": "How long does a project take?", "answer": "That depends on the size of the website. The proposal names the timeline together with the price, so you know both before we start." },
-              { "question": "What happens with my current website?", "answer": "It stays online until the new one is ready. Your content, your web address, and your Google rankings come along. I check your current website before our first talk, so you get clear answers from the start." },
+              { "question": "If I already have a website, what happens with it?", "answer": "It stays online until the new one is ready. Your content, your web address, and your Google rankings come along. I check your current website before our first talk, so you get clear answers from the start." },
               { "question": "Do I need to arrange hosting or a domain?", "answer": "No. I set up the hosting and the domain for you, in your own name. If you already have a domain, we simply keep it." },
               { "question": "Do we need to meet in person?", "answer": "It's not needed. Most projects run entirely by phone, video, and email. I work with clients worldwide, and time zones are rarely a problem." }
             ]
@@ -535,11 +535,11 @@
             "icon": "user",
             "title": "Working with me",
             "items": [
-              { "question": "Are you a company or agency?", "answer": "I'm a one-person business: a freelancer, not an agency. You work directly with the person doing the work, from the first talk to the finished website. No sales team, no account managers, no handoffs." },
-              { "question": "Can I change the website myself after launch?", "answer": "You can simply send me your changes, and the monthly care plan exists exactly for that. If you want to edit the website yourself, say so in the first talk and I set the site up for it." },
-              { "question": "Do you also build webshops?", "answer": "No. Big online shops are the one thing I don't build. Everything else that needs a custom Astro website, I build: tell me in the first talk what you have in mind, and I'll be honest about whether I'm the right builder for it." },
-              { "question": "Is the website really mine?", "answer": "Completely. The domain, the hosting, and the code are in your name from day one. If you ever want to move on, you take everything with you: you're never locked in." },
-              { "question": "What happens if something breaks after launch?", "answer": "Very little can break: the website has no plugins and no database to fail. And I stay reachable after launch; for regular updates and monitoring there is the monthly care plan." }
+              { "question": "Are you a company or agency?", "answer": "We are currently a small team. We are not a company or an agency. You work directly with those who do the work, from the first conversation to the finished website. Without a sales team or HR, without account managers, without handoffs." },
+              { "question": "Can I change the website myself after launch?", "answer": "You can simply send us your changes, and the monthly care plan exists exactly for that. If you want to edit the website yourself, say so in the first talk and we set the site up for it." },
+              { "question": "Do you also build webshops?", "answer": "Sure. We can build an online shop for you from scratch, or use online tools like Shopify or PrestaShop for it. Tell us in the first conversation what you have in mind, and we'll tell you the best way to do it." },
+              { "question": "Is the website really mine?", "answer": "Completely. The domain, the hosting, and the code are in your name from day one. If you ever want to move on, you take everything with you, you're never locked in." },
+              { "question": "What happens if something breaks after launch?", "answer": "Very little can break: the website has no plugins and no database to fail. And we stay reachable after launch; for regular updates and monitoring there is the monthly care plan." }
             ]
           }
         ]
@@ -573,19 +573,19 @@
     },
     "home": {
       "meta": {
-        "title": "We Build Your App Idea — Submit Your Concept",
-        "description": "Do you have an idea for an app or web system? We develop it professionally, launch it to market, and share the revenue with you. Submit your idea today."
+        "title": "We Build Your App Idea. Submit Your Concept",
+        "description": "Do you have an idea for an app or web system? We develop it professionally, launch it to market and you could benefit economically."
       },
       "hero": {
         "badge": "We're looking for great ideas",
         "titleLine1": "Do you have a great idea?",
         "titleLine2": "We build it together.",
-        "description": "We're looking for people with ideas for apps and web systems. Share your concept — our expert team will develop, design, and launch it to market.",
-        "descriptionMobile": "Share your app or web idea — our team will develop and launch it. Revenue shared with you.",
+        "description": "We're looking for people with ideas for apps and web systems. Share your concept, our expert team will develop, design, and launch it to market.",
+        "descriptionMobile": "Share your app or web idea, our team will develop and launch it. Revenue shared with you.",
         "sendIdea": "Submit your idea",
         "getStarted": "Learn how it works"
       },
-      "services": {
+      "fourSteps": {
         "badge": "How it works",
         "heading": "Four steps to launch",
         "lead": "From your idea to a live product without upfront investment.",
@@ -593,8 +593,8 @@
         "cards": [
           { "icon": "lightbulb", "title": "1. Submit your idea", "description": "Share your innovative concept for a mobile app or web system. Tell us the problem it solves and who it's for." },
           { "icon": "lightbulb", "title": "2. Review & feedback", "description": "Our team reviews the idea, evaluates its feasibility, and provides constructive feedback on its market potential." },
-          { "icon": "cpu", "title": "3. Professional development", "description": "Our expert technical team designs, builds, and tests the product — from architecture to final launch." },
-          { "icon": "trending-up", "title": "4. Launch & earn", "description": "We release the product to market to generate passive income. Revenue is shared with everyone involved." }
+          { "icon": "cpu", "title": "3. Professional development", "description": "Our expert technical team designs, builds, and tests the product from architecture to final launch." },
+          { "icon": "trending-up", "title": "4. Launch & earn", "description": "We release the product to market and do the marketing to start generating potential revenue." }
         ]
       },
       "workWithMe": {
@@ -628,9 +628,9 @@
         "badge": "About us",
         "headingLine1": "Expert team,",
         "headingLine2": "shared vision.",
-        "para1WithLocation": "We are a digital venture studio based in {location} specialized in turning ideas into successful products. We take your concept, apply our technical expertise, and turn it into a market-ready app or web system.",
-        "para1NoLocation": "We are a digital venture studio specialized in turning ideas into successful products. We take your concept, apply our technical expertise, and turn it into a market-ready app or web system.",
-        "para2": "On our blog, we share insights on digital entrepreneurship, product development, and how to make ideas a reality.",
+        "para1WithLocation": "We are a digital venture studio based in {location} specialized in turning ideas into successful projects. We take your concept, apply our technical expertise, and turn it into a market-ready product.",
+        "para1NoLocation": "We are a digital venture studio specialized in turning ideas into successful projects. We take your concept, apply our technical expertise, and turn it into a market-ready product.",
+        "para2": "",
         "moreAboutMe": "Learn more about us",
         "statsIntro": "A few numbers.",
         "stat1": "Ideas launched",
@@ -641,15 +641,16 @@
       "hireUs": {
         "eyebrow": "Skip the steps",
         "heading": "Want to skip all the steps and have us build your idea right now?",
-        "lead": "You can also hire us directly — and the finished project is entirely yours.",
+        "lead": "You can also hire us directly and the finished project is entirely yours.",
         "point1": "No royalty payments, no revenue splits.",
         "point2": "All the control of the project and benefits are yours to keep.",
+        "point3": "We’ll give your project top priority.",
         "cta": "Let's talk"
       },
       "cta": {
         "badge": "Join us",
         "heading": "Submit your idea today",
-        "description": "Don't let your idea sit idle. Share it with us — it doesn't cost you anything and could become the next big digital product.",
+        "description": "Don't let your idea sit idle. Share it with us, it doesn't cost you anything and could become the next big digital product.",
         "primary": "Submit my idea",
         "secondary": "Learn more"
       }

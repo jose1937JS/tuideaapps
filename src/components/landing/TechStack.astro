@@ -29,7 +29,7 @@ const { title, description, badge, badgeIcon, background = 'secondary' } = Astro
 
 // Phone-only cards: a focused subset of the stack, in stack order. Tablet & up
 // show the full marquee instead, so these four only ever render on phones.
-const cardNames = ['Astro', 'Tailwind CSS', 'TypeScript', 'React'];
+const cardNames = ['Astro', 'Tailwind CSS', 'TypeScript', 'React', 'Expo', 'React Native', 'Node.js', 'Android', 'iOS', 'Google Stitch', 'Google Play', 'Serverless', 'Supabase', 'Firebase', 'Meta', 'Stripe', 'Figma', 'GitHub', 'Vercel', 'Google Gemini', 'Claude', 'AWS', 'Google Ads', 'Google AdSense', 'PayPal', 'Bitcoin'];
 const items = await getCollection('stack');
 const cards = items
   .filter((item) => cardNames.includes(item.data.name))

@@ -275,7 +275,7 @@ const siteConfig: SiteConfig = {
   email: '',
   address: {
     street: '',
-    city: 'San Juan de los Morros',
+    city: 'San Juan de los Morros y Valencia',
     state: 'Guárico',
     zip: '2301',
     country: 'Venezuela',
