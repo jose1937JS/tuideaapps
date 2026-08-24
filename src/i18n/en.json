@@ -174,6 +174,30 @@
       "monetizationRequired": "Monetization model is required.",
       "messageRequired": "Please describe your idea.",
       "messageTooShort": "Please describe your idea with more detail (at least 100 characters)."
+    },
+    "wizard": {
+      "step1Title": "What would you like to do?",
+      "step1Lead": "Select the option that best describes what you need.",
+      "optionIdeaTitle": "Submit an idea",
+      "optionIdeaDesc": "You have an app or web idea and want us to develop and market it together, sharing the profits.",
+      "optionHireTitle": "Hire us for a project",
+      "optionHireDesc": "You need a custom web or mobile development and want to hire us directly. The project is 100% yours.",
+      "back": "Back",
+      "next": "Continue",
+      "step2TitleIdea": "Tell us your idea",  
+      "step2TitleHire": "Tell us about your project",
+      "subjectHire": "Project Name / Title",
+      "messageHire": "Describe your project",
+      "messagePlaceholderHire": "Tell us about your project: what it does, the target users, any technical requirements or design references…",
+      "budget": "Estimated Budget (USD)",
+      "budgetPlaceholder": "e.g. $700 - $5,000",
+      "deadline": "Desired Delivery Timeline",
+      "deadlinePlaceholder": "e.g. 6 weeks, by end of October…",
+      "references": "References or Inspiration (optional)",
+      "referencesPlaceholder": "Links to apps, sites or designs you like…",
+      "sendHire": "Send project request",
+      "successHire": "Your project request was received! We'll get back to you within 1-2 business days.",
+      "errorHire": "Failed to send your request. Please try again."
     }
   },
   "theme": {

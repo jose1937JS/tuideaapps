@@ -174,6 +174,30 @@
       "monetizationRequired": "El modelo de monetización es requerido.",
       "messageRequired": "Por favor describe tu idea.",
       "messageTooShort": "Por favor describe tu idea con más detalles (mínimo 100 caracteres)."
+    },
+    "wizard": {
+      "step1Title": "¿Qué deseas hacer?",
+      "step1Lead": "Selecciona la opción que mejor describe lo que necesitas.",
+      "optionIdeaTitle": "Enviar una idea",
+      "optionIdeaDesc": "Tienes una idea de app o sistema web y quieres que la desarrollemos y comercialicemos juntos, compartiendo las ganancias.",
+      "optionHireTitle": "Contratarnos para un proyecto",
+      "optionHireDesc": "Necesitas desarrollo web o móvil personalizado y quieres contratarnos directamente. El proyecto es 100% tuyo.",
+      "back": "Atrás",
+      "next": "Continuar",
+      "step2TitleIdea": "Cuéntanos tu idea",
+      "step2TitleHire": "Cuéntanos tu proyecto",
+      "subjectHire": "Nombre / Título del proyecto",
+      "messageHire": "Describe tu proyecto",
+      "messagePlaceholderHire": "Cuéntanos sobre tu proyecto: qué hace, usuarios objetivo, requerimientos técnicos o referencias de diseño…",
+      "budget": "Presupuesto estimado (USD)",
+      "budgetPlaceholder": "ej. $800 - $5,000",
+      "deadline": "Tiempo de entrega deseado",
+      "deadlinePlaceholder": "ej. 6 semanas, antes de fin de octubre…",
+      "references": "Referencias o inspiración (opcional)",
+      "referencesPlaceholder": "Links de apps, sitios o diseños que te gusten…",
+      "sendHire": "Enviar solicitud de proyecto",
+      "successHire": "¡Tu solicitud fue recibida! Nos pondremos en contacto contigo en 1-2 días hábiles aproximadamente.",
+      "errorHire": "Error al enviar tu solicitud. Inténtalo de nuevo."
     }
   },
   "theme": {

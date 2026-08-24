@@ -22,7 +22,7 @@ html[data-theme="blue"] {
   --brand-200: oklch(87.1% 0.066 249);
   --brand-300: oklch(77.2% 0.121 250);
   --brand-400: oklch(67.7% 0.175 253);
-  --brand-500: oklch(62.1% 0.207 255);
+  --brand-500: #0084ff;
   --brand-600: oklch(53.2% 0.19  255);
   --brand-700: oklch(45.5% 0.16  255);
   --brand-800: oklch(37.2% 0.13  255);

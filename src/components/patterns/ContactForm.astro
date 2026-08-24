@@ -10,287 +10,465 @@ interface Props {
 }
 
 const locale = getLocaleFromPath(Astro.url.pathname);
-
 const { class: className } = Astro.props;
 
 const appTypeOptions = tData<string[]>('contact.appTypeOptions', locale) ?? [];
 const appTypeSelectLabel = t('contact.appTypeSelect', locale);
 ---
 
-<form
-  id="contact-form"
-  class={cn('space-y-6', className)}
-  data-success-message={t('contact.success', locale)}
-  data-sending={t('contact.sending', locale)}
-  data-generic-error={t('contact.genericError', locale)}
-  data-error-message={t('contact.error', locale)}
-  data-val-name-required={t('contact.validation.nameRequired', locale)}
-  data-val-email-required={t('contact.validation.emailRequired', locale)}
-  data-val-email-invalid={t('contact.validation.emailInvalid', locale)}
-  data-val-app-type-required={t('contact.validation.appTypeRequired', locale)}
-  data-val-target-required={t('contact.validation.targetAudienceRequired', locale)}
-  data-val-monetization-required={t('contact.validation.monetizationRequired', locale)}
-  data-val-message-required={t('contact.validation.messageRequired', locale)}
-  data-val-message-too-short={t('contact.validation.messageTooShort', locale)}
-  novalidate
->
+<div class={cn('space-y-6', className)} id="contact-wizard-root">
 
-  <!-- Row 1: Name + Email -->
-  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-    <Input
-      label={t('contact.name', locale)}
-      name="name"
-      type="text"
-      required
-      autocomplete="name"
-    />
-    <Input
-      label={t('contact.email', locale)}
-      name="email"
-      type="email"
-      required
-      autocomplete="email"
-    />
-  </div>
+  <!-- ── Step 1: Mode selector ───────────────────────────────────────────────── -->
+  <div id="wizard-step-1">
+    <p class="text-lg font-semibold text-foreground mb-1">{t('contact.wizard.step1Title', locale)}</p>
+    <p class="text-sm text-foreground-muted mb-6">{t('contact.wizard.step1Lead', locale)}</p>
 
-  <!-- Row 2: Phone + Idea title -->
-  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-    <Input
-      label={t('contact.phone', locale)}
-      name="phone"
-      type="tel"
-      autocomplete="tel"
-    />
-    <Input
-      label={t('contact.subject', locale)}
-      name="subject"
-      type="text"
-    />
-  </div>
-
-  <!-- Row 3: App type (select) + Target audience -->
-  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-    <!-- App Type Select -->
-    <div class="space-y-2">
-      <label class="block text-sm font-medium text-foreground" for="appType">
-        {t('contact.appType', locale)} <span class="text-destructive" aria-hidden="true">*</span>
-      </label>
-      <select
-        id="appType"
-        name="appType"
-        required
-        class="w-full rounded-lg border border-border bg-background px-3 py-2 text-sm text-foreground transition-colors focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <!-- Option: Idea -->
+      <button
+        type="button"
+        id="wizard-option-idea"
+        data-mode="idea"
+        class="wizard-option group relative flex flex-col gap-3 rounded-xl border-2 border-border bg-background p-6 text-left transition-all duration-200 hover:border-brand-500 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 cursor-pointer"
       >
-        <option value="" disabled selected>{appTypeSelectLabel}</option>
-        {appTypeOptions.map((opt) => (
-          <option value={opt}>{opt}</option>
-        ))}
-      </select>
-      <p id="appType-error" class="hidden text-xs text-destructive" role="alert"></p>
+        <span class="flex h-10 w-10 items-center justify-center rounded-lg bg-brand-500/10 text-brand-500 transition-colors group-hover:bg-brand-500/20">
+          <Icon name="lightbulb" size="md" />
+        </span>
+        <span class="font-semibold text-foreground">{t('contact.wizard.optionIdeaTitle', locale)}</span>
+        <span class="text-sm text-foreground-muted leading-relaxed">{t('contact.wizard.optionIdeaDesc', locale)}</span>
+        <span class="wizard-check absolute right-3 top-3 hidden h-5 w-5 items-center justify-center rounded-full bg-brand-500 text-white">
+          <Icon name="check" size="xs" />
+        </span>
+      </button>
+
+      <!-- Option: Hire -->
+      <button
+        type="button"
+        id="wizard-option-hire"
+        data-mode="hire"
+        class="wizard-option group relative flex flex-col gap-3 rounded-xl border-2 border-border bg-background p-6 text-left transition-all duration-200 hover:border-brand-500 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 cursor-pointer"
+      >
+        <span class="flex h-10 w-10 items-center justify-center rounded-lg bg-brand-500/10 text-brand-500 transition-colors group-hover:bg-brand-500/20">
+          <Icon name="briefcase" size="md" />
+        </span>
+        <span class="font-semibold text-foreground">{t('contact.wizard.optionHireTitle', locale)}</span>
+        <span class="text-sm text-foreground-muted leading-relaxed">{t('contact.wizard.optionHireDesc', locale)}</span>
+        <span class="wizard-check absolute right-3 top-3 hidden h-5 w-5 items-center justify-center rounded-full bg-brand-500 text-white">
+          <Icon name="check" size="xs" />
+        </span>
+      </button>
     </div>
 
-    <Input
-      label={t('contact.targetAudience', locale)}
-      name="targetAudience"
-      type="text"
-      placeholder={t('contact.targetAudiencePlaceholder', locale)}
-      required
-    />
+    <!-- Next button -->
+    <div class="flex justify-center mt-6">
+      <Button
+        type="button"
+        id="wizard-next-btn"
+        size="lg"
+        disabled
+        class="gap-2 opacity-50 cursor-not-allowed"
+      >
+        {t('contact.wizard.next', locale)}
+        <Icon name="arrow-right" size="sm" />
+      </Button>
+    </div>
   </div>
 
-  <!-- Row 4: Monetization (full width) -->
-  <Input
-    label={t('contact.monetization', locale)}
-    name="monetization"
-    type="text"
-    placeholder={t('contact.monetizationPlaceholder', locale)}
-    required
-  />
+  <!-- ── Step 2: Actual form ─────────────────────────────────────────────────── -->
+  <div id="wizard-step-2" class="hidden">
+    <div class="flex items-center gap-3 mb-6">
+      <button
+        type="button"
+        id="wizard-back-btn"
+        class="flex items-center gap-1 text-sm font-medium text-foreground-muted hover:text-foreground transition-colors cursor-pointer"
+        aria-label={t('contact.wizard.back', locale)}
+      >
+        <Icon name="arrow-left" size="sm" />
+        {t('contact.wizard.back', locale)}
+      </button>
+      <span class="h-4 w-px bg-border"></span>
+      <p id="wizard-step2-title" class="text-lg font-semibold text-foreground"></p>
+    </div>
 
-  <!-- WYSIWYG Editor — replaces plain Textarea for the "message" field -->
-  <div class="space-y-2">
-    <label class="block text-sm font-medium text-foreground" for="editorjs-wrapper">
-      {t('contact.message', locale)} <span class="text-destructive" aria-hidden="true">*</span>
-    </label>
-
-    <!-- Editor.js mounts here -->
-    <div
-      id="editorjs-wrapper"
-      class="editorjs-host min-h-[220px] rounded-lg border border-border bg-background px-4 py-3 text-sm text-foreground transition-colors focus-within:border-brand-500 focus-within:ring-2 focus-within:ring-brand-500/20"
-      aria-label={t('contact.message', locale)}
-    ></div>
-
-    <!-- Serialized JSON injected here before submit — read by the API endpoint -->
-    <input type="hidden" name="message" id="message-hidden" />
-    <p id="message-error" class="hidden text-xs text-destructive" role="alert"></p>
-  </div>
-
-  <!-- Honeypot field for spam protection -->
-  <div class="hidden" aria-hidden="true">
-    <input type="text" name="honeypot" tabindex="-1" autocomplete="off" />
-  </div>
-
-  <div id="form-message" class="hidden text-sm"></div>
-
-  <div class="flex justify-center">
-    <Button
-      type="submit"
-      id="submit-button"
-      size="lg"
-      class="gap-2 hero-btn-brand"
+    <form
+      id="contact-form"
+      class="space-y-6"
+      data-success-message={t('contact.success', locale)}
+      data-success-hire={t('contact.wizard.successHire', locale)}
+      data-sending={t('contact.sending', locale)}
+      data-generic-error={t('contact.genericError', locale)}
+      data-error-message={t('contact.error', locale)}
+      data-error-hire={t('contact.wizard.errorHire', locale)}
+      data-val-name-required={t('contact.validation.nameRequired', locale)}
+      data-val-email-required={t('contact.validation.emailRequired', locale)}
+      data-val-email-invalid={t('contact.validation.emailInvalid', locale)}
+      data-val-app-type-required={t('contact.validation.appTypeRequired', locale)}
+      data-val-target-required={t('contact.validation.targetAudienceRequired', locale)}
+      data-val-monetization-required={t('contact.validation.monetizationRequired', locale)}
+      data-val-message-required={t('contact.validation.messageRequired', locale)}
+      data-val-message-too-short={t('contact.validation.messageTooShort', locale)}
+      data-label-idea-subject={t('contact.subject', locale)}
+      data-label-hire-subject={t('contact.wizard.subjectHire', locale)}
+      data-label-idea-message={t('contact.message', locale)}
+      data-label-hire-message={t('contact.wizard.messageHire', locale)}
+      data-send-idea={t('contact.send', locale)}
+      data-send-hire={t('contact.wizard.sendHire', locale)}
+      data-step2-title-idea={t('contact.wizard.step2TitleIdea', locale)}
+      data-step2-title-hire={t('contact.wizard.step2TitleHire', locale)}
+      novalidate
     >
-      {t('contact.send', locale)}
-      <Icon name="send" size="sm" />
-    </Button>
-    
-  </div>
-</form>
+      <input type="hidden" name="formMode" id="form-mode-input" value="idea" />
 
-<!--
-  Editor.js — bundled by Vite (no is:inline, no CDN).
-  Astro processes this <script> tag and bundles the npm imports automatically.
--->
+      <!-- Row 1: Name + Email -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <Input
+          label={t('contact.name', locale)}
+          name="name"
+          type="text"
+          required
+          autocomplete="name"
+        />
+        <Input
+          label={t('contact.email', locale)}
+          name="email"
+          type="email"
+          required
+          autocomplete="email"
+        />
+      </div>
+
+      <!-- Row 2: Phone + Subject -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <Input
+          label={t('contact.phone', locale)}
+          name="phone"
+          type="tel"
+          autocomplete="tel"
+        />
+        <div class="space-y-2">
+          <label id="subject-label" class="block text-sm font-medium text-foreground" for="subject-input">
+            {t('contact.subject', locale)}
+          </label>
+          <input
+            id="subject-input"
+            name="subject"
+            type="text"
+            class="w-full rounded-lg border border-border bg-background px-3 py-2 text-sm text-foreground placeholder:text-foreground-muted transition-colors focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
+          />
+        </div>
+      </div>
+
+      <!-- Row 3: App type + Target audience (Idea mode only) -->
+      <div id="field-idea-only-row3" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="space-y-2">
+          <label class="block text-sm font-medium text-foreground" for="appType">
+            {t('contact.appType', locale)} <span class="text-destructive" aria-hidden="true">*</span>
+          </label>
+          <select
+            id="appType"
+            name="appType"
+            class="w-full rounded-lg border border-border bg-background px-3 py-2 text-sm text-foreground transition-colors focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
+          >
+            <option value="" disabled selected>{appTypeSelectLabel}</option>
+            {appTypeOptions.map((opt) => (
+              <option value={opt}>{opt}</option>
+            ))}
+          </select>
+          <p id="appType-error" class="hidden text-xs text-destructive" role="alert"></p>
+        </div>
+
+        <Input
+          label={t('contact.targetAudience', locale)}
+          name="targetAudience"
+          type="text"
+          placeholder={t('contact.targetAudiencePlaceholder', locale)}
+        />
+      </div>
+
+      <!-- Row 4: Monetization (Idea mode only) -->
+      <div id="field-idea-only-monetization">
+        <Input
+          label={t('contact.monetization', locale)}
+          name="monetization"
+          type="text"
+          placeholder={t('contact.monetizationPlaceholder', locale)}
+        />
+      </div>
+
+      <!-- Hire-mode specific fields -->
+      <div id="field-hire-only-row1" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="space-y-2">
+          <label class="block text-sm font-medium text-foreground" for="budget">
+            {t('contact.wizard.budget', locale)}
+          </label>
+          <input
+            id="budget"
+            name="budget"
+            type="text"
+            placeholder={t('contact.wizard.budgetPlaceholder', locale)}
+            class="w-full rounded-lg border border-border bg-background px-3 py-2 text-sm text-foreground placeholder:text-foreground-muted transition-colors focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
+          />
+        </div>
+        <div class="space-y-2">
+          <label class="block text-sm font-medium text-foreground" for="deadline">
+            {t('contact.wizard.deadline', locale)}
+          </label>
+          <input
+            id="deadline"
+            name="deadline"
+            type="text"
+            placeholder={t('contact.wizard.deadlinePlaceholder', locale)}
+            class="w-full rounded-lg border border-border bg-background px-3 py-2 text-sm text-foreground placeholder:text-foreground-muted transition-colors focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
+          />
+        </div>
+      </div>
+
+      <div id="field-hire-only-references" class="hidden">
+        <div class="space-y-2">
+          <label class="block text-sm font-medium text-foreground" for="references">
+            {t('contact.wizard.references', locale)}
+          </label>
+          <input
+            id="references"
+            name="references"
+            type="text"
+            placeholder={t('contact.wizard.referencesPlaceholder', locale)}
+            class="w-full rounded-lg border border-border bg-background px-3 py-2 text-sm text-foreground placeholder:text-foreground-muted transition-colors focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
+          />
+        </div>
+      </div>
+
+      <!-- WYSIWYG Editor.js container -->
+      <div class="space-y-2">
+        <div class="flex items-center justify-between">
+          <label id="message-label" class="block text-sm font-medium text-foreground" for="editorjs-wrapper">
+            {t('contact.message', locale)} <span class="text-destructive" aria-hidden="true">*</span>
+          </label>
+          <span class="text-xs text-foreground-muted">Editor enriquecido + Imágenes</span>
+        </div>
+
+        <div
+          id="editorjs-wrapper"
+          class="editorjs-host min-h-[220px] rounded-lg border border-border bg-background px-4 py-3 text-sm text-foreground transition-colors focus-within:border-brand-500 focus-within:ring-2 focus-within:ring-brand-500/20"
+          aria-label={t('contact.message', locale)}
+        ></div>
+        <input type="hidden" name="message" id="message-hidden" />
+        <p id="message-error" class="hidden text-xs text-destructive" role="alert"></p>
+      </div>
+
+      <!-- Honeypot -->
+      <div class="hidden" aria-hidden="true">
+        <input type="text" name="honeypot" tabindex="-1" autocomplete="off" />
+      </div>
+
+      <div id="form-message" class="hidden text-sm"></div>
+
+      <div class="flex justify-center">
+        <Button
+          type="submit"
+          id="submit-button"
+          size="lg"
+          class="gap-2 hero-btn-brand cursor-pointer"
+        >
+          <span id="submit-label">{t('contact.send', locale)}</span>
+          <Icon name="send" size="sm" />
+        </Button>
+      </div>
+    </form>
+  </div>
+</div>
+
 <script>
   import EditorJS from '@editorjs/editorjs';
-  import Header from '@editorjs/header';
-  import List from '@editorjs/list';
   import emailjs from '@emailjs/browser';
-  import LinkTool from '@editorjs/link';
-  import SimpleImage from "@editorjs/simple-image";
-  import AttachesTool from '@editorjs/attaches';
+  import { getEditorTools, parseEditorOutput } from '@/lib/editor-tools';
+  import {
+    getValidationMessages,
+    setFieldError,
+    showErrorById,
+    clearErrors,
+    showMessage
+  } from '@/lib/contact-form';
 
-
-  // ─── EmailJS config ───────────────────────────────────────────────────────
   const EMAILJS_SERVICE_ID  = 'service_nkj3uwb';
   const EMAILJS_TEMPLATE_ID = 'template_e0sn67c';
   const EMAILJS_PUBLIC_KEY  = 'r8EzIy-QpZr2b6mXe';
 
-  // ─── Validation messages (read from data attributes set at build time) ────
-  // We store locale-specific strings in hidden data attributes on the form
-  // so the client-side script can use them without needing i18n at runtime.
-
   let editor: InstanceType<typeof EditorJS> | null = null;
+  let currentMode: 'idea' | 'hire' = 'idea';
 
-  async function initEditor(): Promise<void> {
-    const wrapper     = document.getElementById('editorjs-wrapper') as HTMLElement | null;
-    const hiddenInput = document.getElementById('message-hidden') as HTMLInputElement | null;
-    const form        = document.getElementById('contact-form') as HTMLFormElement | null;
-    const button      = document.getElementById('submit-button') as HTMLButtonElement | null;
-    const messageEl   = document.getElementById('form-message') as HTMLElement | null;
+  async function ensureEditor(): Promise<void> {
+    const wrapper = document.getElementById('editorjs-wrapper');
+    if (!wrapper) return;
 
-    if (!wrapper || !hiddenInput || !form || !button || !messageEl) return;
-
-    // Destroy existing instance before re-init (View Transitions / hot reload)
     if (editor) {
-      try { await editor.destroy(); } catch { /* ignore */ }
+      try {
+        await editor.destroy();
+      } catch {}
       editor = null;
       wrapper.innerHTML = '';
     }
 
+    const placeholder = currentMode === 'hire'
+      ? 'Cuéntanos sobre tu proyecto en detalle: objetivos, usuarios, requerimientos técnicos, diseño...'
+      : 'Cuéntanos tu idea en detalle: qué problema resuelve, cómo funciona, qué la hace rentable...';
+
     editor = new EditorJS({
       holder: wrapper,
-      placeholder: 'Cuéntanos tu idea en detalle: qué problema resuelve, cómo funciona, qué la hace rentable...',
-      tools: {
-        header: Header,
-        list: {
-          class: List,
-          inlineToolbar: true,
-          config: { defaultStyle: 'unordered' },
-        },
-        link: LinkTool,
-        image: SimpleImage,
-        attaches: AttachesTool,
-      },
+      placeholder,
+      tools: getEditorTools(),
       minHeight: 180,
     });
 
-    // Wait for the editor to be fully ready before attaching submit handler
     await editor.isReady;
+  }
 
-    const submitHandler = async (e: SubmitEvent) => {
+  function applyMode(mode: 'idea' | 'hire', form: HTMLFormElement): void {
+    currentMode = mode;
+    const modeInput    = document.getElementById('form-mode-input') as HTMLInputElement | null;
+    const ideaRow3     = document.getElementById('field-idea-only-row3');
+    const ideaMonet    = document.getElementById('field-idea-only-monetization');
+    const hireRow1     = document.getElementById('field-hire-only-row1');
+    const hireRefs     = document.getElementById('field-hire-only-references');
+    const subjectLabel = document.getElementById('subject-label');
+    const messageLabel = document.getElementById('message-label');
+    const submitLabel  = document.getElementById('submit-label');
+
+    if (modeInput) modeInput.value = mode;
+
+    if (mode === 'idea') {
+      ideaRow3?.classList.remove('hidden');
+      ideaMonet?.classList.remove('hidden');
+      hireRow1?.classList.add('hidden');
+      hireRefs?.classList.add('hidden');
+      if (subjectLabel) subjectLabel.textContent = form.dataset.labelIdeaSubject ?? 'Nombre / Título de la idea (opcional)';
+      if (messageLabel) messageLabel.childNodes[0].textContent = (form.dataset.labelIdeaMessage ?? 'Describe tu idea') + ' ';
+      if (submitLabel) submitLabel.textContent = form.dataset.sendIdea ?? 'Enviar mi idea';
+    } else {
+      ideaRow3?.classList.add('hidden');
+      ideaMonet?.classList.add('hidden');
+      hireRow1?.classList.remove('hidden');
+      hireRefs?.classList.remove('hidden');
+      if (subjectLabel) subjectLabel.textContent = form.dataset.labelHireSubject ?? 'Nombre / Título del proyecto';
+      if (messageLabel) messageLabel.childNodes[0].textContent = (form.dataset.labelHireMessage ?? 'Describe tu proyecto') + ' ';
+      if (submitLabel) submitLabel.textContent = form.dataset.sendHire ?? 'Enviar solicitud de proyecto';
+    }
+  }
+
+  function initWizard(): void {
+    const step1      = document.getElementById('wizard-step-1');
+    const step2      = document.getElementById('wizard-step-2');
+    const nextBtn    = document.getElementById('wizard-next-btn') as HTMLButtonElement | null;
+    const backBtn    = document.getElementById('wizard-back-btn');
+    const options    = document.querySelectorAll<HTMLButtonElement>('.wizard-option');
+    const step2Title = document.getElementById('wizard-step2-title');
+    const form       = document.getElementById('contact-form') as HTMLFormElement | null;
+    const messageEl  = document.getElementById('form-message') as HTMLElement | null;
+
+    if (!step1 || !step2 || !nextBtn || !backBtn || !form || !messageEl) return;
+
+    let selectedMode: 'idea' | 'hire' | null = null;
+
+    options.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        selectedMode = btn.dataset.mode as 'idea' | 'hire';
+
+        options.forEach((b) => {
+          b.classList.remove('border-brand-500', 'bg-brand-500/5');
+          b.querySelector('.wizard-check')?.classList.remove('flex');
+          b.querySelector('.wizard-check')?.classList.add('hidden');
+        });
+
+        btn.classList.add('border-brand-500', 'bg-brand-500/5');
+        btn.querySelector('.wizard-check')?.classList.remove('hidden');
+        btn.querySelector('.wizard-check')?.classList.add('flex');
+
+        nextBtn.disabled = false;
+        nextBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+      });
+    });
+
+    nextBtn.addEventListener('click', async () => {
+      if (!selectedMode) return;
+      applyMode(selectedMode, form);
+
+      if (step2Title) {
+        step2Title.textContent =
+          selectedMode === 'idea'
+            ? (form.dataset.step2TitleIdea ?? 'Cuéntanos tu idea')
+            : (form.dataset.step2TitleHire ?? 'Cuéntanos tu proyecto');
+      }
+
+      step1.classList.add('hidden');
+      step2.classList.remove('hidden');
+      await ensureEditor();
+    });
+
+    backBtn.addEventListener('click', () => {
+      step2.classList.add('hidden');
+      step1.classList.remove('hidden');
+    });
+
+    form.addEventListener('submit', async (e: SubmitEvent) => {
       e.preventDefault();
-
-      // ── 1. Clear previous errors ──────────────────────────────────────────
       clearErrors(form);
       messageEl.classList.add('hidden');
 
-      // ── 2. Collect plain form values ──────────────────────────────────────
       const data = new FormData(form);
-      const name          = (data.get('name') as string ?? '').trim();
-      const email         = (data.get('email') as string ?? '').trim();
-      const phone         = (data.get('phone') as string ?? '').trim();
-      const subject       = (data.get('subject') as string ?? '').trim();
-      const appType       = (data.get('appType') as string ?? '').trim();
+      const name           = (data.get('name') as string ?? '').trim();
+      const email          = (data.get('email') as string ?? '').trim();
+      const phone          = (data.get('phone') as string ?? '').trim();
+      const subject        = (data.get('subject') as string ?? '').trim();
+      const appType        = (data.get('appType') as string ?? '').trim();
       const targetAudience = (data.get('targetAudience') as string ?? '').trim();
-      const monetization  = (data.get('monetization') as string ?? '').trim();
+      const monetization   = (data.get('monetization') as string ?? '').trim();
+      const budget         = (data.get('budget') as string ?? '').trim();
+      const deadline       = (data.get('deadline') as string ?? '').trim();
+      const references     = (data.get('references') as string ?? '').trim();
+      const formMode       = (data.get('formMode') as string ?? currentMode ?? 'idea');
 
-      // ── 3. Validate editor content ────────────────────────────────────────
-      let outputData;
-      try {
-        outputData = await editor!.save();
-      } catch {
-        showMessage(messageEl, 'Could not read editor content. Please try again.', 'error');
-        return;
+      let outputData: any = null;
+      if (editor) {
+        try {
+          outputData = await editor.save();
+        } catch (err) {
+          console.error('Error saving editor:', err);
+        }
       }
 
-      const plainText = outputData.blocks
-        .map((b) => {
-          const d = b.data as Record<string, unknown>;
-          if (typeof d.text === 'string') return d.text;
-          if (Array.isArray(d.items)) return (d.items as { content?: string; text?: string }[]).map(i => i.content ?? i.text ?? '').join('\n');
-          if (typeof d.caption === 'string') return d.caption;
-          return '';
-        })
-        .join('\n')
-        .replace(/<[^>]+>/g, '') // strip any inline HTML tags from editor output
-        .trim();
+      const { htmlMessage, rawTextCount } = parseEditorOutput(outputData);
 
-      // ── 4. Client-side validation ─────────────────────────────────────────
+      const vm = getValidationMessages(form);
       let valid = true;
-
-      const validationMsgs = getValidationMessages(form);
 
       if (!name) {
         valid = false;
-        setFieldError('name', validationMsgs.nameRequired, form);
+        setFieldError('name', vm.nameRequired, form);
       }
 
       if (!email) {
         valid = false;
-        setFieldError('email', validationMsgs.emailRequired, form);
+        setFieldError('email', vm.emailRequired, form);
       } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
         valid = false;
-        setFieldError('email', validationMsgs.emailInvalid, form);
+        setFieldError('email', vm.emailInvalid, form);
       }
 
-      if (!appType) {
+      if (formMode === 'idea' && !appType) {
         valid = false;
-        showErrorById('appType-error', validationMsgs.appTypeRequired);
+        showErrorById('appType-error', vm.appTypeRequired);
       }
 
-      if (!targetAudience) {
+      if (!htmlMessage.trim() || rawTextCount < 100) {
         valid = false;
-        setFieldError('targetAudience', validationMsgs.targetAudienceRequired, form);
-      }
-
-      if (!monetization) {
-        valid = false;
-        setFieldError('monetization', validationMsgs.monetizationRequired, form);
-      }
-
-      if (!plainText) {
-        valid = false;
-        showErrorById('message-error', validationMsgs.messageRequired);
-      } else if (plainText.length < 100) {
-        valid = false;
-        showErrorById('message-error', validationMsgs.messageTooShort);
+        showErrorById('message-error', vm.messageRequired);
       }
 
       if (!valid) return;
 
-      hiddenInput.value = JSON.stringify(outputData);
+      const hiddenMsg = form.querySelector<HTMLInputElement>('#message-hidden');
+      if (hiddenMsg) hiddenMsg.value = JSON.stringify(outputData);
 
-      // ── 5. Build EmailJS payload ──────────────────────────────────────────
       const now = new Date();
       const timeStr = now.toLocaleString('es-VE', {
         timeZone: 'America/Caracas',
@@ -299,23 +477,40 @@ const appTypeSelectLabel = t('contact.appTypeSelect', locale);
         hour12: false,
       });
 
-      const payload = {
+      const payload: Record<string, string> = {
+        formMode: formMode === 'hire' ? 'CONTRATO' : 'PROPUESTA DE IDEA',
         name,
-        time:           timeStr,
+        time: timeStr,
         email,
-        phone:          phone || 'N/A',
-        appType,
-        targetAudience,
-        monetization,
-        subject:        subject || 'N/A',
-        message:        plainText,
+        phone: phone || 'N/A',
+        subject: subject || 'N/A',
+        message: htmlMessage,
+        ...(formMode === 'idea' ? {
+          appType: appType || 'N/A',
+          targetAudience: targetAudience || 'N/A',
+          monetization: monetization || 'N/A',
+        } : {
+          budget: budget || 'N/A',
+          deadline: deadline || 'N/A',
+          references: references || 'N/A',
+        }),
       };
 
-      // ── 6. Send via EmailJS ───────────────────────────────────────────────
-      const successMsg = form.dataset.successMessage ?? '¡Idea enviada!';
-      const origHTML   = button.innerHTML;
-      button.disabled  = true;
-      button.textContent = form.dataset.sending ?? 'Enviando…';
+      console.log('Sending payload with EmailJS:', payload);
+
+      const successMsg = formMode === 'hire'
+        ? (form.dataset.successHire ?? '¡Solicitud recibida! Te contactaremos en 1–2 días hábiles.')
+        : (form.dataset.successMessage ?? '¡Tu idea fue recibida! La revisaremos pronto.');
+      const errorMsg = formMode === 'hire'
+        ? (form.dataset.errorHire ?? 'Error al enviar la solicitud.')
+        : (form.dataset.errorMessage ?? 'Error al enviar tu idea.');
+
+      const submitBtn = form.querySelector<HTMLButtonElement>('#submit-button');
+      const origHTML = submitBtn?.innerHTML ?? '';
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = form.dataset.sending ?? 'Enviando…';
+      }
 
       try {
         await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, payload, {
@@ -324,143 +519,168 @@ const appTypeSelectLabel = t('contact.appTypeSelect', locale);
 
         showMessage(messageEl, successMsg, 'success');
         form.reset();
-        await editor!.clear();
+        if (editor) {
+          try {
+            await editor.clear();
+          } catch {}
+        }
       } catch (err) {
         console.error('[EmailJS] send error:', err);
-        showMessage(messageEl, form.dataset.errorMessage ?? 'Error al enviar. Intenta de nuevo.', 'error');
+        showMessage(messageEl, errorMsg, 'error');
       } finally {
-        button.disabled  = false;
-        button.innerHTML = origHTML;
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = origHTML;
+        }
       }
-    };
-
-    form.addEventListener('submit', submitHandler);
-  }
-
-  // ── Helpers ────────────────────────────────────────────────────────────────
-
-  interface ValidationMessages {
-    nameRequired: string;
-    emailRequired: string;
-    emailInvalid: string;
-    appTypeRequired: string;
-    targetAudienceRequired: string;
-    monetizationRequired: string;
-    messageRequired: string;
-    messageTooShort: string;
-  }
-
-  function getValidationMessages(form: HTMLFormElement): ValidationMessages {
-    return {
-      nameRequired:           form.dataset.valNameRequired          ?? 'Name is required.',
-      emailRequired:          form.dataset.valEmailRequired         ?? 'Email is required.',
-      emailInvalid:           form.dataset.valEmailInvalid          ?? 'Invalid email.',
-      appTypeRequired:        form.dataset.valAppTypeRequired       ?? 'Project type is required.',
-      targetAudienceRequired: form.dataset.valTargetRequired        ?? 'Target audience is required.',
-      monetizationRequired:   form.dataset.valMonetizationRequired  ?? 'Monetization is required.',
-      messageRequired:        form.dataset.valMessageRequired       ?? 'Message is required.',
-      messageTooShort:        form.dataset.valMessageTooShort       ?? 'Message is too short.',
-    };
-  }
-
-  function setFieldError(name: string, msg: string, form: HTMLFormElement): void {
-    const input = form.querySelector(`[name="${name}"]`) as HTMLElement | null;
-    if (!input) return;
-    // Insert or find sibling error <p>
-    let errorEl = input.parentElement?.querySelector('[role="alert"]') as HTMLElement | null;
-    if (!errorEl) {
-      errorEl = document.createElement('p');
-      errorEl.setAttribute('role', 'alert');
-      errorEl.className = 'text-xs text-destructive mt-1';
-      input.parentElement?.appendChild(errorEl);
-    }
-    errorEl.textContent = msg;
-    errorEl.classList.remove('hidden');
-    input.setAttribute('aria-invalid', 'true');
-  }
-
-  function showErrorById(id: string, msg: string): void {
-    const el = document.getElementById(id);
-    if (!el) return;
-    el.textContent = msg;
-    el.classList.remove('hidden');
-  }
-
-  function clearErrors(form: HTMLFormElement): void {
-    form.querySelectorAll('[role="alert"]').forEach((el) => {
-      (el as HTMLElement).textContent = '';
-      (el as HTMLElement).classList.add('hidden');
     });
-    form.querySelectorAll('[aria-invalid]').forEach((el) => el.removeAttribute('aria-invalid'));
   }
 
-  function showMessage(el: HTMLElement, text: string, type: 'success' | 'error') {
-    el.textContent  = text;
-    el.className    = type === 'success'
-      ? 'text-sm text-success-strong'
-      : 'text-sm text-destructive';
-    el.classList.remove('hidden');
-  }
-
-  // Init on first load and after View Transitions
-  initEditor();
-  document.addEventListener('astro:after-swap', initEditor);
+  initWizard();
+  document.addEventListener('astro:after-swap', () => {
+    editor = null;
+    initWizard();
+  });
 </script>
 
 <style is:global>
-  /* ── Editor.js host ──────────────────────────────────────────────────────── */
+  /* ── Editor.js Host & Block Layout ────────────────────────────────────────── */
+  .editorjs-host {
+    position: relative;
+  }
+
   .editorjs-host .ce-block__content,
   .editorjs-host .ce-toolbar__content {
     max-width: 100%;
   }
 
   .editorjs-host .codex-editor__redactor {
-    padding-bottom: 0.5rem !important;
+    padding-bottom: 1.5rem !important;
   }
 
-  .editorjs-host .ce-paragraph,
-  .editorjs-host .ce-paragraph[data-placeholder]:empty::before {
+  /* ── Placeholders ────────────────────────────────────────────────────────── */
+  .editorjs-host .ce-paragraph[data-placeholder]:empty::before,
+  .editorjs-host [data-placeholder]:empty::before {
+    content: attr(data-placeholder);
+    color: var(--color-foreground-muted);
+    font-weight: 400;
+    opacity: 0.6;
+    pointer-events: none;
+    display: inline-block;
+  }
+
+  .editorjs-host .ce-paragraph {
     color: var(--color-foreground);
     line-height: 1.65;
+    font-size: 0.95rem;
   }
 
-  .editorjs-host h2.ce-header,
-  .editorjs-host h3.ce-header {
+  /* ── Headers ─────────────────────────────────────────────────────────────── */
+  .editorjs-host h2.ce-header {
+    font-size: 1.4rem;
+    font-weight: 700;
     color: var(--color-foreground);
+    margin-top: 0.75rem;
+    margin-bottom: 0.35rem;
   }
 
-  /* Toolbar buttons */
+  .editorjs-host h3.ce-header {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--color-foreground);
+    margin-top: 0.5rem;
+    margin-bottom: 0.25rem;
+  }
+
+  .editorjs-host h4.ce-header {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--color-foreground);
+    margin-top: 0.5rem;
+    margin-bottom: 0.25rem;
+  }
+
+  /* ── Toolbar Plus / Settings buttons ─────────────────────────────────────── */
   .editorjs-host .ce-toolbar__plus,
   .editorjs-host .ce-toolbar__settings-btn {
-    color: var(--color-foreground-muted);
+    color: var(--color-foreground);
+    background: var(--color-background-secondary);
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+    transition: all 0.15s ease;
   }
+
   .editorjs-host .ce-toolbar__plus:hover,
   .editorjs-host .ce-toolbar__settings-btn:hover {
     color: var(--color-brand-500);
-    background: color-mix(in oklch, var(--color-brand-500) 10%, transparent);
+    background: color-mix(in oklch, var(--color-brand-500) 15%, transparent);
+    border-color: var(--color-brand-500);
   }
 
-  /* Inline toolbar */
-  .editorjs-host .ce-inline-tool--active {
+  /* ── Popovers & Toolboxes ─────────────────────────────────────────────────── */
+  .ce-popover {
+    background: var(--color-background) !important;
+    border: 1px solid var(--color-border) !important;
+    box-shadow: 0 12px 28px -4px rgba(0, 0, 0, 0.35) !important;
+    border-radius: 12px !important;
+    z-index: 999 !important;
+  }
+
+  .ce-popover-item {
+    color: var(--color-foreground) !important;
+    border-radius: 8px !important;
+    transition: background 0.15s ease !important;
+  }
+
+  .ce-popover-item:hover {
+    background: var(--color-background-secondary) !important;
     color: var(--color-brand-500) !important;
   }
 
-  /* Popover (block picker, settings panel) */
-  .editorjs-host .ce-popover {
-    --color-background: var(--color-background-secondary);
-    --color-border: var(--color-border);
-    --color-text-primary: var(--color-foreground);
-    --color-text-secondary: var(--color-foreground-muted);
+  .ce-popover-item__icon {
+    background: var(--color-background-secondary) !important;
+    color: inherit !important;
+    border: 1px solid var(--color-border) !important;
+    border-radius: 6px !important;
+    box-shadow: none !important;
   }
 
-  /* Quote block */
-  .editorjs-host .cdx-quote-caption,
-  .editorjs-host .cdx-quote__text {
-    color: var(--color-foreground);
-    border-color: var(--color-border);
+  .ce-popover__search {
+    background: var(--color-background-secondary) !important;
+    color: var(--color-foreground) !important;
+    border: 1px solid var(--color-border) !important;
+    border-radius: 8px !important;
   }
 
-  /* Select field */
+  /* ── Inline Toolbar ──────────────────────────────────────────────────────── */
+  .ce-inline-toolbar {
+    background: var(--color-background) !important;
+    border: 1px solid var(--color-border) !important;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3) !important;
+    border-radius: 8px !important;
+    z-index: 999 !important;
+  }
+
+  .ce-inline-tool {
+    color: var(--color-foreground) !important;
+    border-radius: 6px !important;
+  }
+
+  .ce-inline-tool:hover {
+    background: var(--color-background-secondary) !important;
+    color: var(--color-brand-500) !important;
+  }
+
+  .ce-inline-tool--active {
+    color: var(--color-brand-500) !important;
+  }
+
+  .ce-conversion-toolbar {
+    background: var(--color-background) !important;
+    border: 1px solid var(--color-border) !important;
+    z-index: 999 !important;
+  }
+
   select option {
     background-color: var(--color-background);
     color: var(--color-foreground);
