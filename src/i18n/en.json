@@ -93,9 +93,9 @@
     "moreProjects": "More projects",
     "ctaBadge": "Let's talk",
     "ctaHeading": "Let's talk about what you need",
-    "ctaLead": "Every website I build is its own custom design, made with the care you see here. Tell me what you have in mind.",
+    "ctaLead": "Every website we build is its own custom design, made with the care you see here. Tell us what you have in mind.",
     "ctaPrimary": "Send a message",
-    "ctaSecondary": "More about me",
+    "ctaSecondary": "More about us",
     "closingHeading": "Have a project in mind?",
     "closingLead": "Whether it's a new build or something that needs a fresh perspective, I'd love to hear about it."
   },
@@ -533,7 +533,7 @@
           },
           {
             "icon": "user",
-            "title": "Working with me",
+            "title": "Working with us",
             "items": [
               { "question": "Are you a company or agency?", "answer": "We are currently a small team. We are not a company or an agency. You work directly with those who do the work, from the first conversation to the finished website. Without a sales team or HR, without account managers, without handoffs." },
               { "question": "Can I change the website myself after launch?", "answer": "You can simply send us your changes, and the monthly care plan exists exactly for that. If you want to edit the website yourself, say so in the first talk and we set the site up for it." },
@@ -549,7 +549,7 @@
         "heading": "Let's talk about what you need",
         "description": "The first talk is free and informative, with no obligations: by phone, video, or email. You get honest answers, and after the talk one clear proposal with a timeline and a fixed price.",
         "primary": "Send a message",
-        "secondary": "More about me"
+        "secondary": "More about us"
       }
     },
     "contact": {

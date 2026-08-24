@@ -93,9 +93,9 @@
     "moreProjects": "Más proyectos",
     "ctaBadge": "Hablemos",
     "ctaHeading": "Hablemos de tus necesidades",
-    "ctaLead": "Cada sitio web que creo es un diseño personalizado, hecho con el cuidado que ves aquí. Dime qué tienes en mente.",
+    "ctaLead": "Cada sitio web que creamos es un diseño personalizado, hecho con el cuidado que ves aquí. Dinos qué tienes en mente.",
     "ctaPrimary": "Enviar mensaje",
-    "ctaSecondary": "Más sobre mí",
+    "ctaSecondary": "Más sobre nosotros",
     "closingHeading": "¿Tienes un proyecto en mente?",
     "closingLead": "Ya sea una nueva creación o algo que necesite una nueva perspectiva, nos encantaría saberlo y ayudarte a construirlo."
   },
@@ -543,7 +543,7 @@
             "items": [
               {
                 "question": "¿Cuánto cuesta un sitio web?",
-                "answer": "Cada proyecto tiene un precio fijo, acordado antes de empezar. Sin facturación por horas, sin sorpresas posteriores. La llamada gratuita y la revisión gratuita, si ya existe un sitio web me dice lo que necesita tu proyecto, y recibes el precio en una propuesta clara."
+                "answer": "Cada proyecto tiene un precio fijo, acordado antes de empezar. Sin facturación por horas, sin sorpresas posteriores. La llamada gratuita y la revisión gratuita, si ya existe un sitio web nos dice lo que necesita tu proyecto, y recibes el precio en una propuesta clara."
               },
               {
                 "question": "¿Cuánto tiempo dura un proyecto?",
