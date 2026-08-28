@@ -263,7 +263,7 @@ const siteConfig: SiteConfig = {
   // Read from ./branding so the build-time favicon generator, which cannot
   // import this file, uses the same values. Change them there.
   name: SITE_NAME,
-  description: 'Tu Idea App es un centro de innovación donde las ideas se convierten en realidad.',
+  description: 'Tu Idea App es un centro de innovación donde las ideas se convierten en realidad. Construimos tus Páginas web y Landing Pages.',
   tagline: 'Tu Idea App, donde las ideas se convierten en realidad',
   footerNote: 'Free & open source · MIT licensed',
   url: SITE_URL || SITE_URL_FALLBACK,
@@ -281,17 +281,12 @@ const siteConfig: SiteConfig = {
     country: 'Venezuela',
   },
   socialLinks: [
-    'https://github.com/TuIdeaApp',
-    'https://x.com/TuIdeaApp',
-    'https://www.linkedin.com/in/tuideaapp',
+    'https://github.com/jose1937JS',
+    'https://www.linkedin.com/in/joselopez-dev/',
   ],
   header: {
     // Flip to `true` to show the social icons (incl. GitHub) in the header.
     showSocialLinks: false,
-  },
-  twitter: {
-    site: 'https://x.com/tuideaapp',
-    creator: '@tuideaapp',
   },
   verification: {
     google: GOOGLE_SITE_VERIFICATION,
@@ -357,7 +352,7 @@ const siteConfig: SiteConfig = {
   newsletter: {
     // On by default: the form knows whether it has keys and says so itself,
     // in dev only. Set RESEND_API_KEY and RESEND_AUDIENCE_ID to make it work.
-    enabled: true,
+    enabled: false,
   },
   blog: {
     postsPerPage: 12,
