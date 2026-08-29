@@ -435,7 +435,7 @@
         "titleLead": "Design and Development of",
         "titleHighlight": "Web Systems and Mobile Apps",
         "description": "Comprehensive services in web systems and mobile app design and development: each project is unique and developed in close collaboration with the client to ensure their specific needs are met.",
-        "jumpLabels": ["Web systems", "Mobile apps", "Custom software"]
+        "jumpLabels": ["Web systems", "Mobile apps", "Landing Pages"]
       },
       "development": {
         "badge": "Web systems",
@@ -496,6 +496,36 @@
           }
         ],
         "ctaLabel": "Discuss a mobile app project"
+      },
+      "landing-pages": {
+        "badge": "Landing Pages",
+        "heading": "Landing Pages",
+        "paragraphs": [
+          "At TuIdeaApps we design high-impact Landing Pages to boost your business. Our team handles the entire process, from strategic conception to design, development, and launch."
+        ],
+        "included": [
+          {
+            "lead": "Custom design according to your brand",
+            "text": "Each Landing Page is unique and designed in close collaboration with the client to ensure their specific needs are met."
+          },
+          {
+            "lead": "SEO/GEO Optimization",
+            "text": "Optimization for search engines and indexing in search engines so your Landing Page can be found by search engines like Google and GEO for searches with Artificial Intelligence."
+          },
+          {
+            "lead": "100% Responsive Design",
+            "text": "Accessible to every visitor, regardless of their device or limitation."
+          },
+          {
+            "lead": "Strategic CTAs",
+            "text": "Strategic CTAs to guide visitors to what matters most to them."
+          },
+          {
+            "lead": "Fast Delivery",
+            "text": "Fast project delivery within 3-5 business days."
+          }
+        ],
+        "ctaLabel": "Start a project"
       },
       "personalized-software": {
         "badge": "Optimisation",

@@ -439,7 +439,7 @@
         "jumpLabels": [
           "Sistemas Web",
           "Aplicaciones Móviles",
-          "Software Personalizado"
+          "Landing Pages"
         ]
       },
       "development": {
@@ -502,33 +502,32 @@
         ],
         "ctaLabel": "Discute un proyecto de aplicación móvil"
       },
-      "personalized-software": {
-        "badge": "Optimización",
-        "heading": "Optimización web",
+      "landing-pages": {
+        "badge": "Landing Pages",
+        "heading": "Landing Pages",
         "paragraphs": [
-          "La optimización web es el trabajo que hace que tu sitio web funcione: cargue rápido, tenga buena clasificación en los motores de búsqueda y funcione para todos.",
-          "Integro velocidad, SEO y accesibilidad desde la primera línea, no como un añadido. Así, tu sitio web es fácil de encontrar y entender para Google, se abre rápidamente para cada visitante y cualquiera que llegue puede usarlo."
+          "En TuIdeaApps diseñamos Landing Pages de alto impacto para impulsar tu negocio. Nuestro equipo se encarga de todo el proceso, desde la concepción estratégica hasta el diseño, desarrollo y lanzamiento."
         ],
         "included": [
           {
-            "lead": "Un sitio web que Google y la IA encuentran",
-            "text": "construido para que los motores de búsqueda y los asistentes de IA puedan leer, comprender y recomendar tus páginas."
+            "lead": "Diseño personalizado según tu marca",
+            "text": "Cada Landing Page se diseña con la identidad visual de la empresa o cliente, adaptado a sus necesidades y objetivos."
           },
           {
-            "lead": "Velocidad en cada dispositivo",
-            "text": "páginas que se mantienen rápidas, incluso en un teléfono o con una conexión lenta."
+            "lead": "Optimización SEO/GEO",
+            "text": "Optimización SEO e indexación en buscadores para que tu Landing Page sea encontrada por los motores de búsqueda como Google y GEO para las búsquedas con Inteligencia Artificial."
           },
           {
-            "lead": "Un sitio web para todos",
-            "text": "accesible para cada visitante, sin importar su dispositivo o limitación."
+            "lead": "Diseño 100% responsive",
+            "text": "Accesible para cada visitante, sin importar su dispositivo o limitación."
           },
           {
-            "lead": "Puntuaciones de alto rendimiento",
-            "text": "resultados sólidos en las propias pruebas de velocidad y calidad de Google (Lighthouse)."
+            "lead": "CTAs Estratégicos",
+            "text": "CTAs estratégicos para guiar a los visitantes a lo que es más importante para ellos."
           },
           {
-            "lead": "Optimización desde el primer día",
-            "text": "velocidad, SEO y accesibilidad integrados desde la primera línea."
+            "lead": "Entrega rápida",
+            "text": "Entrega rápida del proyecto en un plazo de 3-5 días hábiles."
           }
         ],
         "ctaLabel": "Iniciar un proyecto"
